@@ -1,0 +1,8 @@
+{
+  "name": "apidly-example-js-launch",
+  "private": true,
+  "type": "module",
+  "description": "Launch a server with the Apidly JavaScript SDK and a spend cap",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18" }
+}

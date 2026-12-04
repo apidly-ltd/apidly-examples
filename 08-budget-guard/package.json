@@ -1,0 +1,8 @@
+{
+  "name": "apidly-example-budget-guard",
+  "private": true,
+  "type": "module",
+  "description": "Spend guard for Apidly servers",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18" }
+}

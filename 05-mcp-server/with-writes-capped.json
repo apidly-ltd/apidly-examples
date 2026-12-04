@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "apidly": {
+      "command": "apidly-mcp",
+      "args": ["--allow-writes", "--max-hourly-usd", "1.50"],
+      "env": { "APIDLY_API_KEY": "YOUR_SERVERS_API_KEY" }
+    }
+  }
+}

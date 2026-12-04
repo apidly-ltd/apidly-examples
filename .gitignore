@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate
+*.tfstate.*
+.env
+*.tgz
+*.whl
+dev.tfrc

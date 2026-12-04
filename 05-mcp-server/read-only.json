@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "apidly": {
+      "command": "apidly-mcp",
+      "args": ["--read-only"],
+      "env": { "APIDLY_API_KEY": "YOUR_READ_ONLY_API_KEY" }
+    }
+  }
+}

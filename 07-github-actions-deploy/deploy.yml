@@ -1,0 +1,56 @@
+# Copy to .github/workflows/deploy-gpu.yml in your repository.
+# Store the key as a repository secret named APIDLY_API_KEY (Settings > Secrets and variables > Actions).
+# Use a key with the "Servers" scope. Run by hand from the Actions tab; nothing starts on push.
+name: Run a job on a GPU server
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Plan slug (from `apidly plans`)
+        required: true
+      ssh_key:
+        description: SSH key id (from `apidly ssh-keys`)
+        required: true
+      max_hourly_usd:
+        description: Refuse if the price per running hour, disk included, is higher
+        default: "1.00"
+
+permissions:
+  contents: read
+
+jobs:
+  gpu-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APIDLY_API_KEY: ${{ secrets.APIDLY_API_KEY }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install the apidly command
+        run: |
+          curl -fsSLO https://apidly.com/downloads/SHA256SUMS
+          curl -fsSLO https://apidly.com/downloads/apidly-cli-0.1.58.tgz
+          grep -F apidly-cli-0.1.58.tgz SHA256SUMS | sha256sum -c -
+          npm install -g ./apidly-cli-0.1.58.tgz
+
+      - name: Stop here if the balance is low
+        run: apidly balance --below 10   # exit code 3 when below 10 USD
+
+      - name: Deploy
+        id: deploy
+        run: |
+          apidly deploy --plan "${{ inputs.plan }}" --template pytorch --ssh-key "${{ inputs.ssh_key }}" \
+            --label "ci-${{ github.run_id }}" --expected-price "${{ inputs.max_hourly_usd }}" \
+            --yes --wait --json > deploy.json
+          echo "id=$(jq -r '.server.id' deploy.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Run the job
+        run: apidly ssh "${{ steps.deploy.outputs.id }}" -- python -c "import torch; print(torch.cuda.is_available())"
+
+      - name: Destroy the server (always)
+        if: always() && steps.deploy.outputs.id != ''
+        run: apidly destroy "${{ steps.deploy.outputs.id }}" --yes

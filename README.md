@@ -1,0 +1,30 @@
+# apidly-examples
+
+Small, runnable examples for [Apidly](https://apidly.com), the AI developer platform from APIDLY LTD: build, deploy and serve AI on GPU servers and serverless endpoints, billed per second with no subscription.
+
+![apidly command help](./docs/cli-help-terminal.png)
+
+Links: [website](https://apidly.com) - [docs](https://apidly.com/docs) - [API reference](https://apidly.com/docs/api-reference) - [downloads and checksums](https://apidly.com/downloads/latest.json) - [changelog](https://apidly.com/changelog)
+
+Every example reads your key from `APIDLY_API_KEY` (create one in the console under **API keys**), shows the price before it starts anything billed, sets a cap, and says how to stop or delete what it made. Read each script before running it.
+
+| # | Example | Run it with |
+| --- | --- | --- |
+| 01 | [CLI quickstart](./01-cli-quickstart): deploy a template, SSH in, stop | CLI 0.1.58, `./quickstart.sh` |
+| 02 | [JS SDK](./02-js-sdk-launch-with-spend-cap): list plans, launch with a spend cap | `@apidly/sdk` 0.1.58, `node launch.mjs` |
+| 03 | [Python SDK](./03-python-sdk-launch-with-spend-cap): the same in Python | `apidly` 0.1.60, `python launch.py` |
+| 04 | [Serverless endpoint](./04-serverless-endpoint): OpenAI-compatible call in JS and Python | `node call.mjs`, `python call.py` |
+| 05 | [MCP server](./05-mcp-server): config for Claude, Cursor; read-only by default | `apidly-mcp` 0.1.48 |
+| 06 | [Terraform](./06-terraform-server): a priced, capped server (provider installed locally) | `terraform plan` |
+| 07 | [GitHub Actions](./07-github-actions-deploy): deploy with the CLI and a secret key | copy `deploy.yml` |
+| 08 | [Budget guard](./08-budget-guard): exit-code spend check that can stop servers | `node guard.mjs` |
+
+Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
+
+## Checks
+
+`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
+
+## Contributing, security, license
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) - [SECURITY.md](./SECURITY.md) (hello@apidly.com) - Apache License 2.0, see [LICENSE](./LICENSE). Copyright 2026 APIDLY LTD.

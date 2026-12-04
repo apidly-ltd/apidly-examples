@@ -1,0 +1,7 @@
+# Copy to dev.tfrc (kept out of git), set the path, then: export TF_CLI_CONFIG_FILE=$PWD/dev.tfrc
+provider_installation {
+  dev_overrides {
+    "registry.terraform.io/apidly-ltd/apidly" = "/absolute/path/to/folder/containing/terraform-provider-apidly"
+  }
+  direct {}
+}
