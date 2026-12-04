@@ -1,0 +1,16 @@
+name: Example request
+description: Ask for a new example.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should the example show
+      description: The task, and the language or tool you would use.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: Workarounds or other tools you tried.

@@ -7,13 +7,15 @@ price a launch, read servers, logs, usage and balance. Writes are off until you 
 
 ```bash
 curl -fsSLO https://apidly.com/downloads/SHA256SUMS
-curl -fsSLO https://apidly.com/downloads/apidly-mcp-0.1.48.tgz
-grep -F apidly-mcp-0.1.48.tgz SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
-npm install -g ./apidly-mcp-0.1.48.tgz
+curl -fsSLO https://apidly.com/downloads/apidly-mcp-0.1.49.tgz
+grep -F apidly-mcp-0.1.49.tgz SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
+npm install -g ./apidly-mcp-0.1.49.tgz
 apidly-mcp --version
 ```
 
 Node 18 or newer.
+
+Prefer a one-click install? Download the MCPB bundle from the [v0.1.49 release](https://github.com/apidly-ltd/apidly-mcp/releases/tag/v0.1.49) and open it in a client that supports MCPB.
 
 ## Configure
 

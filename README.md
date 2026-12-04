@@ -1,8 +1,14 @@
 # apidly-examples
 
+[![CI](https://github.com/apidly-ltd/apidly-examples/actions/workflows/check.yml/badge.svg)](https://github.com/apidly-ltd/apidly-examples/actions/workflows/check.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/apidly-ltd/apidly-examples/badge)](https://scorecard.dev/viewer/?uri=github.com/apidly-ltd/apidly-examples)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+
 Small, runnable examples for [Apidly](https://apidly.com), the AI developer platform from APIDLY LTD: build, deploy and serve AI on GPU servers and serverless endpoints, billed per second with no subscription.
 
 ![apidly command help](./docs/cli-help-terminal.png)
+
+![apidly CLI session](./docs/cli-session.svg)
 
 Links: [website](https://apidly.com) - [docs](https://apidly.com/docs) - [API reference](https://apidly.com/docs/api-reference) - [downloads and checksums](https://apidly.com/downloads/latest.json) - [changelog](https://apidly.com/changelog)
 
@@ -14,7 +20,7 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 02 | [JS SDK](./02-js-sdk-launch-with-spend-cap): list plans, launch with a spend cap | `@apidly/sdk` 0.1.58, `node launch.mjs` |
 | 03 | [Python SDK](./03-python-sdk-launch-with-spend-cap): the same in Python | `apidly` 0.1.60, `python launch.py` |
 | 04 | [Serverless endpoint](./04-serverless-endpoint): OpenAI-compatible call in JS and Python | `node call.mjs`, `python call.py` |
-| 05 | [MCP server](./05-mcp-server): config for Claude, Cursor; read-only by default | `apidly-mcp` 0.1.48 |
+| 05 | [MCP server](./05-mcp-server): config for Claude, Cursor; read-only by default | `apidly-mcp` 0.1.49 ([MCPB bundle](https://github.com/apidly-ltd/apidly-mcp/releases/tag/v0.1.49)) |
 | 06 | [Terraform](./06-terraform-server): a priced, capped server (provider installed locally) | `terraform plan` |
 | 07 | [GitHub Actions](./07-github-actions-deploy): deploy with the CLI and a secret key | copy `deploy.yml` |
 | 08 | [Budget guard](./08-budget-guard): exit-code spend check that can stop servers | `node guard.mjs` |
@@ -27,4 +33,4 @@ Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's 
 
 ## Contributing, security, license
 
-[CONTRIBUTING.md](./CONTRIBUTING.md) - [SECURITY.md](./SECURITY.md) (hello@apidly.com) - Apache License 2.0, see [LICENSE](./LICENSE). Copyright 2026 APIDLY LTD.
+[CONTRIBUTING.md](./CONTRIBUTING.md) - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) - [SECURITY.md](./SECURITY.md) (hello@apidly.com) - Apache License 2.0, see [LICENSE](./LICENSE). Copyright 2026 APIDLY LTD.

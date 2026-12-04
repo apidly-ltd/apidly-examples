@@ -1,0 +1,29 @@
+name: Bug report
+description: An example does not run or does not match its README.
+labels: [bug]
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Example
+      description: Folder name, for example 02-js-sdk-launch-with-spend-cap.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Output
+      description: The command output. Remove API keys and secrets.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Operating system and tool versions (CLI, Node, Python, Terraform).
