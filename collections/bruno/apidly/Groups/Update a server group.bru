@@ -1,0 +1,27 @@
+meta {
+  name: Update a server group
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/groups/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: grp_STJRJytEaeGzKJF7hi7E
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Fields left out are left alone. `constraints` replaces the group's hardware requirements (`null` removes them) and is checked against the plan like on create (409 `constraint_unavailable` with `error.unmet`); servers already running are not moved, the next launches use the new requirements.
+  
+  Body fields: `name`, `desiredCount`, `minCount`, `maxCount`, `scaleDown`, `schedule`, `maxHourlyPriceCents`, `constraints`. Required: none.
+  
+  Minimum key scope: `full`.
+}

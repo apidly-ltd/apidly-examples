@@ -1,0 +1,21 @@
+meta {
+  name: Export a template as a portable file
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/templates/:id/export
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+docs {
+  The file the console downloads. Secret variables appear as names in `secretEnvNames`, never with values; the registry login is never included. Send its text to `POST /templates/import` to copy it into an organization. Only your organization's own templates can be exported: a built-in template answers 409 `invalid_state` (read it with `GET /templates/{id}`).
+  
+  Minimum key scope: `full`.
+}

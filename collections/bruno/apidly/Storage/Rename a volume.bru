@@ -1,0 +1,27 @@
+meta {
+  name: Rename a volume
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/volumes/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: vol_LHXE5AUCMjAfjDpslwS6
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Changes the volume's name only. A mounted volume keeps working; deleting it then asks for the new name.
+  
+  Body fields: `name`. Required: `name`.
+  
+  Minimum key scope: `full`.
+}

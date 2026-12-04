@@ -1,0 +1,25 @@
+meta {
+  name: Deprecated: use POST /servers/{id}/recreate
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/recycle
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+docs {
+  Deprecated name of `POST /servers/{id}/recreate`: the same operation, scope, permission and answer. It keeps working for existing clients; new code calls `POST /servers/{id}/recreate`. Send an `Idempotency-Key`: a retry with the same key answers the first result and does not repeat the action.
+  
+  Minimum key scope: `servers`.
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Pause or resume a group
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/groups/:id/:action
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: grp_STJRJytEaeGzKJF7hi7E
+  action: pause
+}
+
+docs {
+  `resume` also needs `servers.deploy` (a resumed group launches servers). With spending limits per key on, a key with a monthly limit cannot create a group, resume one or change its counts or schedule (403 `forbidden`): the servers a group launches do not count toward a key's limit.
+  
+  Minimum key scope: `servers`.
+}

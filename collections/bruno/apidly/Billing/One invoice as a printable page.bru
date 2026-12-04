@@ -1,0 +1,25 @@
+meta {
+  name: One invoice as a printable page
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/invoices/:id
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~lang: 
+}
+
+params:path {
+  id: inv_sNNHvkr2MqCd4Pfj7c7k
+}
+
+docs {
+  Returns `text/html`: the invoice page the console opens (bill-to details, lines, total). `lang` picks the label language (English otherwise). 404 for an invoice of another organization.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Change the display name, language or time zone
+  type: http
+  seq: 23
+}
+
+patch {
+  url: {{baseUrl}}/me/profile
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Send only the fields to change. `locale` is one of the site's languages; `timeZone` an IANA name such as `Europe/Berlin` (null = UTC). Nothing else of the account can change through an API key.
+  
+  Body fields: `name`, `locale`, `timeZone`. Required: none.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Delete a group (its servers keep running, unmanaged)
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/groups/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: grp_STJRJytEaeGzKJF7hi7E
+}
+
+docs {
+  Delete a group (its servers keep running, unmanaged). Needs an API key with scope `full` or higher and the `automation.manage` and `servers.destroy` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

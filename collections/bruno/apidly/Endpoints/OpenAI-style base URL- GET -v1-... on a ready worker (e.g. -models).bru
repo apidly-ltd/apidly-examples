@@ -1,0 +1,22 @@
+meta {
+  name: OpenAI-style base URL: GET /v1/... on a ready worker (e.g. /models)
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/openai/v1/:...path
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  ...path: ...path_sample
+}
+
+docs {
+  Same as the proxy with the worker path `/v1/{path}`: set `base_url` to `.../endpoints/{id}/openai/v1` in an OpenAI SDK and use your API key as the key. Streaming answers pass through. Token counts in the request log come from `usage` in non-streaming JSON answers. The key needs `endpoints.invoke`: a key with its own permission list must include it, and a key without a list has it only while the member who created it holds it (every built-in role does); otherwise the answer is 403 `forbidden`.
+  
+  Minimum key scope: `read`.
+}

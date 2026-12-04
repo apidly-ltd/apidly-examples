@@ -1,0 +1,17 @@
+meta {
+  name: Serverless endpoints
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/endpoints
+  body: none
+  auth: inherit
+}
+
+docs {
+  Workers are ordinary servers billed by the second like any server, from the moment they start until they are released; there is no per-request price. Available only when serverless endpoints are switched on for the account (404 `feature_unavailable` otherwise).
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,17 @@
+meta {
+  name: This document
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/openapi.json
+  body: none
+  auth: inherit
+}
+
+docs {
+  Public: no API key needed.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Add an SSH public key
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/ssh-keys
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Add an SSH public key. Needs an API key with scope `full` or higher and the `ssh_keys.manage` permission.
+  
+  Body fields: `name`, `publicKey`. Required: `name`, `publicKey`.
+  
+  Minimum key scope: `full`.
+}

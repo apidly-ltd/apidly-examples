@@ -1,0 +1,21 @@
+meta {
+  name: Free volumes a server of this plan can mount
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/volumes/fit?plan=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  plan: 
+}
+
+docs {
+  A volume lives on one set of hardware, so a server that mounts it must run there. `fits` lists the ids of the organization's free volumes whose hardware can run the plan now (a volume whose fit cannot be told right now counts as fitting); `checked` is how many were looked at (at most 20).
+  
+  Minimum key scope: `read`.
+}

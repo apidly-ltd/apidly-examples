@@ -1,0 +1,27 @@
+meta {
+  name: Rotate a registry login's username or token
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/registries/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: reg_NfEJAc8iJUBvxN6bCa8o
+}
+
+body:json {
+  {}
+}
+
+docs {
+  The host does not change; add a new login for another host.
+  
+  Body fields: `username`, `token`. Required: none.
+  
+  Minimum key scope: `full`.
+}

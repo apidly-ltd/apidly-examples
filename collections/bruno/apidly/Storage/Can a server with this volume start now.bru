@@ -1,0 +1,21 @@
+meta {
+  name: Can a server with this volume start now
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/volumes/:id/availability
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: vol_LHXE5AUCMjAfjDpslwS6
+}
+
+docs {
+  A volume is tied to one set of hardware. `state`: `available_now` (the `plans` listed can start there now), `busy` (a server with the volume cannot start right now; try again later), `no_fit` (an older volume placed by region only, where none of the plans checked can run: delete it to stop its charge), `in_use` (mounted by a server), `legacy` (no storage behind it), `unknown` (the hardware could not be queried).
+  
+  Minimum key scope: `read`.
+}

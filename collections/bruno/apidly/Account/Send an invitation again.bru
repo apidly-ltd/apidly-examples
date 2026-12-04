@@ -1,0 +1,21 @@
+meta {
+  name: Send an invitation again
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/team/invitations/:id/resend
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tea_fZarMQqq9IlL5DyTOMGC
+}
+
+docs {
+  A fresh link valid for 7 days; the old link stops working.
+  
+  Minimum key scope: `full`.
+}

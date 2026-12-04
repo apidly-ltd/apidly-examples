@@ -1,0 +1,17 @@
+meta {
+  name: The profile of the key's member
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/me/profile
+  body: none
+  auth: inherit
+}
+
+docs {
+  Display name, language and time zone of the member who created the key. The e-mail address, password and two-factor are never readable or changeable with an API key: change them in the console, signed in. Notification switches: `GET /notification-preferences`.
+  
+  Minimum key scope: `full`.
+}

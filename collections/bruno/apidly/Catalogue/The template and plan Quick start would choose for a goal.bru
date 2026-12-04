@@ -1,0 +1,23 @@
+meta {
+  name: The template and plan Quick start would choose for a goal
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/quickstart
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~goal: 
+  ~maxHourlyUsd: 
+  ~hours: 
+}
+
+docs {
+  Same rules as the console's Quick start: the goal's first template in the catalogue that has an available plan, then the cheapest available plan that meets its GPU memory and hardware needs (single GPU first, the recommended memory when it is offered at a sensible price). `maxHourlyUsd` keeps only plans whose price per running hour (compute and the template's disk) is within it; when none fits, the cheapest fit is returned with `budget: "over"`. `hours` adds `totalMicros`, the running cost for that long. `status`: `ok`, `no_capacity` (the template exists but nothing available fits; `template` is set) or `no_template`. Without `goal` the answer is the goal menu: `status: "choose_goal"` and `goalOptions`, each goal with its English title, template and all-in price per running hour. `stoppedHourlyMicros` is what the disk keeps costing while the server is stopped. Nothing is reserved or launched.
+  
+  Minimum key scope: `read`.
+}

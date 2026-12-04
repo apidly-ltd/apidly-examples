@@ -1,0 +1,17 @@
+meta {
+  name: Monthly budget, alert levels and this month's spend
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/budget
+  body: none
+  auth: inherit
+}
+
+docs {
+  Monthly budget, alert levels and this month's spend. Needs an API key with scope `read` or higher and the `billing.view` permission.
+  
+  Minimum key scope: `read`.
+}

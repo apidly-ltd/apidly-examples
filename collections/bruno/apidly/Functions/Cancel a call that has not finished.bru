@@ -1,0 +1,22 @@
+meta {
+  name: Cancel a call that has not finished
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/functions/:name/calls/:callId/cancel
+  body: none
+  auth: inherit
+}
+
+params:path {
+  name: name_sample
+  callId: cal_Uc0cpIzB7rktIcacjwXX
+}
+
+docs {
+  A running call is told to stop, best effort (its handler cannot be interrupted, its answer is dropped). A call that already finished is returned unchanged.
+  
+  Minimum key scope: `servers`.
+}

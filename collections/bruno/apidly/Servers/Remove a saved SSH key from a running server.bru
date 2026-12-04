@@ -1,0 +1,22 @@
+meta {
+  name: Remove a saved SSH key from a running server
+  type: http
+  seq: 32
+}
+
+delete {
+  url: {{baseUrl}}/servers/:id/ssh-keys/:keyId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+  keyId: key_Y6fXOMrziK3LAmzZMoXN
+}
+
+docs {
+  The key stays saved in the organization. Returns the updated list.
+  
+  Minimum key scope: `full`.
+}

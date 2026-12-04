@@ -1,0 +1,22 @@
+meta {
+  name: Private image registries (never tokens)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/registries
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  Private image registries (never tokens). Needs an API key with scope `read` or higher.
+  
+  Minimum key scope: `read`.
+}

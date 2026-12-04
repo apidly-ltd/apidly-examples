@@ -1,0 +1,31 @@
+meta {
+  name: Resume, cancel, restart or roll back an endpoint's rolling update
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/rollout
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Changing what workers are launched with (`PATCH` with `templateId`, `diskGb`, `env` or `constraints`, or editing the template) starts a rolling update: for each old worker a new one is started (at most `rolloutMaxSurge` at a time) and, once it is healthy, the old one stops taking requests, finishes what it has (up to 5 minutes) and is released, so capacity never drops. If a new worker fails, the update pauses and says why; with `autoRollback` on, a new worker that fails its health check rolls the update back by itself instead (once: an automatic rollback never rolls back again). `action`: `resume` a paused update, `cancel` a running one (workers keep running as they are), `start` one again for workers still on an older setup, `rollback` to the settings from before the update (answers 409 `cannot_roll_back` when they are unknown, for example after a template edit: restore the template's earlier revision instead). Send an `Idempotency-Key`: a retry with the same key answers the first result and does not repeat the action.
+  
+  Body fields: `action`. Required: `action`.
+  
+  Minimum key scope: `full`.
+}

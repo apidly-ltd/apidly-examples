@@ -1,0 +1,23 @@
+meta {
+  name: Change notification switches
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/notification-preferences
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `org` rows (webhook) need webhook management; categories you leave out are unchanged.
+  
+  Body fields: `weeklySummary`, `runningReminderHours`, `user`, `org`. Required: none.
+  
+  Minimum key scope: `full`.
+}

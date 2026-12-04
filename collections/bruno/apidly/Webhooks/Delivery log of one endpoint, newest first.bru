@@ -1,0 +1,25 @@
+meta {
+  name: Delivery log of one endpoint, newest first
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/webhooks/:id/deliveries
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+}
+
+params:path {
+  id: whk_0Bkw2ovCBxJZqJWEkotC
+}
+
+docs {
+  Delivery log of one endpoint, newest first. Needs an API key with scope `full` or higher and the `webhooks.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

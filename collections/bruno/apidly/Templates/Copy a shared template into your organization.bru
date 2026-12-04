@@ -1,0 +1,25 @@
+meta {
+  name: Copy a shared template into your organization
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/template-shares/:token/import
+  body: none
+  auth: inherit
+}
+
+params:path {
+  token: token_sample
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+docs {
+  `token` is the 32-character token of a share link (`/t/{token}`). 404 when the link is revoked, expired or unknown.
+  
+  Minimum key scope: `full`.
+}

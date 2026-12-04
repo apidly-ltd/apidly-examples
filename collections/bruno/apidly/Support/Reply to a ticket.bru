@@ -1,0 +1,31 @@
+meta {
+  name: Reply to a ticket
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/support/tickets/:id/messages
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: sup_268MPAJ1vtwLWoCyPQlr
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Reopens the ticket. 409 `ticket_closed` on a closed ticket.
+  
+  Body fields: `message`. Required: `message`.
+  
+  Minimum key scope: `servers`.
+}

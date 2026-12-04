@@ -1,0 +1,22 @@
+meta {
+  name: Pause (refuse requests, release workers), stop (refuse requests, keep workers stopped) or resume an endpoint
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/:action
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  action: pause
+}
+
+docs {
+  `resume` works from `paused` and from `stopped` alike (on an `active` endpoint it only clears the count of failed worker starts): the endpoint answers `status: active` at once and its workers come back on the next scaling pass (stopped workers are started again, released ones are replaced by new ones). 404 `feature_unavailable` for `stop` and `resume` while serverless is switched off for the platform; `pause` always works. `resume` is refused with 403 `member_limit_reached` for a team member at their monthly spending limit.
+  
+  Minimum key scope: `full`.
+}

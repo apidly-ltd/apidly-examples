@@ -1,0 +1,27 @@
+meta {
+  name: Invite a person by email
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/team/invitations
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `role` is `admin`, `member` (default) or a custom role id from `GET /team/roles`. The key's creator cannot grant permissions they lack (403 `role_escalation`). The invitation mail is sent and the link is valid for 7 days.
+  
+  Body fields: `email`, `role`. Required: `email`.
+  
+  Minimum key scope: `full`.
+}

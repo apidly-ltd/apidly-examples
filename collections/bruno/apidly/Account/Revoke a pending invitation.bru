@@ -1,0 +1,21 @@
+meta {
+  name: Revoke a pending invitation
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/team/invitations/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tea_fZarMQqq9IlL5DyTOMGC
+}
+
+docs {
+  Revoke a pending invitation. Needs an API key with scope `full` or higher and the `team.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

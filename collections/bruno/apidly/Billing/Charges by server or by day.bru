@@ -1,0 +1,26 @@
+meta {
+  name: Charges by server or by day
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/usage
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~from: 
+  ~to: 
+  ~groupBy: 
+  ~serverId: 
+}
+
+docs {
+  `groupBy` is `instance` (default), `day` (UTC), `gpu`, `member` (who requested the server), `template`, `tag` or `apiKey` (the API key the server was launched with; `key` is the key id and `label` its name, kept after the key is revoked; servers launched without a key, from the console, a schedule or a group, have the key `none`). Under `tag` a server with several tags appears under each of them and untagged spend has the key `none`, so rows can add up to more than `totalMicros`, which counts every charge once. `serverId` (with `instance` or `day` only, else 400 `invalid_query`) keeps just that server's compute and disk charges: `groupBy=day&serverId=...` is one server's charges per UTC day. Volume charges belong to no server and are left out then.
+  
+  Minimum key scope: `read`.
+}

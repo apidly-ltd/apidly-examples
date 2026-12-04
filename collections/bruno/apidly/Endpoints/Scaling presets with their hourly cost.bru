@@ -1,0 +1,21 @@
+meta {
+  name: Scaling presets with their hourly cost
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/presets
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  Three presets, each a set of six scaling settings: `scale_to_zero` (nothing runs with no traffic, workers released after 60 s idle; the first request waits for a cold start), `always_warm` (one worker always running, released down to it after 10 minutes idle) and `burst` (one running and one stopped warm worker, room for at least 5, a 2 s queue target and 2 minutes idle). Costs come from the plan's live price: `idleHourlyMicros` with no traffic (minimum workers running plus the warm workers' disks), `maxHourlyMicros` at full load (never above the hourly spend cap; `maxWorkersAfterCap` says how many workers that is). `current` is true for the preset the endpoint already matches. Worker groups keep their own floors and ceilings (`hasGroups`).
+  
+  Minimum key scope: `read`.
+}

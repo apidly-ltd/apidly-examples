@@ -1,0 +1,31 @@
+meta {
+  name: Clone a volume
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/volumes/:id/clone
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: vol_LHXE5AUCMjAfjDpslwS6
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Creates a new volume that starts as a copy of this one's data. Every field is optional: `planId` places the new volume on hardware that offers that GPU plan now (default the source's plan; 400 `volume_plan_required` when the source has none), `sizeGb` must be at least the source's size (default its size; 400 `invalid_input` when smaller), `name` defaults to the source's name with " copy". Send `shownHourlyMicros` from `GET /volumes/options?planId=&sizeGb=` to be refused (409 `price_changed`) when the price rose. The new volume is priced, checked and billed exactly like `POST /volumes`: per second from creation until it is deleted, and the balance must cover its first day (402). The source must be free or mounted by a server (409 `volume_in_use` while it is imported into or deleted; 409 `volume_unavailable` for a volume with no storage behind it). Write to the source while it is cloned and the copy may hold some of those writes, not all.
+  
+  Body fields: `name`, `sizeGb`, `planId`, `shownHourlyMicros`. Required: none.
+  
+  Minimum key scope: `full`.
+}

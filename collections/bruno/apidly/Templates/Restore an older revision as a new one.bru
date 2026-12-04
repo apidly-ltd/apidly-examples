@@ -1,0 +1,22 @@
+meta {
+  name: Restore an older revision as a new one
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/templates/:id/revisions/:rev/restore
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+  rev: 2
+}
+
+docs {
+  History is never rewritten: the restored copy becomes the newest revision.
+  
+  Minimum key scope: `full`.
+}

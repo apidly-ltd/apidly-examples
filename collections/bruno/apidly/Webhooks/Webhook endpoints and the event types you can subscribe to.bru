@@ -1,0 +1,17 @@
+meta {
+  name: Webhook endpoints and the event types you can subscribe to
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/webhooks
+  body: none
+  auth: inherit
+}
+
+docs {
+  Webhook endpoints carry signing details, so reading them needs `webhooks.manage`, which only the `full` scope reaches: a `read` or `servers` key gets 403 `insufficient_scope`.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Lifecycle events of a server, newest first
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/events
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Lifecycle events of a server, newest first. Needs an API key with scope `read` or higher and the `servers.view` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

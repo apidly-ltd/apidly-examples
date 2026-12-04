@@ -1,0 +1,27 @@
+meta {
+  name: Apply a scaling preset
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/presets
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Sets the preset's six scaling settings in one change (recorded as a `preset` release). It never starts a rolling update: what workers are launched with does not change.
+  
+  Body fields: `preset`. Required: `preset`.
+  
+  Minimum key scope: `full`.
+}

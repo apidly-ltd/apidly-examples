@@ -1,0 +1,21 @@
+meta {
+  name: Interruptible server: the maximum price and the highest it may be raised to
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/max-price
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Both values are null when the server is not interruptible.
+  
+  Minimum key scope: `read`.
+}

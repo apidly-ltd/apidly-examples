@@ -1,0 +1,26 @@
+meta {
+  name: State of one call, with its value or error once finished
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/functions/:name/calls/:callId
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~waitSeconds: 
+}
+
+params:path {
+  name: name_sample
+  callId: cal_Uc0cpIzB7rktIcacjwXX
+}
+
+docs {
+  With `waitSeconds` (up to 60) the answer comes as soon as the call has ended, or after that many seconds with the call as it is then; repeat to wait longer. Each key may make at most 30 waiting calls a minute. The key needs `endpoints.invoke` (any scope will do).
+  
+  Minimum key scope: `read`.
+}

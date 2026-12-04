@@ -1,0 +1,21 @@
+meta {
+  name: Live worker status as a Server-Sent Events stream
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/workers/stream
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  Answers `text/event-stream`. The first event is `snapshot` (`{ workers }`: the same worker objects as `workers` in `GET /endpoints/{id}`, destroyed servers left out). After it, `worker` events (`{ change, worker }`, `change` is `added`, `updated` or `removed`; a removed worker is only `{ id }`) arrive when a worker's state changes, and a `: heartbeat` comment every 15 seconds. The stream ends after about 4.5 minutes with an `end` event (`{ reason: "max_duration" }`; or an `error` event with `code` `not_found` or `internal`); open it again. Access is checked again about every 15 seconds: when the key is revoked or expires, or its creator leaves the organization, the stream ends with `end` `{ reason: "access_revoked" }`, and opening it again answers the refusal. Each key may open at most 20 streams a minute (then 429 `rate_limited` with `Retry-After`). Every connection starts with a fresh `snapshot`, so a reconnect that sends `Last-Event-ID` loses nothing. The state is read from our own records about every 3 seconds; it is the same state `GET /endpoints/{id}` returns.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: One month's statement with totals, servers and volumes
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/statements/:month
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~format: 
+  ~lang: 
+}
+
+params:path {
+  month: 2026-03
+}
+
+docs {
+  `month` is `YYYY-MM` (UTC). 404 for a month before the organization existed or in the future. `?format=csv` downloads the per-server and per-volume rows as CSV (`text/csv`) instead of JSON. `?format=pdf` downloads the printable statement (`application/pdf`): seller and customer details, opening and closing balance, top-ups, adjustments and refunds, and usage per server and volume, with the same figures as the JSON. `lang` picks the label language for the PDF (English when the embedded font cannot draw that script).
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Rename the organization or change its billing email or country
+  type: http
+  seq: 19
+}
+
+patch {
+  url: {{baseUrl}}/organization
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Send only the fields to change. `country` is a two-letter code; `billingEmail` and `country` take null to clear.
+  
+  Body fields: `name`, `billingEmail`, `country`. Required: none.
+  
+  Minimum key scope: `full`.
+}

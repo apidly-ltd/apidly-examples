@@ -1,0 +1,25 @@
+meta {
+  name: Recent async jobs of an endpoint
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/jobs
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  Recent async jobs of an endpoint. Needs an API key with scope `read` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

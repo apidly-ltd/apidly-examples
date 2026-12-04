@@ -1,0 +1,22 @@
+meta {
+  name: GPU models with the lowest price and best availability
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/gpus
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  GPU models with the lowest price and best availability. Needs an API key with scope `read` or higher.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Create a template from an exported file
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/templates/import
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `json` is the text of a file from `GET /templates/{id}/export` (or the console's Export). Secret variables arrive blank and the registry unset. 400 `invalid_file` when it is not such a file.
+  
+  Body fields: `json`. Required: `json`.
+  
+  Minimum key scope: `full`.
+}

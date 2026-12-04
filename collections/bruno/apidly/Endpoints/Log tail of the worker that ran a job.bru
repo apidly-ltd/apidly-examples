@@ -1,0 +1,26 @@
+meta {
+  name: Log tail of the worker that ran a job
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/jobs/:jobId/logs
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~tail: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  jobId: job_JL9Ibm6Iqryr3dbYn2g6
+}
+
+docs {
+  For a failed job: what its worker printed. The lines are the tail of that worker's server log read now (the same scrubbed lines as `GET /servers/{id}/logs`); the server log has no time per line, so they may include lines of other jobs on the same worker. `available: false` with `reason` `not_dispatched` (the job never reached a worker), `worker_gone` (the worker was released; its log went with it) or `unreadable` (try again). Not an invoke route: a key bound to one endpoint gets 403.
+  
+  Minimum key scope: `read`.
+}

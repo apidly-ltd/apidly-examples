@@ -1,0 +1,27 @@
+meta {
+  name: Replace name, description and permissions of a custom role
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/team/roles/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: tea_fZarMQqq9IlL5DyTOMGC
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Every member who holds the role follows the new permissions on their next request. Owner only.
+  
+  Body fields: `name`, `description`, `permissions`. Required: `name`, `permissions`.
+  
+  Minimum key scope: `full`.
+}

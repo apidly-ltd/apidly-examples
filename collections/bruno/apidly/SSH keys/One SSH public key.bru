@@ -1,0 +1,21 @@
+meta {
+  name: One SSH public key
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/ssh-keys/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ssh_2CSUtUdxX5sV4Ecozyh5
+}
+
+docs {
+  The same fields as an item of `GET /ssh-keys`. 404 `not_found` for an id that is not a key of your organization.
+  
+  Minimum key scope: `read`.
+}

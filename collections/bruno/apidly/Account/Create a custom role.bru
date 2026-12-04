@@ -1,0 +1,27 @@
+meta {
+  name: Create a custom role
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/team/roles
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  At most 10 per organization. The key's creator must be the owner, and cannot grant permissions they lack.
+  
+  Body fields: `name`, `description`, `permissions`. Required: `name`, `permissions`.
+  
+  Minimum key scope: `full`.
+}

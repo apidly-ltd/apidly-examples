@@ -1,0 +1,22 @@
+meta {
+  name: Regions your servers run in
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/regions
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  Plans are not pinned to a region; a server is placed on the best matching hardware at launch.
+  
+  Minimum key scope: `read`.
+}

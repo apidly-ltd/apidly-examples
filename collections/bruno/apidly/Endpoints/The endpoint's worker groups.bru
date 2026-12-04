@@ -1,0 +1,21 @@
+meta {
+  name: The endpoint's worker groups
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/groups
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  An endpoint without groups has one implicit group made of its plan and alternative plans. Each plan shows today's price and the throughput learned from worker reports.
+  
+  Minimum key scope: `read`.
+}

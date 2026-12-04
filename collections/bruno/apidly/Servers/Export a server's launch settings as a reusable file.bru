@@ -1,0 +1,21 @@
+meta {
+  name: Export a server's launch settings as a reusable file
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/launch-file
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  The body of `POST /servers` that launches a server like this one: plan, template, label, disk size, SSH keys, environment variables, hardware requirements, fallback plans, pricing mode, the self-stop key option, the browser terminal (while the platform offers it), the server's current tags and its repeating automation rules (maximum runtime, idle stop, spend cap, weekly schedule). Keep `launchFile` in a file and send it to `POST /servers` (or `apidly deploy -f FILE`) to launch again; every rule of `POST /servers` applies then (today's price, balance, review, capacity). Nothing is created by this call. Secret rule: plain values are copied, references to your secrets store (`secret:NAME`) stay references (`secretRefs`), and secret values (launch secrets, and plain variables whose name looks like a key, token or password) are never written into the file: their names are in `secretsToFill`, to be sent as `env` when you launch. Variables the platform sets for each server are left out. Values are copied only when the key's creator launched the server or holds `servers.manage`; otherwise `env` is empty, every name is in `secretsToFill` and `valuesCopied` is false. `notCopied` names what the file cannot carry: `volume` (a volume belongs to one server at a time), `one_off_times` (a planned stop or destroy moment), `port_overrides` and `start_command` (not part of `POST /servers`). 409 `invalid_state` for a server with no saved launch settings, or one of a serverless endpoint or server group; 404 for a server outside your organization (or, for a member whose role covers only their own servers, another member's server). The export is recorded in the audit log (variable names only). 30 calls a minute per key.
+  
+  Minimum key scope: `read`.
+}

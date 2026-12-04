@@ -1,0 +1,23 @@
+meta {
+  name: Change the launch defaults
+  type: http
+  seq: 21
+}
+
+patch {
+  url: {{baseUrl}}/organization/defaults
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Send only the fields to change; `null` resets one to not chosen. 400 `invalid_ssh_key` for a key that is not in this organization.
+  
+  Body fields: `sshKeyIds`, `autoStopHours`, `region`. Required: none.
+  
+  Minimum key scope: `full`.
+}

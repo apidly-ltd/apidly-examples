@@ -1,0 +1,21 @@
+meta {
+  name: Clear every automation rule of a server
+  type: http
+  seq: 23
+}
+
+delete {
+  url: {{baseUrl}}/servers/:id/automation
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Clear every automation rule of a server. Needs an API key with scope `servers` or higher and the `automation.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `servers`.
+}

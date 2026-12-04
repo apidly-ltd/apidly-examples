@@ -1,0 +1,21 @@
+meta {
+  name: One deployed function
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/functions/:name
+  body: none
+  auth: inherit
+}
+
+params:path {
+  name: name_sample
+}
+
+docs {
+  One deployed function. Needs an API key with scope `read` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

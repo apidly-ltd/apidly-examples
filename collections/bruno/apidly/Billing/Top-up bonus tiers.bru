@@ -1,0 +1,17 @@
+meta {
+  name: Top-up bonus tiers
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/billing/topup-bonus
+  body: none
+  auth: inherit
+}
+
+docs {
+  The promotional credit a paid top-up earns: the bonus of the highest tier whose `minCents` is at most the amount paid. On the organization's first successful paid top-up of at least `firstPaymentMinCents` a fixed extra is added on top, once per organization (and not again for a card that already earned it on another organization). The amount charged never changes. The amounts are what is really granted: a bonus can be lowered so the payment keeps its margin floor. Promotional credit is used for servers like any credit but is never refunded, transferred or paid out; the bonus of a refunded or disputed payment is taken back (only what is unspent). Answers 404 `feature_unavailable` while the top-up bonus is not offered.
+  
+  Minimum key scope: `read`.
+}

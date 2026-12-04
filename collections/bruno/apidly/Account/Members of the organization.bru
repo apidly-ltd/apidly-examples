@@ -1,0 +1,22 @@
+meta {
+  name: Members of the organization
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/team/members
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  Members of the organization. Needs an API key with scope `read` or higher.
+  
+  Minimum key scope: `read`.
+}

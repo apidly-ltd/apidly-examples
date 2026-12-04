@@ -1,0 +1,31 @@
+meta {
+  name: Start a call (arguments as JSON, up to 1 MB)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/functions/:name/calls
+  body: json
+  auth: inherit
+}
+
+params:path {
+  name: name_sample
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Answers 202 with the call at once; the call runs on a ready worker (the function starts one when none is ready, which can take minutes for the first call) and its `value` or `error` is read with `GET /functions/{name}/calls/{callId}`. Calls run through the endpoint's job queue (priority, 100 waiting at most, a call that finds no worker within an hour expires). The key needs `endpoints.invoke`, as a job does. Honours `Idempotency-Key`.
+  
+  Body fields: `args`, `kwargs`, `priority`, `webhook`, `resultTtlSeconds`. Required: none.
+  
+  Minimum key scope: `servers`.
+}

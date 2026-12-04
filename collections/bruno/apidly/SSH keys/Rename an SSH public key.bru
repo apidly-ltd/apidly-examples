@@ -1,0 +1,27 @@
+meta {
+  name: Rename an SSH public key
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/ssh-keys/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ssh_2CSUtUdxX5sV4Ecozyh5
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Only the name changes; servers that already carry the key are untouched. Members can rename only their own keys.
+  
+  Body fields: `name`. Required: `name`.
+  
+  Minimum key scope: `full`.
+}

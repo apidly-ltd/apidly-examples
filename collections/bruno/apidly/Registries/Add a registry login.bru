@@ -1,0 +1,23 @@
+meta {
+  name: Add a registry login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/registries
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  The token is write-only.
+  
+  Body fields: `host`, `username`, `token`. Required: `host`, `username`, `token`.
+  
+  Minimum key scope: `full`.
+}

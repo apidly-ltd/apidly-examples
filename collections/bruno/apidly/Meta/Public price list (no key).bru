@@ -1,0 +1,22 @@
+meta {
+  name: Public price list (no key)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/public/plans
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~gpu: 
+  ~min_vram: 
+}
+
+docs {
+  Public: no API key needed, read only, any origin may read it. The plans and per-hour prices of the pricing page, for price-comparison sites and catalogue tools; also at `/pricing.json`, and as CSV at `/pricing.csv`. Prices are USD per server per hour, billed by the second. `availability` is `available`, `limited` or `sold_out`. `gpu` is a case-insensitive part of the GPU model name; `min_vram` is the memory of each GPU in GB. The answer is kept for 10 minutes; at most 120 calls a minute for each address (429 `rate_limited` with `Retry-After`).
+  
+  Minimum key scope: `read`.
+}

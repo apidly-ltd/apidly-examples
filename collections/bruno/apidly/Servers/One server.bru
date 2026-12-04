@@ -1,0 +1,21 @@
+meta {
+  name: One server
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/servers/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  A deleted server is kept: it answers 200 with `status: destroyed` and `destroyedAt` set (forever; servers are never removed from the API). 404 `not_found` only for an id that never was a server of your organization. `requested` lists what the server was requested with.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Persistent volumes
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/volumes
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  Mount one by passing `volumeId` (and optionally `volumeMountPath`) when you request a server with `POST /deployments`.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: What one server has cost
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/billing
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Compute, storage, data transfer and total since the server was created and for the current UTC month. Data transfer is the fair-use charge above the included amount (0 when nothing was charged).
+  
+  Minimum key scope: `read`.
+}

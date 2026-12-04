@@ -1,0 +1,22 @@
+meta {
+  name: Pending invitations, newest first
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/team/invitations
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  Pending invitations, newest first. Needs an API key with scope `full` or higher and the `team.manage` permission.
+  
+  Minimum key scope: `full`.
+}

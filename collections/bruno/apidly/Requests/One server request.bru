@@ -1,0 +1,21 @@
+meta {
+  name: One server request
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/deployments/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: dep_7fHwjYC4QhM7h7J0HuQe
+}
+
+docs {
+  One server request. Needs an API key with scope `read` or higher and the `servers.view` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Hourly charges of one server
+  type: http
+  seq: 29
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/usage
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~from: 
+  ~to: 
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  `usage` has one row per hour and kind (compute, storage or transfer); `totals` are bigint micros as strings. `from` defaults to the hour the server was created.
+  
+  Minimum key scope: `read`.
+}

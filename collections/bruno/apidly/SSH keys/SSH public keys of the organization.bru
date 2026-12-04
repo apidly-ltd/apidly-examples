@@ -1,0 +1,22 @@
+meta {
+  name: SSH public keys of the organization
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/ssh-keys
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  SSH public keys of the organization. Needs an API key with scope `read` or higher.
+  
+  Minimum key scope: `read`.
+}

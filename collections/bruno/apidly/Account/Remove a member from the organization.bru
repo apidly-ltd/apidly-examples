@@ -1,0 +1,21 @@
+meta {
+  name: Remove a member from the organization
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/team/members/:userId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  userId: usr_uA8qFG9n9Z05Oiq0fcp1
+}
+
+docs {
+  A key cannot remove the member who created it (403 `forbidden`); leave from the console.
+  
+  Minimum key scope: `full`.
+}

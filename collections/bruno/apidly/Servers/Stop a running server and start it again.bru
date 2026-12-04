@@ -1,0 +1,21 @@
+meta {
+  name: Stop a running server and start it again
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/hard-reboot
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Unlike `restart`, the server is stopped first and started again by the next minute job, which gives the container a clean start. Files, `/workspace` included, are kept; the uptime the operating system reports is the hardware's and does not reset. 409 `invalid_state` unless the server is running.
+  
+  Minimum key scope: `servers`.
+}

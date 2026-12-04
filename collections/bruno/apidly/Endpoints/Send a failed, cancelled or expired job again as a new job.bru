@@ -1,0 +1,32 @@
+meta {
+  name: Send a failed, cancelled or expired job again as a new job
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/jobs/:jobId/retry
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  jobId: job_JL9Ibm6Iqryr3dbYn2g6
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Answers 202 with a NEW job that carries the original's request, path, method, cost and webhook setting, with `retryOf` set to the original's id. `priority`, `queueTtlSeconds` and `resultTtlSeconds` are the original's unless the body sets them. Counts like any submit: the endpoint must be active (409 `endpoint_not_active`; 409 `spend_cap_reached` when its monthly spending cap paused it) and at most 100 jobs may wait (429 `too_many_jobs`). 409 `job_not_retryable` when the job succeeded or has not ended; 409 `job_request_gone` when its request body is no longer stored (a body is deleted when a job ends unless it was submitted with `keepRequest: true`; a job without a body can always be retried). Needs `endpoints.invoke`, as submitting does. Honours `Idempotency-Key`: a repeat with the same key answers the same new job.
+  
+  Body fields: `priority`, `queueTtlSeconds`, `resultTtlSeconds`. Required: none.
+  
+  Minimum key scope: `servers`.
+}

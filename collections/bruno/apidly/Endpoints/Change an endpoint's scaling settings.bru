@@ -1,0 +1,27 @@
+meta {
+  name: Change an endpoint's scaling settings
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/endpoints/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Change an endpoint's scaling settings. Needs an API key with scope `full` or higher and the `endpoints.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Body fields: `name`, `healthPath`, `minWorkers`, `maxWorkers`, `idleSeconds`, `targetConcurrency`, `startupSeconds`, `coldStartNote`, `maxHourlySpendUsd`, `monthlySpendCapUsd`, `resumeAtNewMonth`, `releaseStoppedAtCap`, `minWarmWorkers`, `warmPercent`, `maxQueueSeconds`, `targetQueueSeconds`, `fallbackPlanIds`, `jobMode`, `jobTimeoutSeconds`, `rolloutMaxSurge`, `autoRollback`, `rateLimitPerMinute`, `templateId`, `diskGb`, `env`, `envKeep`, `constraints`. Required: none.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Remove an SSH public key
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/ssh-keys/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ssh_2CSUtUdxX5sV4Ecozyh5
+}
+
+docs {
+  Remove an SSH public key. Needs an API key with scope `full` or higher and the `ssh_keys.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

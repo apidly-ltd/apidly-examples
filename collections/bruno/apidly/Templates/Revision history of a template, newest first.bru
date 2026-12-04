@@ -1,0 +1,21 @@
+meta {
+  name: Revision history of a template, newest first
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/templates/:id/revisions
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+docs {
+  Secret values are never included.
+  
+  Minimum key scope: `read`.
+}

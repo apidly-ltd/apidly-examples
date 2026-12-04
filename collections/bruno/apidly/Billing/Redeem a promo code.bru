@@ -1,0 +1,29 @@
+meta {
+  name: Redeem a promo code
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/billing/promo
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {
+    "code": "WELCOME10"
+  }
+}
+
+docs {
+  Adds the code's promotional credit to the balance, like **Redeem a code** in the console. Promotional credit is never refundable. An unknown, expired or used-up code answers 400 `invalid_code` (it never says which); 409 `already_redeemed` when this organization, its owner or the caller used it before; 400 `not_new_account` for a code that is only for new accounts. At most 5 attempts a minute and 20 an hour per organization. Send an `Idempotency-Key`: a retry after a lost answer returns the first answer instead of 409 `already_redeemed`.
+  
+  Body fields: `code`. Required: `code`.
+  
+  Minimum key scope: `full`.
+}

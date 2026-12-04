@@ -1,0 +1,17 @@
+meta {
+  name: Launch defaults of the organization
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/organization/defaults
+  body: none
+  auth: inherit
+}
+
+docs {
+  What every launch starts with when the request leaves it out: `sshKeyIds` (installed by `POST /servers` without `sshKeyIds`, preselected in the console), `autoStopHours` (when 1 or more, added by `POST /servers` without `automation`, and prefilled in the console; `0` and `null` add no automatic stop to an API launch. The 2-hour stop on an account's first server is a console form default only: while this is null, Quick start and the deploy wizard switch it on in the form and set it on the new server after the launch; `POST /servers` itself never adds it) and `region` (a soft preference: Quick start and `GET /quickstart` suggest a plan offered there when one fits; it never limits where a server runs). Any key may read them.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Status of one job, with its answer once finished
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/jobs/:jobId
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~waitSeconds: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  jobId: job_JL9Ibm6Iqryr3dbYn2g6
+}
+
+docs {
+  `job.result` holds the worker's answer: `status`, `contentType`, `bytes`, and `body` as text (`encoding: utf8`) for text and JSON answers, else base64. With `waitSeconds` (up to 60) the answer comes as soon as the job has ended, or after that many seconds with the job as it is then; repeat the call to wait longer. A waiting call holds no database connection and counts once against the read limit; each key may make at most 30 calls per minute that wait (then 429 `rate_limited` with `Retry-After`). The key needs `endpoints.invoke`, as submitting a job does, but any scope will do: a key with its own permission list must include it, and a key without a list has it only while the member who created it holds it (every built-in role does); otherwise the answer is 403 `forbidden`.
+  
+  Minimum key scope: `read`.
+}

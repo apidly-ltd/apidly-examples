@@ -1,0 +1,23 @@
+meta {
+  name: Turn auto top-up off
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/billing/auto-topup
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Body `{ "enabled": false }`. Turns the organization's auto top-up off; the saved amount and threshold are kept, so the console can turn it back on with the same values. Turning it off again answers the same. Turning it on (`enabled: true`) is refused with 403 `forbidden`: that needs the authorisation the console shows to a person, so an API key can never start automatic charges. Behind a switch: 404 `feature_unavailable` while it is off.
+  
+  Body fields: `enabled`. Required: `enabled`.
+  
+  Minimum key scope: `full`.
+}

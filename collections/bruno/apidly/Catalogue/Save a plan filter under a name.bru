@@ -1,0 +1,27 @@
+meta {
+  name: Save a plan filter under a name
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/plan-filters
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  409 `limit_reached` at 10 saved filters, 409 `name_taken` when the name (ignoring case) is in use.
+  
+  Body fields: `name`, `filters`. Required: `name`.
+  
+  Minimum key scope: `servers`.
+}

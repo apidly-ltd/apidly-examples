@@ -1,0 +1,26 @@
+meta {
+  name: Recent log lines of the function's workers
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/functions/:name/logs
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~tail: 
+  ~worker: 
+}
+
+params:path {
+  name: name_sample
+}
+
+docs {
+  What the function printed, and its tracebacks: one block per worker, the same scrubbed lines as `GET /endpoints/{id}/logs`. `tail` is the number of lines (1 to 500, default 100).
+  
+  Minimum key scope: `read`.
+}

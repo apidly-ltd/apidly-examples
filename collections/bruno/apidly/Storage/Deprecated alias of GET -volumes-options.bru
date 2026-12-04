@@ -1,0 +1,22 @@
+meta {
+  name: Deprecated alias of GET /volumes/options
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/volumes/offers?sizeGb=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  sizeGb: 
+  ~planId: 
+}
+
+docs {
+  Same query and answer as `GET /volumes/options`; answered until 2027-05-31. Use `GET /volumes/options`.
+  
+  Minimum key scope: `read`.
+}

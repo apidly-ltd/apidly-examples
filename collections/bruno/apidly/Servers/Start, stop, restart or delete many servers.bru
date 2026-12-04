@@ -1,0 +1,28 @@
+meta {
+  name: Start, stop, restart or delete many servers
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/servers/bulk
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "action": "stop",
+    "serverIds": [
+      "ins_example"
+    ]
+  }
+}
+
+docs {
+  One `action` (`start`, `stop`, `restart` or `destroy`) for up to 100 servers in one call, counted as one write against the key's rate limit. Each server gets the checks of its one-server call, one after the other: the call answers 200 even when some servers could not take the action, and each entry of `results` is `ok: true` with the server's new `status`, or `ok: false` with the `error` that server would have answered alone (`not_found` for an id that is not yours, `invalid_state` when its status does not allow the action, `transfer_in_progress` while a copy or backup on it is unfinished, unless `force: true`, `internal` when something unexpected failed for that server: the others keep their results; check its status before you retry it). The permission is checked once for the whole call: `servers.manage` for start, stop and restart, `servers.destroy` for destroy (403 `forbidden`). A `start` with a key at its spending limit answers 403 `key_limit_reached` before any server is touched. Duplicate ids count once. A destroy cannot be undone. Select by tags instead of ids: `tags` (one or more) picks every server of your organization that is not deleted and carries all of them (for a member whose role covers only their own servers, only those), at most 100 (400 `invalid_request` above that); `matched` lists them. `dryRun: true` with `tags` answers `matched` and touches nothing. A destroy by tags needs `expectCount`, the number of servers you expect to delete: when the tags match another number nothing is touched (409 `confirmation_mismatch`). Send `serverIds` or `tags`, not both.
+  
+  Body fields: `action`, `serverIds`, `tags`, `expectCount`, `dryRun`, `force`. Required: `action`.
+  
+  Minimum key scope: `servers`.
+}

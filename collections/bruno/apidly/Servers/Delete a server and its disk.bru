@@ -1,0 +1,25 @@
+meta {
+  name: Delete a server and its disk
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/servers/:id
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~force: 
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Answers 200 with the server already in `status: destroyed` (no intermediate state). From then on `GET /servers/{id}` answers 200 with `status: destroyed`, `GET /servers` leaves it out unless `status=destroyed` is asked for, and a second `DELETE` answers 409 `invalid_state`. 409 `transfer_in_progress` while a backup or copy of it is unfinished (`?force=true` goes ahead). An attached volume is kept.
+  
+  Minimum key scope: `servers`.
+}

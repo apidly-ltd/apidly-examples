@@ -1,0 +1,21 @@
+meta {
+  name: Send one past delivery again
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/webhooks/deliveries/:deliveryId/redeliver
+  body: none
+  auth: inherit
+}
+
+params:path {
+  deliveryId: del_7ftMHiWYcDutpBFKnKKs
+}
+
+docs {
+  Same payload, new delivery row.
+  
+  Minimum key scope: `full`.
+}

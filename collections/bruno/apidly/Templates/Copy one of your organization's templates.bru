@@ -1,0 +1,25 @@
+meta {
+  name: Copy one of your organization's templates
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/templates/:id/duplicate
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+docs {
+  Copy one of your organization's templates. Needs an API key with scope `full` or higher and the `templates.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

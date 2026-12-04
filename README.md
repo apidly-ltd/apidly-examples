@@ -24,6 +24,7 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 06 | [Terraform](./06-terraform-server): a priced, capped server (provider installed locally) | `terraform plan` |
 | 07 | [GitHub Actions](./07-github-actions-deploy): deploy with the CLI and a secret key | copy `deploy.yml` |
 | 08 | [Budget guard](./08-budget-guard): exit-code spend check that can stop servers | `node guard.mjs` |
+| — | [API collections](./collections): every REST operation for Postman and Bruno, built from the live OpenAPI | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
 

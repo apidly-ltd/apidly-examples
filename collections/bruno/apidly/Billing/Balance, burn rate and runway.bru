@@ -1,0 +1,17 @@
+meta {
+  name: Balance, burn rate and runway
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/balance
+  body: none
+  auth: inherit
+}
+
+docs {
+  Balance, burn rate and runway. Needs an API key with scope `read` or higher and the `billing.view` permission.
+  
+  Minimum key scope: `read`.
+}

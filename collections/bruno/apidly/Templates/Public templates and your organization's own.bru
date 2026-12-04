@@ -1,0 +1,26 @@
+meta {
+  name: Public templates and your organization's own
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/templates
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~q: 
+  ~category: 
+  ~source: 
+  ~vramGb: 
+}
+
+docs {
+  Optional filters: `q` (up to 60 characters, case-insensitive, found in the name, slug, summary, image or category), `category`, `source` (`builtin` for the public catalogue, `own` for your organization's templates) and `vramGb` (only templates whose `minVramGb` is at most this, so they run on a GPU with that much memory). Repeat the same filters on every page so the `cursor` stays valid.
+  
+  Minimum key scope: `read`.
+}

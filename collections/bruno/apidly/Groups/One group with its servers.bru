@@ -1,0 +1,21 @@
+meta {
+  name: One group with its servers
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/groups/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: grp_STJRJytEaeGzKJF7hi7E
+}
+
+docs {
+  One group with its servers. Needs an API key with scope `read` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

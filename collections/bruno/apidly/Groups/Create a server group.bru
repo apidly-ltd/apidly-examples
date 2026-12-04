@@ -1,0 +1,27 @@
+meta {
+  name: Create a server group
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/groups
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Optional `constraints` (the hardware requirements of `POST /servers`: `cpuFamily`, `minDiskBandwidthMBps`, `minPcieBandwidthGBps`, `staticIp`, `region`, `hosting`, `reliability`, `minCpuCores`, `minRamGb`, `minDownMbps`, `minUpMbps`, `minCudaMajor`, `directPorts`) are stored on the group and sent with every server it launches, merged with the template's own needs. Requirements the plan's hardware cannot meet answer 409 `constraint_unavailable` with the missing keys in `error.unmet`, and nothing is created. When the plan later stops meeting them, the group records a `constraint_unavailable` event instead of launching, and pauses after three refused launches in a row. `shownHourlyMicros` is the price of one server you were shown (compute plus disk): 409 `price_changed` with both prices when it is higher today, and no group is created. Servers the group starts later are charged at the price of that moment, never above `maxHourlyPriceCents` (compute) when it is set. Send an `Idempotency-Key`: a retry with the same key answers the first result and does not repeat the action.
+  
+  Body fields: `shownHourlyMicros`, `name`, `planId`, `templateId`, `diskGb`, `sshKeyIds`, `env`, `maxHourlyPriceCents`, `constraints`, `desiredCount`, `minCount`, `maxCount`, `scaleDown`, `schedule`. Required: `name`, `planId`, `templateId`, `diskGb`, `desiredCount`.
+  
+  Minimum key scope: `full`.
+}

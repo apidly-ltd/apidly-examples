@@ -1,0 +1,17 @@
+meta {
+  name: The organization, the key and the wallet
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: inherit
+}
+
+docs {
+  A per-server token (`apc_srv_...`, from "Allow this server to stop itself") may call this too; it then gets `{ org, key: { kind: "server" }, server }` without a balance.
+  
+  Minimum key scope: `read`.
+}

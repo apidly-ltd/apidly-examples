@@ -1,0 +1,27 @@
+meta {
+  name: Run one command on a stopped server
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/exec
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Runs a single command through the platform's constrained command runner (not an interactive shell; use SSH for that). The runner works only while the server is stopped (409 `exec_needs_stopped` on a running one) and only for `ls`, `du` and `rm` (400 `command_refused`). Waits up to 40 seconds for the output (`timedOut`); a call that is still running at 45 seconds ends with 504 `exec_timeout`. `output` is scrubbed and capped at 64 KB (`truncated`); `timedOut: true` means no result arrived in time and the command may still be running. The creator of the key must be an owner, an admin or the member who launched the server. 20 commands per minute per user. The audit log keeps the first 200 characters of the command, never the output.
+  
+  Body fields: `command`. Required: `command`.
+  
+  Minimum key scope: `servers`.
+}

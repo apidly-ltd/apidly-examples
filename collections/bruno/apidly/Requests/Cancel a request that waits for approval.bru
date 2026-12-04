@@ -1,0 +1,21 @@
+meta {
+  name: Cancel a request that waits for approval
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/deployments/:id/cancel
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: dep_7fHwjYC4QhM7h7J0HuQe
+}
+
+docs {
+  Cancel a request that waits for approval. Needs an API key with scope `servers` or higher and the `servers.deploy` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `servers`.
+}

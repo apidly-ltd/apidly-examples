@@ -1,0 +1,22 @@
+meta {
+  name: Cancel a job that has not finished
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/jobs/:jobId/cancel
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  jobId: job_JL9Ibm6Iqryr3dbYn2g6
+}
+
+docs {
+  Needs `endpoints.invoke`, as submitting a job does: a key with its own permission list must include it, and a key without a list has it only while the member who created it holds it (every built-in role does); otherwise the answer is 403 `forbidden`. A job that already finished is returned unchanged.
+  
+  Minimum key scope: `servers`.
+}

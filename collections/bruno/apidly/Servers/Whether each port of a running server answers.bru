@@ -1,0 +1,21 @@
+meta {
+  name: Whether each port of a running server answers
+  type: http
+  seq: 36
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/portal-health
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  One probe per mapped port, from our side: `reachable` is true when it answers, false when not (yet), null when not probed. 409 `invalid_state` unless the server is running.
+  
+  Minimum key scope: `read`.
+}

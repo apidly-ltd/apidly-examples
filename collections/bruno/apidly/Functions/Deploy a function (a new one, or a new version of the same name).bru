@@ -1,0 +1,27 @@
+meta {
+  name: Deploy a function (a new one, or a new version of the same name)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/functions
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Sends a Python package (text files, at most 50 files and 256 KB in total) and the function to run. Answers 201 for a new function and 200 when the name was already deployed: the package and settings are replaced, `version` goes up and the endpoint's rolling update swaps the workers; asking for another GPU moves the function to a new endpoint. Workers start on the first call (`minWorkers` is 0) and are released after `ttlSeconds` without a call. Arguments and results are JSON. `requirements` are pip package names with optional version bounds. Needs `endpoints.manage`; 404 `feature_unavailable` while serverless endpoints are off; 400 `gpu_not_found` for a GPU no plan offers; 409 `gpu_unavailable` when none is available; 409 `template_unavailable`; 409 `too_many_endpoints` at 10 functions.
+  
+  Body fields: `name`, `tag`, `entry`, `attr`, `files`, `requirements`, `gpu`, `ttlSeconds`, `timeoutSeconds`, `maxWorkers`, `concurrency`, `diskGb`, `env`. Required: `name`, `entry`, `attr`, `files`.
+  
+  Minimum key scope: `full`.
+}

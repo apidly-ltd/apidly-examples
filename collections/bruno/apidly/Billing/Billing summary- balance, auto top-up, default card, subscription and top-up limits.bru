@@ -1,0 +1,17 @@
+meta {
+  name: Billing summary: balance, auto top-up, default card, subscription and top-up limits
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/billing/summary
+  body: none
+  auth: inherit
+}
+
+docs {
+  Read-only: the figures the console's billing page shows. The default card is its brand and last 4 digits only (null when none is saved or it cannot be read). Changing the auto top-up, the card or the subscription is done in the console.
+  
+  Minimum key scope: `read`.
+}

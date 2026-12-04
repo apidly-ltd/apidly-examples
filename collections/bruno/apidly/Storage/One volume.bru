@@ -1,0 +1,21 @@
+meta {
+  name: One volume
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/volumes/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: vol_LHXE5AUCMjAfjDpslwS6
+}
+
+docs {
+  One volume. Needs an API key with scope `read` or higher and the `servers.view` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

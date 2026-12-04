@@ -1,0 +1,23 @@
+meta {
+  name: Measured performance per GPU class
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/benchmarks
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~gpu: 
+}
+
+docs {
+  Figures we measured ourselves with a fixed, synthetic suite (FP16 and FP32 matrix multiply, ResNet-50 inference, a small transformer forward pass, VRAM copy bandwidth): the median over the runs of each class, with each run's value in `samples`. Results vary between hardware; classes we have not measured are absent. `perDollar` uses our current price. Filter with `gpu` (exact model name).
+  
+  Minimum key scope: `read`.
+}

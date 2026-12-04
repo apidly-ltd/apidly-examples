@@ -1,0 +1,27 @@
+meta {
+  name: Create an endpoint
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/endpoints
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Workers are ordinary servers billed by the second like any server, from the moment they start until they are released; there is no per-request price. Available only when serverless endpoints are switched on for the account (404 `feature_unavailable` otherwise). Workers are requested by the same rules as a manual server (approval, balance, price). `shownHourlyMicros` is the price of one worker you were shown: 409 `price_changed` with both prices when it is higher today, and no endpoint is created. A team member at their monthly spending limit cannot create an endpoint (403 `member_limit_reached`).
+  
+  Body fields: `name`, `planId`, `templateId`, `diskGb`, `env`, `constraints`, `httpPort`, `healthPath`, `minWorkers`, `maxWorkers`, `idleSeconds`, `targetConcurrency`, `startupSeconds`, `coldStartNote`, `maxHourlySpendUsd`, `monthlySpendCapUsd`, `resumeAtNewMonth`, `releaseStoppedAtCap`, `minWarmWorkers`, `warmPercent`, `maxQueueSeconds`, `targetQueueSeconds`, `fallbackPlanIds`, `jobMode`, `jobTimeoutSeconds`, `rolloutMaxSurge`, `autoRollback`, `rateLimitPerMinute`, `shownHourlyMicros`. Required: none.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Mark every in-app notification as read
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/notifications/read
+  body: none
+  auth: inherit
+}
+
+docs {
+  Marks the notifications that `GET /notifications` lists: those about the key's organization. The member's other notifications stay as they are.
+  
+  Minimum key scope: `servers`.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Raise the maximum price of an interruptible server
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/max-price
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+body:json {
+  {}
+}
+
+docs {
+  The maximum can only go up, and never above the limit from `GET /servers/{id}/max-price`. 409 `invalid_state` for a server that is not interruptible, 400 `above_cap` or `invalid_price` for a value that is refused.
+  
+  Body fields: `maxHourlyPriceMicros`. Required: `maxHourlyPriceMicros`.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Create a webhook endpoint
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/webhooks
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  The signing `secret` is shown only in this response. `format` picks the body: `json` (default, signed) or a chat app (`slack`, `discord`, `teams`), whose URL must be that app's incoming-webhook address (400 `url_not_chat_webhook` otherwise). Chat messages carry no signature header and never contain secrets, variable values or connection details.
+  
+  Body fields: `url`, `format`, `description`, `events`. Required: `url`, `events`.
+  
+  Minimum key scope: `full`.
+}

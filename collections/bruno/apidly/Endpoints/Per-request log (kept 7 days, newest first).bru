@@ -1,0 +1,29 @@
+meta {
+  name: Per-request log (kept 7 days, newest first)
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/requests
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~status: 
+  ~kind: 
+  ~limit: 
+  ~before: 
+  ~format: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  One row per proxied request or job dispatch: id (the `X-Request-Id`), time, status, our error code when we answered, latency, queue time, worker id, bytes in and out, load units, and token counts for non-streaming OpenAI-style JSON answers. Never a body or header value. `format=csv` downloads the same rows.
+  
+  Minimum key scope: `read`.
+}

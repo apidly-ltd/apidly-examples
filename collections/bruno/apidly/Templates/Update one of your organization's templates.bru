@@ -1,0 +1,27 @@
+meta {
+  name: Update one of your organization's templates
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/templates/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Update one of your organization's templates. Needs an API key with scope `full` or higher and the `templates.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Body fields: `name`, `summary`, `description`, `image`, `tag`, `launchMode`, `env`, `secretEnv`, `ports`, `startScript`, `onStart`, `args`, `appPort`, `defaultDiskGb`, `minVramGb`, `constraints`, `recommendedVramGb`, `inference`, `registryId`, `latestCudaTag`. Required: none.
+  
+  Minimum key scope: `full`.
+}

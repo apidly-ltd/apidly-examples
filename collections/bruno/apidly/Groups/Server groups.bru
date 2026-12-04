@@ -1,0 +1,17 @@
+meta {
+  name: Server groups
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/groups
+  body: none
+  auth: inherit
+}
+
+docs {
+  Server groups. Needs an API key with scope `read` or higher.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Create a share link for one of your organization's templates
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/templates/:id/share
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Anyone with the link sees the template's name, description, image, ports, minimum GPU memory and the NAMES of its plain environment variables, and can copy it into their own organization. Secret values, registry logins and (unless `includeStartScript` is true) the start script are never shared.
+  
+  Body fields: `displayName`, `includeStartScript`, `expiresInDays`. Required: none.
+  
+  Minimum key scope: `full`.
+}

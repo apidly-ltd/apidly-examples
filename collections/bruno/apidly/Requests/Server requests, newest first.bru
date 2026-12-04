@@ -1,0 +1,23 @@
+meta {
+  name: Server requests, newest first
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/deployments
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~status: 
+}
+
+docs {
+  Server requests, newest first. Needs an API key with scope `read` or higher and the `servers.view` permission.
+  
+  Minimum key scope: `read`.
+}

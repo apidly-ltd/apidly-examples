@@ -1,0 +1,27 @@
+meta {
+  name: Your servers, newest first
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/servers
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~includeDestroyed: 
+  ~status: 
+  ~pricing: 
+  ~q: 
+  ~tag: 
+}
+
+docs {
+  Optional filters: `status` (comma-separated, for example `running,stopped`; naming `destroyed` also lists destroyed servers), `pricing`, `tag` (comma-separated; a server must carry every tag listed, for example `tag=team-a,batch`) and `q` (up to 60 characters, case-insensitive, found in the id, label, GPU model, note or any tag). Repeat the same filters on every page so the `cursor` stays valid.
+  
+  Minimum key scope: `read`.
+}

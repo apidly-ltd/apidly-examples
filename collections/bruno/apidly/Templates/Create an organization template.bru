@@ -1,0 +1,27 @@
+meta {
+  name: Create an organization template
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/templates
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Create an organization template. Needs an API key with scope `full` or higher and the `templates.manage` permission.
+  
+  Body fields: `name`, `summary`, `description`, `image`, `tag`, `launchMode`, `env`, `secretEnv`, `ports`, `startScript`, `onStart`, `args`, `appPort`, `defaultDiskGb`, `minVramGb`, `constraints`, `recommendedVramGb`, `inference`, `registryId`, `latestCudaTag`, `inheritSecretsFrom`, `kind`. Required: `name`, `image`, `launchMode`.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Share links of a template
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/templates/:id/share
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+docs {
+  Share links of a template. Needs an API key with scope `full` or higher and the `templates.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

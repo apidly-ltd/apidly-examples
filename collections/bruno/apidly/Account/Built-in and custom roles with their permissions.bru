@@ -1,0 +1,17 @@
+meta {
+  name: Built-in and custom roles with their permissions
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/team/roles
+  body: none
+  auth: inherit
+}
+
+docs {
+  Built-in and custom roles with their permissions. Needs an API key with scope `full` or higher and the `team.manage` permission.
+  
+  Minimum key scope: `full`.
+}

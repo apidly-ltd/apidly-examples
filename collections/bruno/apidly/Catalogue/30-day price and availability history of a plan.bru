@@ -1,0 +1,21 @@
+meta {
+  name: 30-day price and availability history of a plan
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/plans/:id/history
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: pln_hOqBHkMZ7OuFjOUvlsSF
+}
+
+docs {
+  30-day price and availability history of a plan. Needs an API key with scope `read` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

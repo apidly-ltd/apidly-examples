@@ -1,0 +1,21 @@
+meta {
+  name: Deployed functions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/functions
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~tag: 
+}
+
+docs {
+  Functions deployed in the organization (at most 100), by name. `tag` keeps those with that label. A function is a serverless endpoint of its own that loads your Python code: workers start on the first call and are released after the function's idle time-to-live.
+  
+  Minimum key scope: `read`.
+}

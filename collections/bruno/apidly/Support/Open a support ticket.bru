@@ -1,0 +1,27 @@
+meta {
+  name: Open a support ticket
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/support/tickets
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Staff answer by e-mail and in the console. `priority` is `low`, `normal` or `high`. `serverId` is added to the text as the related server.
+  
+  Body fields: `subject`, `category`, `priority`, `message`, `serverId`. Required: `subject`, `message`.
+  
+  Minimum key scope: `servers`.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Payment receipt (PDF) of one top-up
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/ledger/:id/receipt
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~lang: 
+}
+
+params:path {
+  id: led_b7b8JM0kMNCtTftCR0kW
+}
+
+docs {
+  `id` is the `id` of a ledger entry of type `topup`. Returns `application/pdf`: date, amount, currency, payment reference and balance after. 404 when the entry is not a top-up of this organization. `lang` picks the label language (English when the embedded font cannot draw that script).
+  
+  Minimum key scope: `read`.
+}

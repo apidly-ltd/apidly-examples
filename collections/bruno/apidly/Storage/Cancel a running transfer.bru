@@ -1,0 +1,21 @@
+meta {
+  name: Cancel a running transfer
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/transfers/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: xfr_leWFPe4nHI87zkMplIuZ
+}
+
+docs {
+  Cancel a running transfer. Needs an API key with scope `full` or higher and the `servers.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

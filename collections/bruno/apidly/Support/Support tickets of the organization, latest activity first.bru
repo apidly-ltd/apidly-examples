@@ -1,0 +1,23 @@
+meta {
+  name: Support tickets of the organization, latest activity first
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/support/tickets
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~status: 
+}
+
+docs {
+  Cursor-paged without a cap: follow `nextCursor` until it is null to read every ticket, however many there are. The cursor is stable while tickets change.
+  
+  Minimum key scope: `read`.
+}

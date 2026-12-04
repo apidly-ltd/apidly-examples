@@ -1,0 +1,29 @@
+meta {
+  name: Start a hosted checkout to add credit
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/topups
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {
+    "amountCents": 2500
+  }
+}
+
+docs {
+  Returns a checkout URL to open in a browser. `acceptTerms: true` is the same express request and acknowledgement the console asks for. The API never charges a saved card.
+  
+  Body fields: `amountCents`, `acceptTerms`. Required: `amountCents`, `acceptTerms`.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Queue an async job (request up to 1 MB)
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/jobs
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Answers 202 with the job at once. The stored request is sent to a ready worker (the endpoint starts one when none is ready). Mode `sync`: the platform holds the request for the answer, so a job may last at most 280 seconds. Mode `kit`: the worker runs the worker kit, accepts the job at once and posts the answer back; up to one hour. The answer (up to 4 MB) is kept 24 hours (`resultTtlSeconds` keeps it less); set `webhook` for an `endpoint.job.completed` event. At most 100 jobs wait per endpoint; a job that finds no worker within an hour (`queueTtlSeconds` sooner) expires. Waiting jobs go to workers by `priority` (higher first, oldest first within one priority; strict, so a lower priority waits while higher ones wait, until its queue time ends); a job sent while a worker is free may start at once unless a higher-priority job is waiting. The key needs `endpoints.invoke`: a key with its own permission list must include it, and a key without a list has it only while the member who created it holds it (every built-in role does); otherwise the answer is 403 `forbidden`. A paused or stopped endpoint answers 409 `endpoint_not_active`, or 409 `spend_cap_reached` when its monthly spending cap paused it. Optional request headers on the proxy: `X-Apidly-Cost` (1-100, default 1) is the load the request counts for in scaling; `X-Session-Id` (1-128 of letters, digits, `._:-`) keeps requests with the same value on the same worker while it stays healthy (30 minutes after last use). When no worker is ready a request is held up to the endpoint's `maxQueueSeconds` (default 300, at most 900) before 503 `queue_timeout`; one request is held for at most 240 seconds, so a longer setting ends in 503 with `Retry-After` at that point. The first request after an idle period can take several minutes (cold start): use the async jobs route or keep one warm worker. Every answer carries `X-Request-Id`, `X-Worker-Id` and `X-Queue-Ms`.
+  
+  Body fields: `path`, `method`, `query`, `input`, `bodyBase64`, `contentType`, `webhook`, `cost`, `priority`, `queueTtlSeconds`, `resultTtlSeconds`, `keepRequest`. Required: `path`.
+  
+  Minimum key scope: `servers`.
+}

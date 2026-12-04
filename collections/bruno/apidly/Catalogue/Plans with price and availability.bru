@@ -1,0 +1,48 @@
+meta {
+  name: Plans with price and availability
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/plans
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~gpu: 
+  ~minVramGb: 
+  ~maxVramGb: 
+  ~minGpus: 
+  ~maxGpus: 
+  ~minDiskGb: 
+  ~minRamGb: 
+  ~minVcpus: 
+  ~cpuFamily: 
+  ~minDiskBandwidthMBps: 
+  ~minPcieBandwidthGBps: 
+  ~staticIp: 
+  ~minDownMbps: 
+  ~minUpMbps: 
+  ~minCudaMajor: 
+  ~directPorts: 
+  ~reliability: 
+  ~region: 
+  ~hosting: 
+  ~maxPriceUsd: 
+  ~maxInterruptiblePriceUsd: 
+  ~minPerfIndex: 
+  ~minPerfScore: 
+  ~availability: 
+  ~sort: 
+  ~query: 
+}
+
+docs {
+  Filters and sort run on the server with the pricing page's rules. `minVramGb` is the memory of each GPU. `minRamGb`, `minVcpus`, `region`, `hosting`, `cpuFamily`, `minDiskBandwidthMBps`, `minPcieBandwidthGBps` (compared at 0.1 GB/s), `minDownMbps`, `minUpMbps`, `minCudaMajor`, `directPorts=true` and `reliability=high` keep plans whose hardware can meet them (pass the same values as `constraints` when you request the server); a plan whose snapshot has no disk or PCIe figure never passes those two. `maxPriceUsd` is per hour, for the cheapest option matching `region` and `hosting`; `maxInterruptiblePriceUsd` keeps plans whose interruptible price is at or below it (a plan without one never passes). `sort`: `recommended` (default), `price` (cheapest first), `perf` (highest Apidly performance index first), `perf_per_dollar` (index per USD per hour), `vram`; ties break by price, then id, so a `cursor` is stable as long as you repeat the same filters and sort. `maxVramGb`, `minGpus`, `maxGpus` and `minDiskGb` bound the memory of each GPU, the GPU count and the plan's disk. `query` sets the same filters as one line of `KEY OP VALUE` terms that must all hold, for example `vram>=24 gpus>=2 price<1.5 region=eu sort=perf_per_dollar` (quote a value with spaces: `gpu="rtx 4090"`). Keys and operators: `gpu =` (text), `gpus` and `vram` (`= >= <= > <`), `ram`, `cpu`, `disk` (`>= >`), `price` and `interruptible_price` (`<= <`, USD per hour), `perf >=` (Apidly performance index), `cpu_family =`, `disk_speed` (`>= >`, MB/s), `pcie >=` (GB/s), `down` and `up` (`>= >`, Mbps), `cuda` (`>= >`, CUDA major), `direct_ports =` (`true` or `false`), `reliability =` (`high`), `fixed_ip =` (`true` or `false`), `region =`, `hosting =`, `availability =`, `sort =`. Whole-number keys read `>` as the next number. The query is combined with the other parameters; a filter given both ways with different values, an unknown key, a wrong operator or a bad value answers 400 `invalid_query` with the reason.
+  
+  Minimum key scope: `read`.
+}

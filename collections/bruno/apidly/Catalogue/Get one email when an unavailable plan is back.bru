@@ -1,0 +1,23 @@
+meta {
+  name: Get one email when an unavailable plan is back
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/plan-watches
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Watches a plan that is unavailable for 14 days on behalf of the key's member; one email goes to them when it is available again. `consent: true` is their request for that email. Repeating the call renews the watch. 409 `plan_available` when the plan can be deployed now, 409 `limit_reached` when too many plans are watched.
+  
+  Body fields: `planId`, `consent`. Required: `planId`, `consent`.
+  
+  Minimum key scope: `servers`.
+}

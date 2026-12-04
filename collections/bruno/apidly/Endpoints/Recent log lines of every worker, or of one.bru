@@ -1,0 +1,26 @@
+meta {
+  name: Recent log lines of every worker, or of one
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/logs
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~tail: 
+  ~worker: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  One block per worker server (at most 12 per call; `skipped` counts the rest), or only the worker named by `worker` (404 when it is not one of the endpoint's workers): the same scrubbed lines as `GET /servers/{id}/logs`. A worker whose log cannot be read right now comes back with empty `logs` and `error: true`.
+  
+  Minimum key scope: `read`.
+}

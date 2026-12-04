@@ -1,0 +1,27 @@
+meta {
+  name: Change a member's role
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/team/members/:userId
+  body: json
+  auth: inherit
+}
+
+params:path {
+  userId: usr_uA8qFG9n9Z05Oiq0fcp1
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Same rules as the console: no escalation beyond the key creator's own permissions (403 `role_escalation`), the last owner keeps the role (403 `last_owner`).
+  
+  Body fields: `role`. Required: `role`.
+  
+  Minimum key scope: `full`.
+}

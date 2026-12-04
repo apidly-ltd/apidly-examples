@@ -1,0 +1,21 @@
+meta {
+  name: Revoke an API key
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api-keys/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: key_Y6fXOMrziK3LAmzZMoXN
+}
+
+docs {
+  Revoke an API key. Needs an API key with scope `full` or higher and the `api_keys.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

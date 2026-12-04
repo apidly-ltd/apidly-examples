@@ -1,0 +1,17 @@
+meta {
+  name: Plans the key's member is watching
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/plan-watches
+  body: none
+  auth: inherit
+}
+
+docs {
+  Only watches started in the key's organization. A watch the member started in another organization is not listed.
+  
+  Minimum key scope: `read`.
+}

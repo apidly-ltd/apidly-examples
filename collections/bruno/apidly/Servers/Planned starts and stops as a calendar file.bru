@@ -1,0 +1,25 @@
+meta {
+  name: Planned starts and stops as a calendar file
+  type: http
+  seq: 35
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/automation/calendar
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~weeks: 
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Returns `text/calendar` (iCalendar) for a calendar app: one event per weekly-schedule window in the next `weeks` (default 4, at most 12), plus a scheduled stop or destroy when one is set. Times are in UTC with daylight-saving changes already applied. Rules without a fixed time (idle stop, maximum runtime, spend cap) are not in it. A destroyed server gives an empty calendar.
+  
+  Minimum key scope: `read`.
+}

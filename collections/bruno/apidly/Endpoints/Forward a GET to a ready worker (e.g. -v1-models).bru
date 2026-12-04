@@ -1,0 +1,22 @@
+meta {
+  name: Forward a GET to a ready worker (e.g. /v1/models)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/proxy/:...path
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  ...path: ...path_sample
+}
+
+docs {
+  Any path after `/proxy/` is sent to the worker's HTTP server, with the query string and body (up to 4 MB). The answer (status, body, content type) streams back unchanged; the worker's address is never shown. When no worker is ready the answer is 503 `no_worker_ready` with `Retry-After`, and a key with scope `servers` or higher also asks for a worker to start. Requests longer than 300 seconds are cut off. Per key 600 and per endpoint 1200 requests per minute; an endpoint's `rateLimitPerMinute` lowers its own limit, and then every answer also carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (epoch seconds), and a 429 `rate_limited` carries `Retry-After`. The key needs `endpoints.invoke`: a key with its own permission list must include it, and a key without a list has it only while the member who created it holds it (every built-in role does); otherwise the answer is 403 `forbidden`.
+  
+  Minimum key scope: `read`.
+}

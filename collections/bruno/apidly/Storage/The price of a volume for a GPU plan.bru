@@ -1,0 +1,22 @@
+meta {
+  name: The price of a volume for a GPU plan
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/volumes/options?sizeGb=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  sizeGb: 
+  ~planId: 
+}
+
+docs {
+  With `planId`: `option` is the price of a volume of `sizeGb` on hardware that has that plan now (`offer` is its deprecated name, same object) (409 `no_volume_space` when none has room). `perGbMonthMicros` is our price per GB per 30-day month. Without `planId`: storage prices by region only, kept for older clients (a volume cannot be created from them).
+  
+  Minimum key scope: `read`.
+}

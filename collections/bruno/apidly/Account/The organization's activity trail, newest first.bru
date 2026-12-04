@@ -1,0 +1,26 @@
+meta {
+  name: The organization's activity trail, newest first
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/activity
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~actor: 
+  ~category: 
+  ~cursor: 
+  ~from: 
+  ~to: 
+  ~limit: 
+}
+
+docs {
+  Addresses are masked to the /24 unless the key's creator is the owner.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Restore an earlier release (rollback)
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/releases/:version/restore
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+  version: version_sample
+}
+
+docs {
+  Puts the release's settings back through the same path as `PATCH /endpoints/{id}`, sending only what differs from now: a change of template, disk, variables, hardware requirements or model cache starts a rolling update, scaling changes apply at once. Recorded as a new `restore` release. `changed: false` when the endpoint already has those settings. 409 `release_not_restorable` when the stored settings are no longer accepted. A template whose content was edited since is used as it is now.
+  
+  Minimum key scope: `full`.
+}

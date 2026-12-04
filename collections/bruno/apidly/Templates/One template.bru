@@ -1,0 +1,21 @@
+meta {
+  name: One template
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/templates/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+docs {
+  `id` is a template id or the slug the catalogue lists (`pytorch`). Built-in templates are shown read-only (`custom: false`).
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Send a test event
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/webhooks/:id/test
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: whk_0Bkw2ovCBxJZqJWEkotC
+}
+
+docs {
+  A `webhook.test` event now (one attempt, never counted against the endpoint): the signed envelope for a `json` webhook, a short test message for a chat-app webhook.
+  
+  Minimum key scope: `full`.
+}

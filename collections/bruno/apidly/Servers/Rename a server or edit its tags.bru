@@ -1,0 +1,27 @@
+meta {
+  name: Rename a server or edit its tags
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/servers/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Send `label`, `note` (plain text up to 2,000 characters, `null` or an empty string clears it; shown as text, kept with us and never sent to the hardware; the audit log records only that it changed), `autoExtend`, `keepOnStartError` and/or tags. `keepOnStartError: true` means a fatal error the app prints while starting never closes this server automatically: it is reported in `startWarning` and you decide. `autoExtend: true` moves the server onto a new hardware shortly before its hardware's availability period ends (`availableUntil`): same plan, template, variables and SSH keys; the disk contents are NOT moved, so keep what matters in cloud storage. Not offered for a server with a volume or a reserved term (409 `auto_extend_unavailable`); 404 `feature_unavailable` while the platform has it switched off. Tags: `tags` replaces the list, `addTags` and `removeTags` edit it (remove first, then add). Up to 10 tags of 1 to 32 characters (`a-z`, `0-9`, `-`, `_`, `.`, `:`; the first is a letter or digit). 400 `too_many_tags` when the result would exceed 10. Tags are yours: they are shown in the console, webhooks and the usage export, and never leave Apidly.
+  
+  Body fields: `autoExtend`, `keepOnStartError`, `label`, `note`, `tags`, `addTags`, `removeTags`. Required: none.
+  
+  Minimum key scope: `servers`.
+}

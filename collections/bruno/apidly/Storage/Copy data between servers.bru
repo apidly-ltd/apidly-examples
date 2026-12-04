@@ -1,0 +1,25 @@
+meta {
+  name: Copy data between servers
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/transfers
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Both servers must be running. Other transfer kinds answer 404 `feature_unavailable` while they are not available on your account.
+  
+  Minimum key scope: `servers`.
+}

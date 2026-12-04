@@ -1,0 +1,27 @@
+meta {
+  name: Create a volume
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/volumes
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A volume lives on one set of hardware and only a server on that hardware can mount it. Send the `planId` of the GPU plan you will use and the `shownHourlyMicros` from `GET /volumes/options?planId=`: the volume is created on hardware that offers that plan right now, and every server that mounts it runs there. Billed per second from creation until it is deleted; the balance must cover its first day (402). A key at its monthly spending limit answers 403 `key_limit_reached`, and the volume's storage counts toward the limit of the key that created it. A team member at their monthly spending limit is refused with 403 `member_limit_reached`. Refused when the price rose (409 `price_changed`), when no hardware of the plan has room for the size (409 `no_volume_space`), and without `planId` (400 `volume_plan_required`; `region` alone is no longer accepted).
+  
+  Body fields: `name`, `sizeGb`, `planId`, `region`, `shownHourlyMicros`. Required: `name`, `sizeGb`, `shownHourlyMicros`.
+  
+  Minimum key scope: `full`.
+}

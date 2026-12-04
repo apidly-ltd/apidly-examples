@@ -1,0 +1,21 @@
+meta {
+  name: Delete a saved plan filter
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/plan-filters/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: pla_hOxiwu8tqjdfJmbW0Acv
+}
+
+docs {
+  Needs the same `servers` scope as saving one.
+  
+  Minimum key scope: `servers`.
+}

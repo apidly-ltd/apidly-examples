@@ -1,0 +1,21 @@
+meta {
+  name: Close a ticket
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/support/tickets/:id/close
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: sup_268MPAJ1vtwLWoCyPQlr
+}
+
+docs {
+  Close a ticket. Needs an API key with scope `servers` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `servers`.
+}

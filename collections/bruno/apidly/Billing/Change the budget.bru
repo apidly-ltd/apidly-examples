@@ -1,0 +1,23 @@
+meta {
+  name: Change the budget
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/budget
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Amounts are in cents; a key present is changed, `null` clears the amount.
+  
+  Body fields: `monthlyBudgetCents`, `alertThresholds`, `hardStop`, `lowBalanceCents`, `confirmHardStop`. Required: none.
+  
+  Minimum key scope: `full`.
+}

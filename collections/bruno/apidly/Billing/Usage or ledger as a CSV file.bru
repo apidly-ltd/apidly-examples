@@ -1,0 +1,25 @@
+meta {
+  name: Usage or ledger as a CSV file
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/billing/export
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~kind: 
+  ~groupBy: 
+  ~from: 
+  ~to: 
+  ~type: 
+}
+
+docs {
+  Returns `text/csv` for the whole range (not one page). `kind=usage` groups by `groupBy` (`instance`, `day`, `gpu`, `member`, `template`, `tag`, or `detail` for one row per day, server and kind; under `tag` a server with several tags is counted under each); its range defaults to this month and is at most two years. `kind=ledger` covers `from`/`to` (at most two years) and, without `from`, the last 12 months up to `to` (default now); for older entries pass `from`. Optionally one `type`. Cells are formula-safe.
+  
+  Minimum key scope: `read`.
+}

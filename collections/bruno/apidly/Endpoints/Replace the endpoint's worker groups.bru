@@ -1,0 +1,27 @@
+meta {
+  name: Replace the endpoint's worker groups
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/endpoints/:id/groups
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Up to 5 groups, each with up to 3 GPU plans tried in order (a plan belongs to one group only), a minimum, a maximum and an optional price limit per worker per hour. Groups are filled in the order given: the next group gets workers when the earlier ones are full or cannot start one (no hardware free, or every plan above the price limit). The first group's plans also become the endpoint's `planId` and `fallbackPlanIds`. An empty list returns to one implicit group. Workers already running keep running.
+  
+  Body fields: `groups`. Required: `groups`.
+  
+  Minimum key scope: `full`.
+}

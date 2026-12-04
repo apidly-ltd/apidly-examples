@@ -1,0 +1,25 @@
+meta {
+  name: Invoices, receipts and statements, newest first
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/invoices
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~kind: 
+  ~from: 
+  ~to: 
+}
+
+docs {
+  Optional filters: `kind`, and `from` (inclusive) and `to` (exclusive) as a date or date-time. Repeat the same filters on every page so the `cursor` stays valid.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: One transfer
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/transfers/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: xfr_leWFPe4nHI87zkMplIuZ
+}
+
+docs {
+  One transfer. Needs an API key with scope `read` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

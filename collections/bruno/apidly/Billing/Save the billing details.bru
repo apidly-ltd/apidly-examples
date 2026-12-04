@@ -1,0 +1,23 @@
+meta {
+  name: Save the billing details
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{baseUrl}}/billing/details
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Save the billing details. Needs an API key with scope `full` or higher and the `billing.manage` permission.
+  
+  Body fields: `billingName`, `line1`, `line2`, `city`, `state`, `postalCode`, `country`, `taxId`. Required: `billingName`, `line1`, `line2`, `city`, `state`, `postalCode`, `country`, `taxId`.
+  
+  Minimum key scope: `full`.
+}

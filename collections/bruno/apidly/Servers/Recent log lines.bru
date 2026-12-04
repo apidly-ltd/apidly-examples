@@ -1,0 +1,28 @@
+meta {
+  name: Recent log lines
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/logs
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~tail: 
+  ~since: 
+  ~until: 
+  ~after: 
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  The server returns the last lines of its output, with no time of its own per line and no paging. `since` / `until` keep only lines that START with an ISO 8601 date-time naming its zone (`2026-11-24T10:00:00Z`, `2026-11-24 10:00:00,123+02:00`, optionally in brackets); a line without a time that follows a timed one belongs to it; lines before the first timed line have no known time, are left out and counted in `timeFilter.untimedLines`. A time window reads the last 1000 lines and returns at most `tail` of the newest matching ones; `timeFilter.mayBeIncomplete` is true when older lines of the window may exist beyond what the server returned. `cursor` names the last lines of this answer: pass it back as `after` to get only the lines written since (all of them up to the 1000 read, `tail` does not cut them); `gap: true` when the lines the cursor named were no longer in the log (more than 1000 lines in between, or the container restarted), and the whole read is returned.
+  
+  Minimum key scope: `read`.
+}

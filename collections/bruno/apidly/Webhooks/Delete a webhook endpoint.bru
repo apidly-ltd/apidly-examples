@@ -1,0 +1,21 @@
+meta {
+  name: Delete a webhook endpoint
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/webhooks/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: whk_0Bkw2ovCBxJZqJWEkotC
+}
+
+docs {
+  Delete a webhook endpoint. Needs an API key with scope `full` or higher and the `webhooks.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Set or remove a member's monthly spending limit
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{baseUrl}}/team/members/:userId/spending-limit
+  body: json
+  auth: inherit
+}
+
+params:path {
+  userId: usr_uA8qFG9n9Z05Oiq0fcp1
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `monthlyLimitCents` in US cents; `null` removes the limit. A member's month-to-date usage is the usage this UTC month of the servers they launched, from the console or with any key. At the limit, their new launches (servers, copies, launch again), the starts of their stopped servers, creating or resuming an endpoint, creating a volume and the other actions that commit spend (each is noted on its own operation) answer 403 `member_limit_reached` until the limit is raised or the month ends; workers that a serverless endpoint or server group starts by itself are not refused with this code. Needs `team.manage` and `billing.manage`. Only an owner may change their own limit (403 `forbidden`). 404 `not_found` for someone who is not a member; 404 `feature_unavailable` while spending limits are not available.
+  
+  Body fields: `monthlyLimitCents`. Required: `monthlyLimitCents`.
+  
+  Minimum key scope: `full`.
+}

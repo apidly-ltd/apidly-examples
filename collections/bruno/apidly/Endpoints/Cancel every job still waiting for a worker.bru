@@ -1,0 +1,27 @@
+meta {
+  name: Cancel every job still waiting for a worker
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/endpoints/:id/jobs/purge
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Cancels the endpoint's jobs that are still `queued` (running jobs are not touched), each with error code `purged`; `olderThanSeconds` limits it to jobs that have waited at least that long. `dryRun: true` only counts them. Answers `{ count, dryRun }`. Acts on the jobs of every key, so a key bound to one endpoint cannot call it.
+  
+  Body fields: `olderThanSeconds`, `dryRun`. Required: none.
+  
+  Minimum key scope: `full`.
+}

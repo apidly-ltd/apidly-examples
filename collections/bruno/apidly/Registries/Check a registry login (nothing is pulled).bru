@@ -1,0 +1,21 @@
+meta {
+  name: Check a registry login (nothing is pulled)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/registries/:id/check
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: reg_NfEJAc8iJUBvxN6bCa8o
+}
+
+docs {
+  Runs the registry's own sign-in handshake against the registry host only (`GET /v2/`, then the login it asks for); no image is pulled and nothing is launched. `result`: `accepted`, `refused` (the registry said 401 or 403 to this username and token), or `unchecked` with `reason`: `auth_elsewhere` (the registry sends sign-in to another host, which is not contacted), `open` (the registry answers without a login), `no_registry_api` (no registry API at that host), `blocked_host` (the host resolves to a private or local address), `unreachable` (no answer within 5 seconds), `unexpected` (any other answer). At most 10 checks a minute per organization (429).
+  
+  Minimum key scope: `full`.
+}

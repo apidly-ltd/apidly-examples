@@ -1,0 +1,25 @@
+meta {
+  name: Past configurations of an endpoint
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/releases
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  Every saved change of the endpoint's settings is a numbered release (the last 50 are kept), newest first: who made it (`actor`, null for an automatic rollback: the member's id and display `name`; `email` is null unless the key may manage the team (`team.manage`); `apiKeyId` when made with a key), when, how (`source`: `baseline` for the settings found before the first recorded change, `create`, `update`, `preset`, `restore` with `restoredFrom`, `rollback`, `auto_rollback`), its `settings` (variable names only, never values), `changes` since the release before it and `changesFromCurrent` (what restoring it would change). `current` marks the release the endpoint matches now. The GPU plan and the name are not part of a release.
+  
+  Minimum key scope: `read`.
+}

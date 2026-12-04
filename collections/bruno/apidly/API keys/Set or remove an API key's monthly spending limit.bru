@@ -1,0 +1,27 @@
+meta {
+  name: Set or remove an API key's monthly spending limit
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api-keys/:id/spending-limit
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: key_Y6fXOMrziK3LAmzZMoXN
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `monthlyLimitCents` in US cents; `null` removes the limit. The key's month-to-date usage is the usage this UTC month of the servers and endpoints launched with it (compute, disk and data transfer) and the storage of volumes created with it. At the limit, new launches, starts and volume creates with that key answer 403 `key_limit_reached` until the limit is raised or the month ends; volumes are not deleted. The owner gets one email per key per month. A key that has a limit of its own cannot change limits (403 `forbidden`).
+  
+  Body fields: `monthlyLimitCents`. Required: `monthlyLimitCents`.
+  
+  Minimum key scope: `full`.
+}

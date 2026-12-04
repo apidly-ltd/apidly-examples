@@ -1,0 +1,22 @@
+meta {
+  name: Data transfers, newest first
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/transfers
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  Data transfers, newest first. Needs an API key with scope `read` or higher.
+  
+  Minimum key scope: `read`.
+}

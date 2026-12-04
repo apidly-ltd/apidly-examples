@@ -1,0 +1,27 @@
+meta {
+  name: Attach a saved SSH key to a running server
+  type: http
+  seq: 31
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/ssh-keys
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `keyId` is an id from `GET /ssh-keys`. 409 `invalid_state` unless the server is running. Returns the updated list.
+  
+  Body fields: `keyId`. Required: `keyId`.
+  
+  Minimum key scope: `full`.
+}

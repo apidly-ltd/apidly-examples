@@ -1,0 +1,25 @@
+meta {
+  name: Revoke share links of a template
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/templates/:id/share
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~shareId: 
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+docs {
+  Revokes one link with `?shareId=`, or every active link of the template when omitted. Any other query parameter answers 400 `invalid_query`.
+  
+  Minimum key scope: `full`.
+}

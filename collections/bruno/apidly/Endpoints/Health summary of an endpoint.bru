@@ -1,0 +1,21 @@
+meta {
+  name: Health summary of an endpoint
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/health
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  One read-only answer from what we already record: workers by state, the queue (waiting and running jobs, age of the oldest waiting one), results of the last 15 minutes (proxied requests and errors; jobs succeeded, failed, timed out, expired, cancelled), the rolling update, the pause reason and the last scaling event. `status` is `ok`, `degraded` (work is done but something needs a look), `down` (jobs wait 10 minutes with no ready worker, or none of at least 5 recent results succeeded) or `paused` (paused or stopped); `reasons` lists why, each with a stable `code`, one sentence and, where it has one, the number it is about.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Delete a template, or hide it when servers still reference it
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/templates/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: tpl_fQOvp2E1b6wPfUUPFCAT
+}
+
+docs {
+  Delete a template, or hide it when servers still reference it. Needs an API key with scope `full` or higher and the `templates.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

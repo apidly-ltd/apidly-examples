@@ -1,0 +1,27 @@
+meta {
+  name: Set or clear automation rules
+  type: http
+  seq: 22
+}
+
+put {
+  url: {{baseUrl}}/servers/:id/automation
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A key present is changed, `null` clears it, an absent key is left alone. `maxRuntimeHours` stops the server after that many hours of running, `stopAt` (ISO time) stops it at a set time and keeps the disk, `idle` stops it when GPU use stays under a threshold. Setting a scheduled destroy needs the destroy permission.
+  
+  Body fields: `maxRuntimeHours`, `idle`, `destroyAt`, `stopAt`, `spendCapCents`, `schedule`. Required: none.
+  
+  Minimum key scope: `servers`.
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Saved plan filters of the organization
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/plan-filters
+  body: none
+  auth: inherit
+}
+
+docs {
+  The deploy wizard's saved searches (at most 10 per organization, shared by its members), newest first.
+  
+  Minimum key scope: `read`.
+}

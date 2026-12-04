@@ -1,0 +1,17 @@
+meta {
+  name: Notification switches
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/notification-preferences
+  body: none
+  auth: inherit
+}
+
+docs {
+  Email and in-app switches and the running-server reminder belong to the member the key acts as; the webhook switch belongs to the organization.
+  
+  Minimum key scope: `read`.
+}

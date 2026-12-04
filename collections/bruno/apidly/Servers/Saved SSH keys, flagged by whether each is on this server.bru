@@ -1,0 +1,21 @@
+meta {
+  name: Saved SSH keys, flagged by whether each is on this server
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/ssh-keys
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Saved SSH keys, flagged by whether each is on this server. Needs an API key with scope `read` or higher and the `servers.view` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

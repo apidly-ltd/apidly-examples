@@ -1,0 +1,27 @@
+meta {
+  name: Edit an API key
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api-keys/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: key_Y6fXOMrziK3LAmzZMoXN
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Send at least one field. `name` changes freely. `scope`, `permissions` and `expiresAt` can only narrow: a lower scope, a subset of the key's own list (any list when it has none), an earlier end (any end when it has none); anything wider answers 403 `key_change_widens`. `allowedCidrs` replaces the IP allowlist (an empty list removes it); a list that lets the key be called from more addresses needs a calling key that can already do everything the edited key can, inside its own IP allowlist and expiry (403 `forbidden` otherwise). The secret, id and endpoint binding never change.
+  
+  Body fields: `name`, `scope`, `permissions`, `expiresAt`, `allowedCidrs`. Required: none.
+  
+  Minimum key scope: `full`.
+}

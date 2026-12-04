@@ -1,0 +1,23 @@
+meta {
+  name: Create an API key
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api-keys
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Needs a `full` key. The new key acts as the same member and can never do more than that member may. `allowedCidrs` limits the addresses the key accepts calls from; a call from elsewhere answers 401. `endpointId` binds the key to one serverless endpoint of the organization: it can then only call that endpoint's proxy, OpenAI-style and jobs routes (404 for any other endpoint, 403 on every other route).
+  
+  Body fields: `name`, `scope`, `permissions`, `expiresAt`, `endpointId`, `monthlyLimitCents`, `allowedCidrs`. Required: `name`.
+  
+  Minimum key scope: `full`.
+}

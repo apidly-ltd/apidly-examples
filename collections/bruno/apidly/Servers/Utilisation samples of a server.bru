@@ -1,0 +1,25 @@
+meta {
+  name: Utilisation samples of a server
+  type: http
+  seq: 33
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/metrics
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~range: 
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  One sample per sync (thinned to at most 240), oldest first, plus `current` when the latest reading is under five minutes old. Samples are kept for 48 hours.
+  
+  Minimum key scope: `read`.
+}

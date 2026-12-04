@@ -1,0 +1,26 @@
+meta {
+  name: Credits and charges, newest first
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/ledger
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+  ~type: 
+  ~from: 
+  ~to: 
+  ~serverId: 
+}
+
+docs {
+  Optional filters: `type`, `from` (inclusive) and `to` (exclusive) as a date or date-time, and `serverId` for the charges and credits of one server. Repeat the same filters on every page so the `cursor` stays valid.
+  
+  Minimum key scope: `read`.
+}

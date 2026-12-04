@@ -1,0 +1,26 @@
+meta {
+  name: Requests, jobs, queue wait, execution time, workers, cold starts and cost over time
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/endpoints/:id/metrics
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~window: 
+  ~range: 
+}
+
+params:path {
+  id: epn_mjVBDaF6OgafYJDlv6Dc
+}
+
+docs {
+  `window` is `1h`, `24h` (default) or `7d` (`range` is the older name). Each point and the `summary` carry: proxied requests, errors and refusals; request latency p50/p95 (upper bound of a histogram bucket, 50 ms to 120 s); queue wait p50/p95 of served requests (`queueP50Ms`, `queueP95Ms`) and of jobs (`jobQueueP50Ms`, `jobQueueP95Ms`); job execution time p50/p95 (`execP50Ms`, `execP95Ms`); finished jobs by outcome (`jobsSucceeded`, `jobsFailed`, `jobsTimedOut`, `jobsExpired`, `jobsCancelled`); request timeouts (504); workers, ready and not ready; cold starts (workers that first passed their health check within 2 hours of being asked for; `warmStarts` counts the rest) with p50/p95 seconds in the summary; estimated cost and cost per hour (`costPerHourMicros`), and in the summary `requestsPerMinute`, `jobsPerMinute` and `costPer1kRequestsMicros` (estimated cost per 1000 proxied requests and finished jobs; null without any). `summary.chargedMicros` is what the ledger actually took for this endpoint's workers since the start of the window (net of credits). Minute counters and the request log are kept 7 days; finished jobs at most 24 hours (`summary.jobsKeptHours`), so job figures never reach further back.
+  
+  Minimum key scope: `read`.
+}

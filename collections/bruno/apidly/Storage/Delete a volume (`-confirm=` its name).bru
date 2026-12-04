@@ -1,0 +1,25 @@
+meta {
+  name: Delete a volume (`?confirm=` its name)
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/volumes/:id?confirm=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  confirm: 
+}
+
+params:path {
+  id: vol_LHXE5AUCMjAfjDpslwS6
+}
+
+docs {
+  The data is deleted for good.
+  
+  Minimum key scope: `full`.
+}

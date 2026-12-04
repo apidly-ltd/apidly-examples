@@ -1,0 +1,17 @@
+meta {
+  name: This month's spend against the budget
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/budget/status
+  body: none
+  auth: inherit
+}
+
+docs {
+  `level` is `none` without a budget, else `ok`, `warn`, `critical` or `reached` (the console banner's levels); `percent` is spend as a share of the budget.
+  
+  Minimum key scope: `read`.
+}

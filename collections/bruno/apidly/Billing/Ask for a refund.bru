@@ -1,0 +1,27 @@
+meta {
+  name: Ask for a refund
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/billing/refund-requests
+  body: json
+  auth: inherit
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Opens a billing support ticket with the amount (US cents) and your reason. No money moves: a person reviews it under the Refund Policy and answers on the ticket. Three requests a day per organization.
+  
+  Body fields: `amountCents`, `reason`. Required: `amountCents`, `reason`.
+  
+  Minimum key scope: `full`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: One ticket with its messages, oldest first
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/support/tickets/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: sup_268MPAJ1vtwLWoCyPQlr
+}
+
+docs {
+  One ticket with its messages, oldest first. Needs an API key with scope `read` or higher. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `read`.
+}

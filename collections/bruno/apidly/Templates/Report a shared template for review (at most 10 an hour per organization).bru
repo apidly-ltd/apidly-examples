@@ -1,0 +1,31 @@
+meta {
+  name: Report a shared template for review (at most 10 an hour per organization)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/template-shares/:token/report
+  body: json
+  auth: inherit
+}
+
+params:path {
+  token: token_sample
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Opens a support ticket for staff with the reason (`malware`, `illegal`, `secrets`, `other`) and your details. Five reports an hour per key and ten an hour per organization, across all its keys.
+  
+  Body fields: `details`, `reason`. Required: `reason`.
+  
+  Minimum key scope: `servers`.
+}

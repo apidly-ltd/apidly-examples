@@ -1,0 +1,31 @@
+meta {
+  name: Record a benchmark you ran on this server
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/benchmarks
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Stores the JSON our open benchmark script printed (`suite` `gpu-bench`; the CLI command `apidly servers benchmark ID` downloads nothing: it carries the script, runs it over your SSH with `python3` and PyTorch, and sends the result here). The platform cannot run it for you: commands of the platform only work on a stopped server. Accepted tests: `matmul-fp16/tflops`, `matmul-fp32/tflops`, `vram-copy/gb_per_s`, `resnet50-infer/images_per_s`, `transformer-fwd/tokens_per_s`, each once with its unit; other fields of the script's output are ignored. At least one result or one error. The newest 20 runs of a server are kept. Figures are self-reported: only your organization sees them and they never enter a public figure. 201 with the stored run, compared with our median. 409 `invalid_state` for a deleted server, 404 for a server outside your organization (or another member's, for a role that covers only its own servers). 10 calls an hour per key. Send an `Idempotency-Key`: a retry with the same key answers the first result and does not repeat the action.
+  
+  Body fields: `suite`, `version`, `startedAt`, `finishedAt`, `wallSeconds`, `environment`, `results`, `errors`. Required: `suite`, `version`, `startedAt`, `results`.
+  
+  Minimum key scope: `servers`.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: In-app notifications of the member the key acts as
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/notifications
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+}
+
+docs {
+  Newest first, with the unread count. Only notifications about the key's organization: personal ones (for example account security), those of the member's other organizations and older entries stored without an organization are shown only in the console.
+  
+  Minimum key scope: `read`.
+}

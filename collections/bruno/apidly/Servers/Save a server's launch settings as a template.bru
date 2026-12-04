@@ -1,0 +1,31 @@
+meta {
+  name: Save a server's launch settings as a template
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/template
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Creates a private template of your organization from the settings this server was launched with: image and tag, launch mode, container arguments, start script (the launch's override, else the template's), ports (without the browser-terminal port), disk size as the default disk, hardware needs, endpoint facts, and the environment variable names. The registry login is kept only when the source template is your organization's own. The server is not touched and may be in any state. Optional body `{ "name": "...", "summary": "..." }`; `name` defaults to the server's label. Secret rule: plain values are copied; secret values are never copied: every secret (of the template or of the launch, and any plain variable whose name looks like a key, token or password) is saved by name with an empty value and listed in `secretsToFill`, to be filled in on the template (`PATCH /templates/{id}`) or as a launch secret of the same name; a value that points at your secrets store (`secret:NAME`) is kept as that reference and listed in `secretRefs`; variables the platform sets for each server (terminal password, self-stop key, server facts) are left out. Values (plain values, store references and the start-script override) are copied only when the key's creator launched the server or holds `servers.manage`; otherwise every variable is saved by name with an empty value (all in `secretsToFill`), the start script is the source template's own, and `valuesCopied` is false. The answer repeats the rule in `secretRule`. 409 `name_taken` when another of your templates has the same name (case-insensitive), 409 `limit_reached` at the template limit, 409 `invalid_state` for a server of a serverless endpoint or a server group, 404 for a server outside your organization (or, for a member whose role covers only their own servers, another member's server). 10 calls a minute per key.
+  
+  Body fields: `name`, `summary`. Required: none.
+  
+  Minimum key scope: `full`.
+}

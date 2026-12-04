@@ -1,0 +1,24 @@
+meta {
+  name: The activity trail as a CSV file
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/activity/export
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~actor: 
+  ~category: 
+  ~from: 
+  ~to: 
+}
+
+docs {
+  Returns `text/csv` with the same filters as `GET /activity` (`limit` is ignored), at most 5,000 rows. Ten exports an hour per key and twenty an hour per organization, across all its keys.
+  
+  Minimum key scope: `read`.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Change a webhook endpoint
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/webhooks/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: whk_0Bkw2ovCBxJZqJWEkotC
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Any of `url`, `format`, `description`, `events` and `active`. A new `url` or `format` is checked together (400 `url_not_chat_webhook` when a chat format gets an address that is not that app's). The secret is never returned; rotate it with `POST /webhooks/{id}/rotate-secret`.
+  
+  Body fields: `url`, `format`, `description`, `events`, `active`. Required: none.
+  
+  Minimum key scope: `full`.
+}

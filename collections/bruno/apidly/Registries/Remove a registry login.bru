@@ -1,0 +1,21 @@
+meta {
+  name: Remove a registry login
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/registries/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: reg_NfEJAc8iJUBvxN6bCa8o
+}
+
+docs {
+  Remove a registry login. Needs an API key with scope `full` or higher and the `templates.manage` permission. An id that matches nothing in your organization answers 404.
+  
+  Minimum key scope: `full`.
+}

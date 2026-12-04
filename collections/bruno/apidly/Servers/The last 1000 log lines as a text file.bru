@@ -1,0 +1,21 @@
+meta {
+  name: The last 1000 log lines as a text file
+  type: http
+  seq: 34
+}
+
+get {
+  url: {{baseUrl}}/servers/:id/logs/download
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+docs {
+  Returns `text/plain` with a `content-disposition` attachment header.
+  
+  Minimum key scope: `read`.
+}

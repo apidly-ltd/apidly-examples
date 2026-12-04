@@ -1,0 +1,25 @@
+meta {
+  name: Recreate the container from a freshly pulled image
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/recreate
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: ins_sN0E4WlOvtXV0Py2Ye16
+}
+
+headers {
+  ~Idempotency-Key: 
+}
+
+docs {
+  Same configuration, new container. DESTRUCTIVE: every file on the server is erased, `/workspace` included; attached volumes and cloud copies are not affected, and the SSH and app ports change (read them again with `GET /servers/{id}`). The key's creator must be an owner, an admin or the member who launched the server. Send an `Idempotency-Key`: a retry with the same key answers the first result and does not repeat the action.
+  
+  Minimum key scope: `servers`.
+}

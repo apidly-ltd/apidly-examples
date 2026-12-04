@@ -1,0 +1,22 @@
+meta {
+  name: Monthly statements, newest first
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/statements
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~limit: 
+  ~cursor: 
+}
+
+docs {
+  One entry per UTC month from the one the organization was created in (at most 120). Totals: `GET /statements/{month}`.
+  
+  Minimum key scope: `read`.
+}
