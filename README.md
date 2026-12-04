@@ -32,6 +32,10 @@ Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's 
 
 `scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
 
+## Community
+
+Questions, ideas and things you built belong in [Discussions](https://github.com/apidly-ltd/apidly-examples/discussions). Reproducible bugs go in [Issues](https://github.com/apidly-ltd/apidly-examples/issues), and [good first issues](https://github.com/apidly-ltd/apidly-examples/labels/good%20first%20issue) are a place to start contributing. Vulnerabilities: see [SECURITY.md](./SECURITY.md), not a public thread.
+
 ## Contributing, security, license
 
 [CONTRIBUTING.md](./CONTRIBUTING.md) - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) - [SECURITY.md](./SECURITY.md) (hello@apidly.com) - Apache License 2.0, see [LICENSE](./LICENSE). Copyright 2026 APIDLY LTD.
