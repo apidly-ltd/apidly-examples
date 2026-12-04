@@ -33,9 +33,9 @@ jobs:
       - name: Install the apidly command
         run: |
           curl -fsSLO https://apidly.com/downloads/SHA256SUMS
-          curl -fsSLO https://apidly.com/downloads/apidly-cli-0.1.58.tgz
-          grep -F apidly-cli-0.1.58.tgz SHA256SUMS | sha256sum -c -
-          npm install -g ./apidly-cli-0.1.58.tgz
+          curl -fsSLO https://apidly.com/downloads/apidly-cli-0.1.59.tgz
+          grep -F apidly-cli-0.1.59.tgz SHA256SUMS | sha256sum -c -
+          npm install -g ./apidly-cli-0.1.59.tgz
 
       - name: Stop here if the balance is low
         run: apidly balance --below 10   # exit code 3 when below 10 USD

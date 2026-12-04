@@ -16,11 +16,11 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 
 | # | Example | Run it with |
 | --- | --- | --- |
-| 01 | [CLI quickstart](./01-cli-quickstart): deploy a template, SSH in, stop | CLI 0.1.58, `./quickstart.sh` |
+| 01 | [CLI quickstart](./01-cli-quickstart): deploy a template, SSH in, stop | CLI 0.1.59, `./quickstart.sh` |
 | 02 | [JS SDK](./02-js-sdk-launch-with-spend-cap): list plans, launch with a spend cap | `@apidly/sdk` 0.1.58, `node launch.mjs` |
 | 03 | [Python SDK](./03-python-sdk-launch-with-spend-cap): the same in Python | `apidly` 0.1.60, `python launch.py` |
 | 04 | [Serverless endpoint](./04-serverless-endpoint): OpenAI-compatible call in JS and Python | `node call.mjs`, `python call.py` |
-| 05 | [MCP server](./05-mcp-server): config for Claude, Cursor; read-only by default | `apidly-mcp` 0.1.49 ([MCPB bundle](https://github.com/apidly-ltd/apidly-mcp/releases/tag/v0.1.49)) |
+| 05 | [MCP server](./05-mcp-server): config for Claude, Cursor; read-only by default | `apidly-mcp` 0.1.49 ([MCPB bundle](https://github.com/apidly-ltd/apidly-mcp/releases/tag/v0.1.50)) |
 | 06 | [Terraform](./06-terraform-server): a priced, capped server (provider installed locally) | `terraform plan` |
 | 07 | [GitHub Actions](./07-github-actions-deploy): deploy with the CLI and a secret key | copy `deploy.yml` |
 | 08 | [Budget guard](./08-budget-guard): exit-code spend check that can stop servers | `node guard.mjs` |
