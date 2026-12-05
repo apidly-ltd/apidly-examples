@@ -30,4 +30,29 @@ PLAN=<plan slug from `apidly plans`> SSH_KEY=<id from `apidly ssh-keys`> ./quick
 price per hour and asks `Deploy? [y/N]`. `connect-and-stop.sh` runs `nvidia-smi` over SSH and stops the server. Stopping keeps
 the disk, which is still charged; `apidly destroy ins_ID` deletes both.
 
+## Windows PowerShell
+
+Use PowerShell 7.2+ (`pwsh`), Node.js 18+, an SSH client and Apidly CLI 0.1.59. In the install steps
+above use `curl.exe` and compare `(Get-FileHash ./apidly-cli-0.1.59.tgz -Algorithm SHA256).Hash`
+with the entry for that file in `SHA256SUMS` before installing the package. In an authenticated CLI
+session use `apidly plans`, `apidly templates` and `apidly ssh-keys` to choose the inputs.
+
+From this directory run the following, replacing the sample values and setting your own maximum
+compute rate in USD per hour:
+
+```powershell
+./quickstart.ps1 -Plan 'your-plan-slug' -TemplateId 'pytorch' -SshKeyId 'your-key-id' -MaxHourlyUsd 0.30
+```
+
+The script shows the dry-run estimate and starts nothing until you type `deploy`. The CLI enforces
+the maximum hourly compute price with `--expected-price`; it is not a total spend cap and does not
+cap persistent storage. Once a server ID is returned, the script waits for it, runs `nvidia-smi`
+and attempts to stop it even if waiting or SSH fails. For an existing server, run
+`./connect-and-stop.ps1 -ServerId 'ins_ID'` to run the same check and stop it.
+
+If deploy cannot confirm the ID, check `apidly servers` for the printed label before retrying.
+If stop cannot be verified, check the printed server ID immediately. Stopped servers can still
+incur storage charges. Destroying a server deletes its disk: only run `apidly destroy ins_ID`
+when you confirm the ID and no longer need its data.
+
 Docs: https://apidly.com/docs/cli and https://apidly.com/docs/tutorial-cli-and-api
