@@ -28,6 +28,7 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 10 | [ComfyUI with a volume](./10-comfyui-with-volume): auto-stop, models kept between servers | CLI 0.1.59, `./deploy.sh` |
 | 11 | [Budget guard service](./11-deploy-buttons): Render and Railway deploy buttons, health check, scheduled check | `node server.mjs`, `node --test` |
 | 12 | [Agent spend governance](./12-agent-spend-governance): a GPU task agent over MCP with a scoped key, price check, human approval, audit log and cleanup; offline mock included | `node agent.mjs --mock happy`, `npm test` |
+| 13 | [Nightly cost report](./13-nightly-cost-report): read-only balance, server and usage JSON in the Actions job summary | copy `report.yml` |
 | — | [API collections](./collections): every REST operation for Postman and Bruno, built from the live OpenAPI | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).

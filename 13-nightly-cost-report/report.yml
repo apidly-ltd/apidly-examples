@@ -1,0 +1,47 @@
+# Copy to .github/workflows/nightly-cost-report.yml in your repository.
+# Add APIDLY_API_KEY as a repository secret with read-only billing/server/usage access.
+# This workflow only reads data and writes the report to the job summary.
+name: Nightly Apidly cost report
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cost-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APIDLY_API_KEY: ${{ secrets.APIDLY_API_KEY }}
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+
+      - name: Install the verified apidly CLI
+        run: |
+          set -euo pipefail
+          curl -fsSLO https://apidly.com/downloads/SHA256SUMS
+          curl -fsSLO https://apidly.com/downloads/apidly-cli-0.1.59.tgz
+          grep -F apidly-cli-0.1.59.tgz SHA256SUMS | sha256sum -c -
+          npm install -g ./apidly-cli-0.1.59.tgz
+
+      - name: Write balance, servers and usage to the job summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            printf '## Apidly nightly cost report\n\n'
+            printf 'Read-only balance, server and tag-usage snapshot.\n\n'
+            printf '### Balance\n\n```json\n'
+            apidly balance --json
+            printf '\n```\n\n### Servers\n\n```json\n'
+            apidly servers --json --all
+            printf '\n```\n\n### Usage by tag\n\n```json\n'
+            apidly usage --by tag --json
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
