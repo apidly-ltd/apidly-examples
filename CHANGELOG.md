@@ -5,6 +5,8 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Added examples 09 (Ollama server) and 10 (ComfyUI with a volume), matching the Ollama and ComfyUI guides.
+
 ## [0.1.0] - 2026-12-04
 
 - First tagged version: eight examples (CLI, JavaScript and Python SDKs, serverless endpoint, MCP server, Terraform, GitHub Actions, budget guard), Postman and Bruno collections, CI, CodeQL and OpenSSF Scorecard workflows.
