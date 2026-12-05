@@ -8,3 +8,5 @@ __pycache__/
 *.tgz
 *.whl
 dev.tfrc
+14-python-batch-job/outputs/
+.venv/

@@ -1,0 +1,2 @@
+GPU servers are billed by the second while they run.
+Delete them when the work is done.
