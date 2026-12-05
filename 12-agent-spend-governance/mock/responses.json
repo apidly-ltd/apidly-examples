@@ -1,0 +1,87 @@
+{
+  "_note": "Canned tool results in the shape apidly-mcp returns. Ids, GPU names and prices are fictional; they are not offers. An array is answered one item per call (the last repeats). {\"$error\": TEXT} is answered as a tool error.",
+  "base": {
+    "get_budget_status": {
+      "status": { "month": "2026-12", "level": "ok", "percent": 12, "hardStop": false, "spentMicros": "12000000", "spentUsd": "12.000000", "budgetMicros": "100000000", "budgetUsd": "100.000000" }
+    },
+    "get_balance": { "balance": { "balanceUsd": "25.000000", "burnPerHourUsd": "0.000000", "monthToDateUsd": "12.000000", "state": "ok" } },
+    "list_plans": {
+      "plans": [
+        { "id": "plan_mock_24g", "name": "Example 24 GB", "gpuModel": "EXAMPLE-GPU-24G", "gpuCount": 1, "vramGb": 24, "diskGb": 20, "hourlyPriceUsd": "0.420000", "hourlyPriceMicros": "420000", "storageHourlyMicrosPerGb": "1000", "availability": "available" },
+        { "id": "plan_mock_48g", "name": "Example 48 GB", "gpuModel": "EXAMPLE-GPU-48G", "gpuCount": 1, "vramGb": 48, "diskGb": 40, "hourlyPriceUsd": "0.890000", "hourlyPriceMicros": "890000", "storageHourlyMicrosPerGb": "1000", "availability": "available" }
+      ],
+      "nextCursor": null
+    },
+    "quote_launch": {
+      "planName": "Example 24 GB", "gpu": "1x EXAMPLE-GPU-24G", "availability": "available", "templateName": "PyTorch (example)", "pricing": "on_demand",
+      "hourlyMicros": "460000", "hourlyUsd": "$0.46", "computeHourlyUsd": "$0.42", "diskHourlyUsd": "$0.04", "stoppedHourlyUsd": "$0.04",
+      "note": "Estimate from the current list price; it is charged while the server runs, and the disk part also while it is stopped. Nothing was created."
+    },
+    "check_launch": {
+      "pricing": "on_demand", "computeHourlyUsd": "0.420000", "diskHourlyUsd": "0.040000", "totalHourlyUsd": "0.460000",
+      "balanceUsd": "25.000000", "requiredBalanceUsd": "0.460000", "wouldLaunch": true, "blockers": [],
+      "note": "A check only: nothing was created and nothing was charged."
+    },
+    "deploy_server": {
+      "deployment": { "id": "dep_mock_1", "status": "active", "serverId": "srv_mock_1", "hourlyPriceUsd": "0.420000", "pricing": "on_demand" },
+      "server": { "id": "srv_mock_1", "status": "provisioning", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": null },
+      "automation": { "saved": true, "rules": { "maxRuntimeHours": 1, "spendCapCents": 100 } }
+    },
+    "get_server": [
+      { "server": { "id": "srv_mock_1", "status": "starting", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": null } },
+      { "server": { "id": "srv_mock_1", "status": "running", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": { "ssh": "ssh -p 22022 root@203.0.113.10", "host": "203.0.113.10", "sshPort": 22022 } } }
+    ],
+    "get_server_cost": [
+      { "billing": { "computeMicros": "35000", "storageMicros": "3300", "transferMicros": "0", "totalMicros": "38300", "monthTotalMicros": "38300" } },
+      { "billing": { "computeMicros": "70000", "storageMicros": "6700", "transferMicros": "0", "totalMicros": "76700", "monthTotalMicros": "76700" } }
+    ],
+    "get_server_request": [
+      { "deployment": { "id": "dep_mock_1", "status": "pending_approval", "serverId": null } },
+      { "deployment": { "id": "dep_mock_1", "status": "active", "serverId": "srv_mock_1" } }
+    ],
+    "cancel_server_request": { "deployment": { "id": "dep_mock_1", "status": "cancelled" } },
+    "stop_server": { "server": { "id": "srv_mock_1", "status": "stopping" } },
+    "destroy_server": { "ok": true }
+  },
+  "scenarios": {
+    "happy": {},
+    "over-hourly": {
+      "list_plans": {
+        "plans": [
+          { "id": "plan_mock_80g", "name": "Example 80 GB", "gpuModel": "EXAMPLE-GPU-80G", "gpuCount": 1, "vramGb": 80, "diskGb": 40, "hourlyPriceUsd": "1.200000", "hourlyPriceMicros": "1200000", "storageHourlyMicrosPerGb": "1000", "availability": "available" }
+        ],
+        "nextCursor": null
+      },
+      "quote_launch": {
+        "planName": "Example 80 GB", "gpu": "1x EXAMPLE-GPU-80G", "availability": "available", "templateName": "PyTorch (example)", "pricing": "on_demand",
+        "hourlyMicros": "1240000", "hourlyUsd": "$1.24", "computeHourlyUsd": "$1.20", "diskHourlyUsd": "$0.04", "stoppedHourlyUsd": "$0.04",
+        "note": "Estimate from the current list price. Nothing was created."
+      }
+    },
+    "key-limit": {
+      "check_launch": {
+        "pricing": "on_demand", "computeHourlyUsd": "0.420000", "diskHourlyUsd": "0.040000", "totalHourlyUsd": "0.460000",
+        "wouldLaunch": false,
+        "blockers": [{ "code": "key_limit_reached", "message": "This API key reached its monthly spending limit. Raise or remove the limit on the API keys page." }],
+        "note": "A check only: nothing was created and nothing was charged."
+      }
+    },
+    "price-changed": {
+      "deploy_server": { "$error": "HTTP 409, price_changed: The price went up and nothing was created or charged. Tell the person the new price, and only repeat the call with that price as the limit after they agree." }
+    },
+    "review": {
+      "deploy_server": {
+        "deployment": { "id": "dep_mock_1", "status": "pending_approval", "serverId": null, "hourlyPriceUsd": "0.420000", "pricing": "on_demand" },
+        "server": null,
+        "automation": { "saved": true, "rules": { "maxRuntimeHours": 1, "spendCapCents": 100 } }
+      }
+    },
+    "overrun": {
+      "get_server_cost": [
+        { "billing": { "computeMicros": "110000", "storageMicros": "10000", "transferMicros": "0", "totalMicros": "120000", "monthTotalMicros": "120000" } },
+        { "billing": { "computeMicros": "440000", "storageMicros": "40000", "transferMicros": "0", "totalMicros": "480000", "monthTotalMicros": "480000" } },
+        { "billing": { "computeMicros": "960000", "storageMicros": "80000", "transferMicros": "0", "totalMicros": "1040000", "monthTotalMicros": "1040000" } }
+      ]
+    }
+  }
+}

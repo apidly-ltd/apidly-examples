@@ -1,0 +1,8 @@
+{
+  "label": "agent-task-demo",
+  "templateId": "tpl_mock_pytorch",
+  "minVramGb": 24,
+  "diskGb": 40,
+  "pricing": "on_demand",
+  "workSeconds": 0
+}

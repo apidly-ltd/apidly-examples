@@ -1,0 +1,13 @@
+{
+  "name": "apidly-example-agent-spend-governance",
+  "private": true,
+  "type": "module",
+  "description": "A GPU task agent with spend governance on its side and Apidly's: scoped key, price check, approval, audit log, cleanup",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18.3" },
+  "scripts": {
+    "start": "node agent.mjs",
+    "mock": "node agent.mjs --mock happy --poll-seconds 0",
+    "test": "node --test test/agent.test.mjs"
+  }
+}

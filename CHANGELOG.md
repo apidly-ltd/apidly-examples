@@ -5,6 +5,7 @@ This project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Added example 12 (agent spend governance): a Node agent that launches a GPU server through `apidly-mcp` under a spend policy (allowlist, dry-run price check, approval threshold, JSONL audit log, watchdog and cleanup) with Apidly-side limits (scoped key with a monthly spending limit, `--max-hourly-usd`, price lock, server auto-stop), an offline mock and tests run by `scripts/check.sh`.
 - Added examples 09 (Ollama server) and 10 (ComfyUI with a volume), matching the Ollama and ComfyUI guides.
 
 ## [0.1.0] - 2026-12-04
