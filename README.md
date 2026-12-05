@@ -26,13 +26,14 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 08 | [Budget guard](./08-budget-guard): exit-code spend check that can stop servers | `node guard.mjs` |
 | 09 | [Ollama server](./09-ollama-server): priced, capped, called with its own key | CLI 0.1.59, `./deploy.sh` |
 | 10 | [ComfyUI with a volume](./10-comfyui-with-volume): auto-stop, models kept between servers | CLI 0.1.59, `./deploy.sh` |
+| 11 | [Budget guard service](./11-deploy-buttons): Render and Railway deploy buttons, health check, scheduled check | `node server.mjs`, `node --test` |
 | — | [API collections](./collections): every REST operation for Postman and Bruno, built from the live OpenAPI | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
 
 ## Checks
 
-`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
+`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of example 11 (`node --test`) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
 
 ## Community
 

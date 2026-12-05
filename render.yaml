@@ -1,0 +1,26 @@
+# Render Blueprint for example 11 (11-deploy-buttons). Render reads render.yaml from the repo root, so it lives here and points at the folder.
+# Docs: https://render.com/docs/blueprint-spec
+# A background check needs a service that stays awake, so this uses a paid instance type (not the free web tier, which sleeps).
+services:
+  - type: web
+    name: apidly-budget-guard
+    runtime: node
+    rootDir: 11-deploy-buttons
+    plan: starter
+    buildCommand: "echo no build step"
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: APIDLY_API_KEY
+        sync: false # you paste the key in the Render dashboard; it is never stored in this repo
+      - key: STATUS_TOKEN
+        generateValue: true
+      - key: STOP_SERVERS
+        value: "false"
+      - key: MAX_HOURLY_USD
+        value: "2"
+      - key: MAX_MONTHLY_USD
+        value: "100"
+      - key: CHECK_INTERVAL_MINUTES
+        value: "15"

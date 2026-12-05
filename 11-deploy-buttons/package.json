@@ -1,0 +1,10 @@
+{
+  "name": "apidly-example-deploy-buttons",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Budget guard web service for Apidly: status page, health check, scheduled spend check",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.mjs", "test": "node --test" }
+}
