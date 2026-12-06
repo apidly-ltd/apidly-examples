@@ -1,0 +1,2 @@
+# Pinned. langchain-apidly installs from GitHub (it is not on PyPI yet); the commit is fixed, so the install does not change under you.
+langchain-apidly @ git+https://github.com/apidly-ltd/apidly-integrations.git@614a50ee20a5bb1b29b8dba3d24cf7abc355a4b9#subdirectory=langchain-apidly

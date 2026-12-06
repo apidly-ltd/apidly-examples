@@ -30,13 +30,15 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 12 | [Agent spend governance](./12-agent-spend-governance): a GPU task agent over MCP with a scoped key, price check, human approval, audit log and cleanup; offline mock included | `node agent.mjs --mock happy`, `npm test` |
 | 13 | [RAG with LangChain and vLLM](./13-rag-langchain-vllm): answer from your documents with citations through the `vllm-openai` template's OpenAI-compatible API; offline tests | `python rag.py "question"`, `python -m unittest` |
 | 14 | [Python batch job](./14-python-batch-job): launch with the SDK, run under a hard time limit, collect outputs, always delete the server; offline tests | `python batch.py --launch`, `python -m unittest` |
+| 15 | [n8n workflow](./15-n8n-workflow): importable workflow with the `n8n-nodes-apidly` node: quote, launch with a spend cap and a maximum runtime, wait, chat completion, delete; offline structure test | import `workflow.json`, `node --test test/` |
+| 16 | [LangChain agent with a spend cap](./16-langchain-agent-with-spend-cap): `langchain-apidly` agent on an endpoint under a key with its own spending limit; stops on `key_limit_reached`; offline tests with mocked HTTP | `python agent.py "question"`, `python -m unittest` |
 | — | [API collections](./collections): every REST operation for Postman and Bruno, built from the live OpenAPI | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
 
 ## Checks
 
-`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of examples 11 and 12 (`node --test`; example 12 against its mock MCP server) and of examples 13 and 14 (`python -m unittest`, fake API transport and local stubs; install their pinned `requirements.txt` first) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
+`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of examples 11, 12 and 15 (`node --test`; example 12 against its mock MCP server) and of examples 13, 14 and 16 (`python -m unittest`, fake API transport and local stubs; install their pinned `requirements.txt` first) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
 
 ## Community
 

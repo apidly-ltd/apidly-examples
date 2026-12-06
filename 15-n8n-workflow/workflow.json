@@ -1,0 +1,128 @@
+{
+  "name": "Apidly: quote, launch with a cap, chat, delete",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "resource": "server",
+        "operation": "getQuote",
+        "planId": "REPLACE_WITH_PLAN_ID",
+        "templateId": "REPLACE_WITH_TEMPLATE_ID",
+        "label": "n8n-example",
+        "diskGb": 40,
+        "spendCapUsd": 2,
+        "maxRuntimeHours": 1
+      },
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000002",
+      "name": "Get Quote",
+      "type": "n8n-nodes-apidly.apidly",
+      "typeVersion": 1,
+      "position": [240, 0],
+      "credentials": { "apidlyApi": { "id": "REPLACE_WITH_CREDENTIAL_ID", "name": "Apidly API" } }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "no-blockers",
+              "leftValue": "={{ $json.quote.blockers.length }}",
+              "rightValue": 0,
+              "operator": { "type": "number", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000003",
+      "name": "No blockers?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "resource": "server",
+        "operation": "create",
+        "planId": "REPLACE_WITH_PLAN_ID",
+        "templateId": "REPLACE_WITH_TEMPLATE_ID",
+        "label": "n8n-example",
+        "diskGb": 40,
+        "spendCapUsd": 2,
+        "maxRuntimeHours": 1,
+        "additionalFields": {
+          "shownHourlyMicros": "={{ $('Get Quote').item.json.quote.totalHourlyMicros }}"
+        }
+      },
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000004",
+      "name": "Launch",
+      "type": "n8n-nodes-apidly.apidly",
+      "typeVersion": 1,
+      "position": [720, -80],
+      "credentials": { "apidlyApi": { "id": "REPLACE_WITH_CREDENTIAL_ID", "name": "Apidly API" } }
+    },
+    {
+      "parameters": { "amount": 2, "unit": "minutes" },
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000005",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [960, -80],
+      "webhookId": "6f1b0c1e-0d0a-4a52-9c10-0000000000a5"
+    },
+    {
+      "parameters": {
+        "resource": "endpoint",
+        "operation": "chat",
+        "endpointId": "REPLACE_WITH_ENDPOINT_ID",
+        "model": "REPLACE_WITH_MODEL_NAME",
+        "messages": {
+          "message": [{ "role": "user", "content": "Say hello in five words." }]
+        },
+        "simplify": true,
+        "options": { "max_tokens": 64 }
+      },
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000006",
+      "name": "Chat Completion",
+      "type": "n8n-nodes-apidly.apidly",
+      "typeVersion": 1,
+      "position": [1200, -80],
+      "onError": "continueRegularOutput",
+      "credentials": { "apidlyApi": { "id": "REPLACE_WITH_CREDENTIAL_ID", "name": "Apidly API" } }
+    },
+    {
+      "parameters": {
+        "resource": "server",
+        "operation": "delete",
+        "serverId": "={{ $('Launch').item.json.server.id }}",
+        "force": false
+      },
+      "id": "6f1b0c1e-0d0a-4a52-9c10-000000000007",
+      "name": "Delete Server",
+      "type": "n8n-nodes-apidly.apidly",
+      "typeVersion": 1,
+      "position": [1440, -80],
+      "credentials": { "apidlyApi": { "id": "REPLACE_WITH_CREDENTIAL_ID", "name": "Apidly API" } }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Get Quote", "type": "main", "index": 0 }]] },
+    "Get Quote": { "main": [[{ "node": "No blockers?", "type": "main", "index": 0 }]] },
+    "No blockers?": { "main": [[{ "node": "Launch", "type": "main", "index": 0 }], []] },
+    "Launch": { "main": [[{ "node": "Wait", "type": "main", "index": 0 }]] },
+    "Wait": { "main": [[{ "node": "Chat Completion", "type": "main", "index": 0 }]] },
+    "Chat Completion": { "main": [[{ "node": "Delete Server", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {}
+}
