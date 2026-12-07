@@ -1,0 +1,16 @@
+{
+  "name": "apidly-example-vercel-ai-sdk-approval",
+  "private": true,
+  "type": "module",
+  "description": "A Vercel AI SDK agent that can start GPU servers only after approval, with a spend cap and runtime limit on every server",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node agent.ts",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "ai": "7.1.1",
+    "zod": "4.6.7"
+  }
+}

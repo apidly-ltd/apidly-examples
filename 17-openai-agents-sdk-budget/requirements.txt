@@ -1,0 +1,2 @@
+# Pinned. The Apidly MCP server is started with npx (Node 18 or newer), so this file only needs the agent SDK.
+openai-agents==0.26.2

@@ -1,0 +1,15 @@
+{
+  "name": "apidly-example-claude-agent-sdk-budget",
+  "private": true,
+  "type": "module",
+  "description": "A Claude Agent SDK agent that prices and starts GPU servers through the Apidly MCP server, with an allow-list, a price ceiling and a runtime limit",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node agent.ts",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.337"
+  }
+}
