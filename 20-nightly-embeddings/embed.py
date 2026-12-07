@@ -1,4 +1,4 @@
-"""Embed documents with the Infinity embeddings server running on the same machine; standard library only.
+"""Embed documents with the Infinity embeddings server running on the same server; standard library only.
 
 Runs ON the server. Reads /workspace/in.jsonl (one JSON object per line: an "id" and a "text") and writes /workspace/out.jsonl
 (the "id" and its "embedding"). The API key is the one the template wrote to line 2 of /workspace/credentials.txt.
