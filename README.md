@@ -36,13 +36,14 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 18 | [Claude Agent SDK agent with a budget](./18-claude-agent-sdk-budget): TypeScript agent on the Apidly MCP server with `allowedTools`, a price ceiling and a run budget; offline tests of the limits | `node agent.ts`, `node --test test/options.test.ts` |
 | 19 | [Vercel AI SDK agent with approval](./19-vercel-ai-sdk-approval): `apidlyTools()` with `needsApproval` round trip, a spend cap and runtime limit on every server; offline tests with a scripted model | `node agent.ts`, `node --test test/approval.test.ts` |
 | 20 | [Nightly batch embeddings](./20-nightly-embeddings): cron script that starts a server, embeds the day's documents, copies the vectors back and stops the server on exit, with automation rules; offline tests | `./nightly-embed.sh`, `python -m unittest` |
+| 21 | [Agent that reads its budget](./21-agent-reads-its-budget): loop that reads the key's remaining limit with `me()`, quotes with a dry run, launches only if hourly price x maximum runtime fits, asks a person if not, stops on a limit refusal without retrying, and sets automation rules; offline tests | `python agent.py`, `python -m unittest` |
 | — | [API collections](./collections): every REST operation for Postman and Bruno, with dry-run launch requests and an `APIDLY_API_KEY` variable | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
 
 ## Checks
 
-`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of examples 11, 12, 15 and 18 (`node --test`; example 12 against its mock MCP server), of example 19 (`node --test`; needs `ai`, `zod` and the provider tarball, see its README) and of examples 13, 14, 16, 17 and 20 (`python -m unittest`, fake API transport, mock MCP server and local stubs; install the pinned `requirements.txt` of 13, 14, 16 and 17 first) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
+`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of examples 11, 12, 15 and 18 (`node --test`; example 12 against its mock MCP server), of example 19 (`node --test`; needs `ai`, `zod` and the provider tarball, see its README) and of examples 13, 14, 16, 17, 20 and 21 (`python -m unittest`, fake API transport, mock MCP server and local stubs; install the pinned `requirements.txt` of 13, 14, 16, 17 and 21 first) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
 
 ## Community
 

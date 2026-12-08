@@ -1,0 +1,2 @@
+# Pinned. The Apidly SDK is standard library only and installs from apidly.com (checksum in https://apidly.com/downloads/SHA256SUMS).
+apidly @ https://apidly.com/downloads/apidly-0.1.60-py3-none-any.whl#sha256=b717752be34e8fd6534404da4216e8f0dab030fa47eabbbcfc98a88145dec02c
