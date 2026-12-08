@@ -1,0 +1,29 @@
+meta {
+  name: Dry run: check a server launch and get a quote
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/servers?dryRun=1
+  body: json
+  auth: inherit
+}
+
+params:query {
+  dryRun: 1
+}
+
+body:json {
+  {
+    "planId": "{{planId}}",
+    "templateId": "{{templateId}}",
+    "label": "dry-run-check"
+  }
+}
+
+docs {
+  Safe to try first: `dryRun=1` creates nothing and charges nothing. The answer has `quote` (the hourly price) and `blockers` (for example `insufficient_balance`) that would refuse the launch today. Set `planId` and `templateId` in your environment (see `GET /plans` and `GET /templates`).
+  
+  Minimum key scope: `servers`.
+}

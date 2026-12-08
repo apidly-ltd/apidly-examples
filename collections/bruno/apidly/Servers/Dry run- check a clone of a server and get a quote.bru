@@ -1,0 +1,29 @@
+meta {
+  name: Dry run: check a clone of a server and get a quote
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/servers/:id/clone?dryRun=1
+  body: json
+  auth: inherit
+}
+
+params:query {
+  dryRun: 1
+}
+
+params:path {
+  id: {{serverId}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  `dryRun=1` creates nothing and charges nothing; the answer has `quote`. Set `serverId` in your environment.
+  
+  Minimum key scope: `servers`.
+}

@@ -1,7 +1,7 @@
 meta {
   name: Start, stop or restart a server
   type: http
-  seq: 16
+  seq: 15
 }
 
 post {
@@ -16,7 +16,7 @@ params:path {
 }
 
 docs {
-  409 `rental_ended` when the availability period of the server's hardware has ended: it cannot start again, deploy a new server instead (older API versions sent this as `contract_expired`, which the SDKs and the CLI read as `rental_ended`). 409 `invalid_state` when the server cannot take the action in its current state. A start is refused before anything changes, for example with 402 `insufficient_balance` when the balance does not cover an hour of the server, 402 `owner_debt_elsewhere` while the organization's owner owes money on another organization they own (servers of an endpoint or group are not affected), 403 `key_limit_reached` with a key at its spending limit, or 503 `no_capacity` when no capacity can be committed right now. A restart of a server that is not running can also answer 503 `no_capacity`. After a 503 the server stays as it was and nothing is charged; try again later.
+  409 `invalid_state` when the server cannot take the action in its current state. A start is refused before anything changes, for example with 402 `insufficient_balance` when the balance does not cover an hour of the server, 402 `owner_debt_elsewhere` while the organization's owner owes money on another organization they own (servers of an endpoint or group are not affected), 403 `key_limit_reached` with a key at its spending limit, or 503 `no_capacity` when no capacity can be committed right now. A restart of a server that is not running can also answer 503 `no_capacity`. After a 503 the server stays as it was and nothing is charged; try again later.
   
   Minimum key scope: `servers`.
 }

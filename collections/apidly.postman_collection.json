@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Apidly API",
-    "description": "Manage the servers, templates, SSH keys and billing of one organization with an API key (`Authorization: Bearer apc_live_...`). Server-to-server use only; browsers are not supported. Money is exact: every `...Micros` field is a string of integer millionths of a US dollar with a `...Usd` twin. A few older answer fields in whole US cents (`...Cents`) are deprecated: they stay, and each now has `...Micros` and `...Usd` twins; send and read the micros or USD form. Paged lists take `limit` (1 to 200, default 50, unless the operation states other bounds) and `cursor`, and return `nextCursor`; a few lists of recent items take only `limit`. Key scopes: `read` (GET only), `servers` (+ the whole server lifecycle including delete, no billing), `full` (everything the key's creator may do). Each operation lists its minimum in `x-required-scope`. A feature the platform has switched off (serverless endpoints, server groups, cloud storage, reserved pricing, automatic move, the browser terminal) always answers 404 with the code `feature_unavailable`; the same call works once the feature is on. A method a path does not support answers 405 `method_not_allowed` with an `Allow` header. `HEAD` works on every `GET` path; `OPTIONS` answers 204 with `Allow`, and a browser CORS preflight is refused with 403 `forbidden_origin` (only this document may be read from any origin). A 404 never tells an id that does not exist from one that belongs to another organization. Query parameters a path does not list are ignored. Every error is `{ error: { code, message, requestId, fields?, docsUrl } }` and every answer carries `X-Request-Id` (the same value as `requestId`). 400 means the request itself is wrong (`invalid_body`, `invalid_query`, `invalid_params`, `invalid_json`), 409 a conflict with the current state, 422 an `Idempotency-Key` reused with another body, 402 not enough balance, 403 a key or role that may not do this. A 429 always has the code `rate_limited`, one message, `Retry-After` (whole seconds) and the `X-RateLimit-*` headers of the window that refused the call (a route with its own tighter limit says so in its description), and every answer to an authenticated call carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. Operations that spend money, move credit or create a billed resource accept `Idempotency-Key` (each lists it as a header parameter; other writes are naturally repeatable or refuse a second run). Lists name their array after the resource (`servers`, `volumes`, ...) next to `nextCursor` rather than a generic `items`, and the page size is the `limit` you sent; a list that is not paged returns only its array. A create answers 201 with the new object under its resource name (200 when it returned an existing one, 202 when work continues in the background). A delete answers 200 with `deleted: true` (and `id` where the route returns it); a few older routes answer `ok`, `revoked`, `removed` or the changed object instead, as their own descriptions say. Dates are ISO 8601 strings, named `...At`, and the list filters `from` and `to` are ISO dates. Unknown fields in a request body are ignored, except in the few configuration objects that list the fields they accept (those answer 400 `invalid_body` naming the field).",
+    "description": "Apidly REST API. Set the environment variable APIDLY_API_KEY to your own key; start with a key whose scope is `read`. The folder 'Servers' begins with dry-run requests: they run every check and return a price quote without creating or charging anything. Limits are checked about every minute; once a limit is reached, new launches are refused.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "version": "1.0.0"
   },
@@ -10,7 +10,7 @@
     "bearer": [
       {
         "key": "token",
-        "value": "{{apidly_api_key}}",
+        "value": "{{APIDLY_API_KEY}}",
         "type": "string"
       }
     ]
@@ -1103,7 +1103,7 @@
                 }
               ]
             },
-            "description": "Same rules as the console's Quick start: the goal's first template in the catalogue that has an available plan, then the cheapest available plan that meets its GPU memory and hardware needs (single GPU first, the recommended memory when it is offered at a sensible price). `maxHourlyUsd` keeps only plans whose price per running hour (compute and the template's disk) is within it; when none fits, the cheapest fit is returned with `budget: \"over\"`. `hours` adds `totalMicros`, the running cost for that long. `status`: `ok`, `no_capacity` (the template exists but nothing available fits; `template` is set) or `no_template`. Without `goal` the answer is the goal menu: `status: \"choose_goal\"` and `goalOptions`, each goal with its English title, template and all-in price per running hour. `stoppedHourlyMicros` is what the disk keeps costing while the server is stopped. Nothing is reserved or launched.\n\nMinimum key scope: `read`."
+            "description": "Same rules as the console's Quick start: the goal's first template in the catalogue that has an available plan, then the cheapest available plan that meets its GPU memory and hardware needs (single GPU first, the recommended memory when it is offered at a sensible price). `maxHourlyUsd` keeps only plans whose price per running hour (compute and the template's disk) is within it; when none fits, the cheapest fit is returned with `budget: \"over\"`. `hours` adds `totalMicros`, the running cost for that long. `status`: `ok`, `no_capacity` (the template exists but nothing available fits; `template` is set) or `no_template`. Without `goal` the answer is the goal menu: `status: \"choose_goal\"` and `goalOptions`, each goal with its English title, template and all-in price per running hour. `stoppedHourlyMicros` is what the disk keeps costing while the server is stopped.\n\nMinimum key scope: `read`."
           },
           "response": []
         },
@@ -3057,8 +3057,97 @@
     },
     {
       "name": "Servers",
-      "description": "GPU servers: launch, start, stop, restart, destroy, logs, metrics, ports, automation, reservations and server groups of related operations.",
+      "description": "",
       "item": [
+        {
+          "name": "Dry run: check a server launch and get a quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/servers?dryRun=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servers"
+              ],
+              "query": [
+                {
+                  "key": "dryRun",
+                  "value": "1",
+                  "disabled": false,
+                  "description": "1 or true: run every check and answer with a price quote. Nothing is created, charged or recorded."
+                }
+              ]
+            },
+            "description": "Safe to try first: `dryRun=1` creates nothing and charges nothing. The answer has `quote` (the hourly price) and `blockers` (for example `insufficient_balance`) that would refuse the launch today. Set `planId` and `templateId` in your environment (see `GET /plans` and `GET /templates`).\n\nMinimum key scope: `servers`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": \"{{planId}}\",\n  \"templateId\": \"{{templateId}}\",\n  \"label\": \"dry-run-check\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dry run: check a clone of a server and get a quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/servers/:id/clone?dryRun=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servers",
+                ":id",
+                "clone"
+              ],
+              "query": [
+                {
+                  "key": "dryRun",
+                  "value": "1",
+                  "disabled": false,
+                  "description": "1 or true: run every check and answer with a price quote. Nothing is created, charged or recorded."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{serverId}}",
+                  "description": "Server id"
+                }
+              ]
+            },
+            "description": "`dryRun=1` creates nothing and charges nothing; the answer has `quote`. Set `serverId` in your environment.\n\nMinimum key scope: `servers`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
         {
           "name": "Your servers, newest first",
           "request": {
@@ -3150,11 +3239,11 @@
                   "key": "dryRun",
                   "value": "",
                   "disabled": true,
-                  "description": "1 or true: run every check of the request and answer the price it would lock (`quote`), without creating, charging or recording anything. Balance and budget problems are listed in `quote.blockers` instead of refusing."
+                  "description": "Balance and budget problems are listed in `quote.blockers` instead of refusing."
                 }
               ]
             },
-            "description": "201 with the deployment and the server, or 202 when Apidly reviews the request first (some new servers are reviewed before they start; `server` is null and nothing is charged until it runs). A launch that fails later shows as a deployment with `status: failed` and a `reason`, for example `price_moved`, plus `alternatives` (available plans like it) when there are any. A plan that is unavailable answers 409 `plan_unavailable` with `error.alternatives` when other plans the same or better are available. Optional `automation` (the fields of `PUT /servers/{id}/automation`) is kept with the request and applied once the server exists, so an automatic stop is not lost while the request is reviewed; `automation.saved` in the answer says whether it was stored (403 `forbidden` up front when the key's creator lacks `automation.manage`). Organization launch defaults (`GET /organization/defaults`) fill what the request leaves out: no `sshKeyIds` installs the default SSH keys, no `automation` adds the default automatic stop (`automation.fromDefaults: true`; an organization setting, so it needs no `automation.manage`). Send `sshKeyIds: []` or `automation: {}` to opt out for one launch. `?dryRun=1` runs every check and answers 200 with `quote` (the hourly price the request would lock, and `blockers` such as `insufficient_balance` that would refuse it today) without creating, charging or recording anything; it has its own rate limit (30 a minute per key). Send the price you showed or were shown as `shownHourlyMicros` and the request is refused with 409 `price_changed` when today's price is higher: nothing is created or charged, and `error.shownPrice` and `error.currentPrice` have both prices. Confirm the new one and repeat with it (the same `Idempotency-Key` may be used). A lower price today is simply used. `count` (1 to 10) launches that many identical servers named `<label>-1` ... `<label>-N`: the balance, the key's spending limit and the server limit must cover all of them before any is requested (otherwise the usual 402 or 409 and nothing is created); the answer is then 202 with `servers`, one entry per server holding its one-server answer or its `error` (servers already requested are kept, never undone). Launches are limited to 10 a minute per key, and in a batch every server still to be requested counts as one launch (429 `rate_limited` with `Retry-After` before any is requested). A batch has a time budget: servers not requested before it runs out come back as entries with `error.code` `provider_busy` (status 503); repeat the request with the same `Idempotency-Key` to request only those. With `Idempotency-Key` each server uses `<key>:<n>`, so repeating the request replays the servers already made and requests only the missing ones. A key used for a one-server launch cannot be reused for a batch, nor a batch's key for one server: 422 `idempotency_key_reused`. `volumeId` needs `count` 1. A volume lives on one set of hardware, so only a plan that hardware can run launches with it: 409 `volume_machine_busy` means that hardware cannot take this plan right now (for example its GPU is in use); your data is kept, so do not change the request, wait and send it again later (it is not retried automatically). 409 `volume_machine_mismatch` means the plan can never run on that hardware: choose another plan or another volume.\n\nBody fields: `planId`, `templateId`, `kind`, `label`, `diskGb`, `sshKeyIds`, `env`, `volumeId`, `volumeMountPath`, `constraints`, `pricing`, `fallbackPlanIds`, `allowSelfStop`, `webTerminal`, `tags`, `variableSetIds`, `shownHourlyMicros`, `shownMaxHourlyMicros`, `shownStorageHourlyMicros`, `shownTransferMicrosPerGb`, `automation`, `count`. Required: `planId`, `templateId`, `label`, `diskGb`.\n\nMinimum key scope: `servers`.",
+            "description": "201 with the deployment and the server, or 202 when Apidly reviews the request first (some new servers are reviewed before they start; `server` is null and nothing is charged until it runs). A launch that fails later shows as a deployment with `status: failed` and a `reason`, for example `price_moved`, plus `alternatives` (available plans like it) when there are any. A plan that is unavailable answers 409 `plan_unavailable` with `error.alternatives` when other plans the same or better are available. Optional `automation` (the fields of `PUT /servers/{id}/automation`) is kept with the request and applied once the server exists, so an automatic stop is not lost while the request is reviewed; `automation.saved` in the answer says whether it was stored (403 `forbidden` up front when the key's creator lacks `automation.manage`). Organization launch defaults (`GET /organization/defaults`) fill what the request leaves out: no `sshKeyIds` installs the default SSH keys, no `automation` adds the default automatic stop (`automation.fromDefaults: true`; an organization setting, so it needs no `automation.manage`). Send `sshKeyIds: []` or `automation: {}` to opt out for one launch. Send the price you showed or were shown as `shownHourlyMicros` and the request is refused with 409 `price_changed` when today's price is higher: nothing is created or charged, and `error.shownPrice` and `error.currentPrice` have both prices. Confirm the new one and repeat with it (the same `Idempotency-Key` may be used). A lower price today is simply used. `count` (1 to 10) launches that many identical servers named `<label>-1` ... `<label>-N`: the balance, the key's spending limit and the server limit must cover all of them before any is requested (otherwise the usual 402 or 409 and nothing is created); the answer is then 202 with `servers`, one entry per server holding its one-server answer or its `error` (servers already requested are kept, never undone). Launches are limited to 10 a minute per key, and in a batch every server still to be requested counts as one launch (429 `rate_limited` with `Retry-After` before any is requested). With `Idempotency-Key` each server uses `<key>:<n>`, so repeating the request replays the servers already made and requests only the missing ones. A key used for a one-server launch cannot be reused for a batch, nor a batch's key for one server: 422 `idempotency_key_reused`. `volumeId` needs `count` 1.\n\nBody fields: `planId`, `templateId`, `kind`, `label`, `diskGb`, `sshKeyIds`, `env`, `volumeId`, `volumeMountPath`, `constraints`, `pricing`, `fallbackPlanIds`, `allowSelfStop`, `webTerminal`, `tags`, `variableSetIds`, `shownHourlyMicros`, `shownMaxHourlyMicros`, `shownStorageHourlyMicros`, `shownTransferMicrosPerGb`, `automation`, `count`. Required: `planId`, `templateId`, `label`, `diskGb`.\n\nMinimum key scope: `servers`.",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3198,7 +3287,7 @@
                   "key": "dryRun",
                   "value": "",
                   "disabled": true,
-                  "description": "1 or true: run every check of the request and answer the price it would lock (`quote`), without creating, charging or recording anything. Balance and budget problems are listed in `quote.blockers` instead of refusing."
+                  "description": "Balance and budget problems are listed in `quote.blockers` instead of refusing."
                 }
               ],
               "variable": [
@@ -3209,7 +3298,7 @@
                 }
               ]
             },
-            "description": "A new server with the settings this server was launched with and its current tags, labelled \"<label> copy\" unless you send `label`. The source server is not touched. Copied: plan, template, disk size, SSH keys, environment variables and secret values, port and start-command overrides, hardware requirements, fallback plans, pricing mode (on-demand or interruptible), the self-stop key option and the browser terminal (while the platform offers it). Not copied: the volume (a volume belongs to one server at a time), automation rules, files on the disk, and per-server credentials (the new server gets its own terminal password and self-stop key). Every rule of `POST /servers` applies again: today's price, the balance check, review of a new organization's first server and capacity, so the answer is the same 201 or 202 as `POST /servers` (409 `plan_unavailable` with `error.alternatives` when the plan is unavailable). `?dryRun=1` answers `quote` (the price the new request would lock today) without creating anything; send it back as `shownHourlyMicros` and a higher price by then is refused with 409 `price_changed` (both prices in the error, nothing created). Optional body `{ \"label\": \"...\" }`. Environment variable values are cleared 24 hours after a server is destroyed (Privacy Policy): repeating a launch after that answers 409 `secret_values_cleared` with the variable names in `error.names` until you send their values again in `secretEnv` (`{ \"NAME\": \"value\" }`); they are stored as secret values of the new request. Servers of a serverless endpoint or a server group answer 409 `invalid_state`: change the endpoint or group instead. A copy carries the secret values, so a member whose role covers only their own servers can copy only their own launches (404 otherwise).\n\nBody fields: `label`, `secretEnv`, `shownHourlyMicros`, `shownMaxHourlyMicros`, `shownStorageHourlyMicros`, `shownTransferMicrosPerGb`. Required: none.\n\nMinimum key scope: `servers`.",
+            "description": "A new server with the settings this server was launched with and its current tags, labelled \"<label> copy\" unless you send `label`. The source server is not touched. Copied: plan, template, disk size, SSH keys, environment variables and secret values, port and start-command overrides, hardware requirements, fallback plans, pricing mode (on-demand or interruptible), the self-stop key option and the browser terminal (while the platform offers it). Not copied: the volume (a volume belongs to one server at a time), automation rules, files on the disk, and per-server credentials (the new server gets its own terminal password and self-stop key). Every rule of `POST /servers` applies again: today's price, the balance check, review of a new organization's first server and capacity, so the answer is the same 201 or 202 as `POST /servers` (409 `plan_unavailable` with `error.alternatives` when the plan is unavailable). Optional body `{ \"label\": \"...\" }`. Environment variable values are cleared 24 hours after a server is destroyed (Privacy Policy): repeating a launch after that answers 409 `secret_values_cleared` with the variable names in `error.names` until you send their values again in `secretEnv` (`{ \"NAME\": \"value\" }`); they are stored as secret values of the new request. Servers of a serverless endpoint or a server group answer 409 `invalid_state`: change the endpoint or group instead. A copy carries the secret values, so a member whose role covers only their own servers can copy only their own launches (404 otherwise).\n\nBody fields: `label`, `secretEnv`, `shownHourlyMicros`, `shownMaxHourlyMicros`, `shownStorageHourlyMicros`, `shownTransferMicrosPerGb`. Required: none.\n\nMinimum key scope: `servers`.",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3371,91 +3460,6 @@
           "response": []
         },
         {
-          "name": "Never place your servers on this server's hardware again",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/servers/:id/avoid-machine",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "servers",
-                ":id",
-                "avoid-machine"
-              ],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "ins_sN0E4WlOvtXV0Py2Ye16",
-                  "description": "Id of the server."
-                }
-              ]
-            },
-            "description": "Adds the hardware this server runs on (or ran on last) to your organization's avoided list: no later launch of the organization (new servers, clones, launch again, recreate, endpoint workers, group servers) is placed on it; the launch takes the next offer, at the price it would have had anyway. The server itself is not touched (destroy or recreate it if you want it elsewhere). The hardware is never named: the entry refers to the server. Optional body `{ \"reason\": \"...\" }` (up to 200 characters, for your own list). 201 with the new entry; 200 with the existing entry when the hardware is already avoided. 409 `invalid_state` when we have no record of hardware for this server (it never got one), 409 `volume_on_machine` while one of your volumes lives on that hardware (a server can only mount a volume on its own hardware), 409 `limit_reached` at 100 entries, 404 for a server outside your organization (or, for a member whose role covers only their own servers, another member's server). 10 calls a minute per key.\n\nBody fields: `reason`. Required: none.\n\nMinimum key scope: `servers`.",
-            "body": {
-              "mode": "raw",
-              "raw": "{}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Hardware your organization avoids",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/avoided-machines",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "avoided-machines"
-              ]
-            },
-            "description": "Oldest first, at most `max` (100). Each entry names the server it was marked from; the hardware itself is never shown.\n\nMinimum key scope: `read`."
-          },
-          "response": []
-        },
-        {
-          "name": "Stop avoiding hardware",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/avoided-machines/:id",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "avoided-machines",
-                ":id"
-              ],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "avh_oZBDpczGgy0rmhrvhE3y",
-                  "description": "Id of the avoided hardware."
-                }
-              ]
-            },
-            "description": "Later launches may be placed on that hardware again. 404 `not_found` for an id that is not an entry of your organization.\n\nMinimum key scope: `servers`."
-          },
-          "response": []
-        },
-        {
           "name": "One server",
           "request": {
             "method": "GET",
@@ -3508,7 +3512,7 @@
                 }
               ]
             },
-            "description": "Send `label`, `note` (plain text up to 2,000 characters, `null` or an empty string clears it; shown as text, kept with us and never sent to the hardware; the audit log records only that it changed), `autoExtend`, `keepOnStartError` and/or tags. `keepOnStartError: true` means a fatal error the app prints while starting never closes this server automatically: it is reported in `startWarning` and you decide. `autoExtend: true` moves the server onto a new hardware shortly before its hardware's availability period ends (`availableUntil`): same plan, template, variables and SSH keys; the disk contents are NOT moved, so keep what matters in cloud storage. Not offered for a server with a volume or a reserved term (409 `auto_extend_unavailable`); 404 `feature_unavailable` while the platform has it switched off. Tags: `tags` replaces the list, `addTags` and `removeTags` edit it (remove first, then add). Up to 10 tags of 1 to 32 characters (`a-z`, `0-9`, `-`, `_`, `.`, `:`; the first is a letter or digit). 400 `too_many_tags` when the result would exceed 10. Tags are yours: they are shown in the console, webhooks and the usage export, and never leave Apidly.\n\nBody fields: `autoExtend`, `keepOnStartError`, `label`, `note`, `tags`, `addTags`, `removeTags`. Required: none.\n\nMinimum key scope: `servers`.",
+            "description": "Send `label`, `note` (plain text up to 2,000 characters, `null` or an empty string clears it; shown as text, kept with us and never sent to the hardware; the audit log records only that it changed), `autoExtend`, `keepOnStartError` and/or tags. `keepOnStartError: true` means a fatal error the app prints while starting never closes this server automatically: it is reported in `startWarning` and you decide. `autoExtend: true` moves the server onto a new hardware shortly before its hardware's availability period ends (`availableUntil`): same plan, template, variables and SSH keys; the disk contents are NOT moved, so keep what matters in cloud storage. Tags: `tags` replaces the list, `addTags` and `removeTags` edit it (remove first, then add). Up to 10 tags of 1 to 32 characters (`a-z`, `0-9`, `-`, `_`, `.`, `:`; the first is a letter or digit). 400 `too_many_tags` when the result would exceed 10. Tags are yours: they are shown in the console, webhooks and the usage export, and never leave Apidly.\n\nBody fields: `autoExtend`, `keepOnStartError`, `label`, `note`, `tags`, `addTags`, `removeTags`. Required: none.\n\nMinimum key scope: `servers`.",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -3649,7 +3653,7 @@
                 }
               ]
             },
-            "description": "409 `rental_ended` when the availability period of the server's hardware has ended: it cannot start again, deploy a new server instead (older API versions sent this as `contract_expired`, which the SDKs and the CLI read as `rental_ended`). 409 `invalid_state` when the server cannot take the action in its current state. A start is refused before anything changes, for example with 402 `insufficient_balance` when the balance does not cover an hour of the server, 402 `owner_debt_elsewhere` while the organization's owner owes money on another organization they own (servers of an endpoint or group are not affected), 403 `key_limit_reached` with a key at its spending limit, or 503 `no_capacity` when no capacity can be committed right now. A restart of a server that is not running can also answer 503 `no_capacity`. After a 503 the server stays as it was and nothing is charged; try again later.\n\nMinimum key scope: `servers`."
+            "description": "409 `invalid_state` when the server cannot take the action in its current state. A start is refused before anything changes, for example with 402 `insufficient_balance` when the balance does not cover an hour of the server, 402 `owner_debt_elsewhere` while the organization's owner owes money on another organization they own (servers of an endpoint or group are not affected), 403 `key_limit_reached` with a key at its spending limit, or 503 `no_capacity` when no capacity can be committed right now. A restart of a server that is not running can also answer 503 `no_capacity`. After a 503 the server stays as it was and nothing is charged; try again later.\n\nMinimum key scope: `servers`."
           },
           "response": []
         },
@@ -4469,7 +4473,7 @@
                   "key": "dryRun",
                   "value": "",
                   "disabled": true,
-                  "description": "1 or true: run every check of the request and answer the price it would lock (`quote`), without creating, charging or recording anything. Balance and budget problems are listed in `quote.blockers` instead of refusing."
+                  "description": "Balance and budget problems are listed in `quote.blockers` instead of refusing."
                 }
               ],
               "variable": [
@@ -4480,7 +4484,7 @@
                 }
               ]
             },
-            "description": "A new request with the settings of this one, whatever its state: failed, cancelled, declined, or one whose server was destroyed. Same label unless you send `label`, and the tags chosen at that launch. Copied: plan, template, disk size, SSH keys, environment variables and secret values, port and start-command overrides, hardware requirements, fallback plans, pricing mode (on-demand or interruptible), the self-stop key option and the browser terminal (while the platform offers it). Not copied: the volume (a volume belongs to one server at a time), automation rules, files on the disk, and per-server credentials (the new server gets its own terminal password and self-stop key). Every rule of `POST /servers` applies again: today's price, the balance check, review of a new organization's first server and capacity, so the answer is the same 201 or 202 as `POST /servers` (409 `plan_unavailable` with `error.alternatives` when the plan is unavailable). `?dryRun=1` answers `quote` (the price the new request would lock today) without creating anything; send it back as `shownHourlyMicros` and a higher price by then is refused with 409 `price_changed` (both prices in the error, nothing created). Optional body `{ \"label\": \"...\" }`. Environment variable values are cleared 24 hours after a server is destroyed (Privacy Policy): repeating a launch after that answers 409 `secret_values_cleared` with the variable names in `error.names` until you send their values again in `secretEnv` (`{ \"NAME\": \"value\" }`); they are stored as secret values of the new request. Servers of a serverless endpoint or a server group answer 409 `invalid_state`: change the endpoint or group instead. A copy carries the secret values, so a member whose role covers only their own servers can copy only their own launches (404 otherwise).\n\nBody fields: `label`, `secretEnv`, `shownHourlyMicros`, `shownMaxHourlyMicros`, `shownStorageHourlyMicros`, `shownTransferMicrosPerGb`. Required: none.\n\nMinimum key scope: `servers`.",
+            "description": "A new request with the settings of this one, whatever its state: failed, cancelled, declined, or one whose server was destroyed. Same label unless you send `label`, and the tags chosen at that launch. Copied: plan, template, disk size, SSH keys, environment variables and secret values, port and start-command overrides, hardware requirements, fallback plans, pricing mode (on-demand or interruptible), the self-stop key option and the browser terminal (while the platform offers it). Not copied: the volume (a volume belongs to one server at a time), automation rules, files on the disk, and per-server credentials (the new server gets its own terminal password and self-stop key). Every rule of `POST /servers` applies again: today's price, the balance check, review of a new organization's first server and capacity, so the answer is the same 201 or 202 as `POST /servers` (409 `plan_unavailable` with `error.alternatives` when the plan is unavailable). Optional body `{ \"label\": \"...\" }`. Environment variable values are cleared 24 hours after a server is destroyed (Privacy Policy): repeating a launch after that answers 409 `secret_values_cleared` with the variable names in `error.names` until you send their values again in `secretEnv` (`{ \"NAME\": \"value\" }`); they are stored as secret values of the new request. Servers of a serverless endpoint or a server group answer 409 `invalid_state`: change the endpoint or group instead. A copy carries the secret values, so a member whose role covers only their own servers can copy only their own launches (404 otherwise).\n\nBody fields: `label`, `secretEnv`, `shownHourlyMicros`, `shownMaxHourlyMicros`, `shownStorageHourlyMicros`, `shownTransferMicrosPerGb`. Required: none.\n\nMinimum key scope: `servers`.",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -6670,7 +6674,7 @@
                 }
               ]
             },
-            "description": "One block per worker server (at most 12 per call; `skipped` counts the rest), or only the worker named by `worker` (404 when it is not one of the endpoint's workers): the same scrubbed lines as `GET /servers/{id}/logs`. A worker whose log cannot be read right now comes back with empty `logs` and `error: true`.\n\nMinimum key scope: `read`."
+            "description": "A worker whose log cannot be read right now comes back with empty `logs` and `error: true`.\n\nMinimum key scope: `read`."
           },
           "response": []
         },
@@ -7162,7 +7166,7 @@
                 }
               ]
             },
-            "description": "What the function printed, and its tracebacks: one block per worker, the same scrubbed lines as `GET /endpoints/{id}/logs`. `tail` is the number of lines (1 to 500, default 100).\n\nMinimum key scope: `read`."
+            "description": "`tail` is the number of lines (1 to 500, default 100).\n\nMinimum key scope: `read`."
           },
           "response": []
         }

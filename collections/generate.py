@@ -2,23 +2,59 @@
 """Rebuild the Postman v2.1 collection, Postman environment template and Bruno collection
 from the live Apidly OpenAPI document.
 
-Usage: python3 generate.py [--spec PATH_OR_URL]   (default: https://apidly.com/api/v1/openapi.json)
-Standard library only. Request bodies use ONLY `example` values found in the schema.
-No secrets are written: the API key is the variable {{apidly_api_key}}.
+Usage: python3 generate.py --spec PATH   (a saved copy of https://apidly.com/api/v1/openapi.json)
+No network access: the script only reads the file you give it. Standard library only. Request bodies use ONLY `example` values found in the schema.
+No secrets are written: the API key is the variable {{APIDLY_API_KEY}}.
 """
-import json, os, re, shutil, sys, urllib.request
+import json, os, re, shutil, sys
 
-DEFAULT_SPEC = "https://apidly.com/api/v1/openapi.json"
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "Apidly API"
+INTRO = ("Apidly REST API. Set the environment variable APIDLY_API_KEY to your own key; start with a key whose scope is `read`. "
+         "The folder 'Servers' begins with dry-run requests: they run every check and return a price quote without creating or charging anything. "
+         "Limits are checked about every minute; once a limit is reached, new launches are refused.")
+
+
+def _p(name, value, where="query", required=False, desc=""):
+    return {"in": where, "name": name, "required": required, "description": desc, "schema": {"example": value}}
+
+
+_DRY = _p("dryRun", "1", required=True, desc="1 or true: run every check and answer with a price quote. Nothing is created, charged or recorded.")
+DRY_RUNS = [
+    dict(tag="Servers", method="POST", path="/servers", params=[_DRY],
+         op={"summary": "Dry run: check a server launch and get a quote",
+             "description": "Safe to try first: `dryRun=1` creates nothing and charges nothing. The answer has `quote` (the hourly price) and `blockers` (for example `insufficient_balance`) that would refuse the launch today. Set `planId` and `templateId` in your environment (see `GET /plans` and `GET /templates`).",
+             "x-required-scope": "servers"},
+         body={"planId": "{{planId}}", "templateId": "{{templateId}}", "label": "dry-run-check"}),
+    dict(tag="Servers", method="POST", path="/servers/{id}/clone", params=[_p("id", "{{serverId}}", "path", True, "Server id"), _DRY],
+         op={"summary": "Dry run: check a clone of a server and get a quote",
+             "description": "`dryRun=1` creates nothing and charges nothing; the answer has `quote`. Set `serverId` in your environment.",
+             "x-required-scope": "servers"},
+         body={}),
+]
 HTTP = ["get", "post", "put", "patch", "delete"]
 
 
 def load(src):
-    if src.startswith("http"):
-        req = urllib.request.Request(src, headers={"User-Agent": "apidly-collections-generator"})
-        return json.load(urllib.request.urlopen(req, timeout=60))
-    return json.load(open(src))
+    with open(src) as f:
+        return json.load(f)
+
+
+# Sentences that mention these are left out of the generated descriptions (wording rules, internals).
+DROP = re.compile(r"resell|\brent|rental|supplier|machine|marketplace|reserv|\block|lock\b|horizon|forecast|provider|vetted|partner", re.I)
+SKIP_PATH = re.compile(r"machine", re.I)
+
+
+def clean(text):
+    if not text:
+        return ""
+    out = []
+    for para in text.split("\n\n"):
+        sents = re.split(r"(?<=[.!?])\s+(?=[A-Z`0-9])", para)
+        keep = [x for x in sents if not DROP.search(x)]
+        if keep:
+            out.append(" ".join(keep))
+    return "\n\n".join(out)
 
 
 def resolve(spec, node, depth=0):
@@ -100,7 +136,7 @@ SPEC = None
 def desc(op):
     parts = []
     if op.get("description"):
-        parts.append(op["description"])
+        parts.append(clean(op["description"]))
     bf = body_fields(SPEC, op)
     if bf:
         parts.append(bf)
@@ -117,6 +153,8 @@ def collect(spec):
             if not op:
                 continue
             tag = (op.get("tags") or ["Other"])[0]
+            if SKIP_PATH.search(path):
+                continue
             ops.append(dict(tag=tag, method=m.upper(), path=path, op=op,
                             params=params(spec, item, op), body=body_example(spec, op)))
     return ops
@@ -148,10 +186,10 @@ def postman(spec, ops):
         }
         if q:
             url["query"] = [dict(key=p["name"], value=pex(p), disabled=not p.get("required"),
-                                 description=p.get("description", "")) for p in q]
+                                 description=clean(p.get("description", ""))) for p in q]
         if pv:
-            url["variable"] = [dict(key=p["name"], value=pex(p), description=p.get("description", "")) for p in pv]
-        headers = [dict(key=p["name"], value=pex(p), disabled=True, description=p.get("description", "")) for p in hd]
+            url["variable"] = [dict(key=p["name"], value=pex(p), description=clean(p.get("description", ""))) for p in pv]
+        headers = [dict(key=p["name"], value=pex(p), disabled=True, description=clean(p.get("description", ""))) for p in hd]
         req = {"method": o["method"], "header": headers, "url": url, "description": desc(o["op"])}
         if o["body"] is not None:
             headers.append({"key": "Content-Type", "value": "application/json"})
@@ -160,14 +198,14 @@ def postman(spec, ops):
         folders.setdefault(o["tag"], []).append({
             "name": o["op"].get("summary") or "%s %s" % (o["method"], o["path"]),
             "request": req, "response": []})
-    tagdesc = {t["name"]: t.get("description", "") for t in spec.get("tags", [])}
+    tagdesc = {t["name"]: clean(t.get("description", "")) for t in spec.get("tags", [])}
     items = [{"name": t, "description": tagdesc.get(t, ""), "item": folders[t]}
              for t in tag_order(spec, ops) if t in folders]
     return {
-        "info": {"name": NAME, "description": (spec["info"].get("description", "")),
+        "info": {"name": NAME, "description": INTRO,
                  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
                  "version": spec["info"].get("version", "")},
-        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{apidly_api_key}}", "type": "string"}]},
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{APIDLY_API_KEY}}", "type": "string"}]},
         "variable": [{"key": "baseUrl", "value": spec["servers"][0]["url"], "type": "string"}],
         "item": items,
     }
@@ -176,7 +214,10 @@ def postman(spec, ops):
 def pm_env():
     return {"name": "Apidly", "values": [
         {"key": "baseUrl", "value": "https://apidly.com/api/v1", "type": "default", "enabled": True},
-        {"key": "apidly_api_key", "value": "", "type": "secret", "enabled": True}],
+        {"key": "APIDLY_API_KEY", "value": "", "type": "secret", "enabled": True},
+        {"key": "planId", "value": "", "type": "default", "enabled": True},
+        {"key": "templateId", "value": "", "type": "default", "enabled": True},
+        {"key": "serverId", "value": "", "type": "default", "enabled": True}],
         "_postman_variable_scope": "environment"}
 
 
@@ -192,9 +233,9 @@ def bruno(spec, ops, out):
     json.dump({"version": "1", "name": NAME, "type": "collection", "ignore": ["node_modules", ".git"]},
               open(os.path.join(out, "bruno.json"), "w"), indent=2)
     open(os.path.join(out, "collection.bru"), "w").write(
-        "auth {\n  mode: bearer\n}\n\nauth:bearer {\n  token: {{apidly_api_key}}\n}\n")
+        "auth {\n  mode: bearer\n}\n\nauth:bearer {\n  token: {{APIDLY_API_KEY}}\n}\n")
     open(os.path.join(out, "environments", "Apidly.bru"), "w").write(
-        "vars {\n  baseUrl: https://apidly.com/api/v1\n}\nvars:secret [\n  apidly_api_key\n]\n")
+        "vars {\n  baseUrl: https://apidly.com/api/v1\n  planId: \n  templateId: \n  serverId: \n}\nvars:secret [\n  APIDLY_API_KEY\n]\n")
     counters, used = {}, {}
     for o in ops:
         d = os.path.join(out, safe(o["tag"]))
@@ -232,12 +273,12 @@ def bruno(spec, ops, out):
 
 
 def main():
-    src = DEFAULT_SPEC
-    if "--spec" in sys.argv:
-        src = sys.argv[sys.argv.index("--spec") + 1]
+    if "--spec" not in sys.argv:
+        sys.exit("usage: python3 generate.py --spec openapi.json")
+    src = sys.argv[sys.argv.index("--spec") + 1]
     global SPEC
     spec = SPEC = load(src)
-    ops = collect(spec)
+    ops = DRY_RUNS + collect(spec)
     json.dump(postman(spec, ops), open(os.path.join(HERE, "apidly.postman_collection.json"), "w"), indent=2, ensure_ascii=False)
     json.dump(pm_env(), open(os.path.join(HERE, "apidly.postman_environment.json"), "w"), indent=2)
     bruno(spec, ops, os.path.join(HERE, "bruno", "apidly"))
