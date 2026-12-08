@@ -3,6 +3,10 @@
 Start the `ollama` template, call its API with the server's own key, and make sure it stops when idle. Matches the guide
 [Run Ollama on a GPU server, billed by the second](https://apidly.com/blog/run-ollama-on-a-gpu-server-billed-by-the-second).
 
+<a href="https://apidly.com/console/deploy?template=ollama&utm_source=github&utm_medium=readme&utm_campaign=examples-ollama"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/launch-on-apidly-dark.svg"><img alt="Launch on Apidly" src="../docs/launch-on-apidly-light.svg" height="40"></picture></a>
+
+Opens the launch form with the `ollama` template selected. You review the plan and the spend cap, then press Launch yourself; nothing starts on its own.
+
 ## What it costs
 
 `deploy.sh` runs `apidly deploy --dry-run` first: it prints the price per running hour (disk included) and anything that would

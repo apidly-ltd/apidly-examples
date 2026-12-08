@@ -4,6 +4,10 @@ Answer questions about your own documents with [LangChain](https://python.langch
 `vllm-openai` template on an Apidly GPU server. vLLM speaks the OpenAI-compatible API, so LangChain's `ChatOpenAI` works
 after changing the base URL and key.
 
+<a href="https://apidly.com/console/deploy?template=vllm-openai&utm_source=github&utm_medium=readme&utm_campaign=examples-rag-vllm"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/launch-on-apidly-dark.svg"><img alt="Launch on Apidly" src="../docs/launch-on-apidly-light.svg" height="40"></picture></a>
+
+Opens the launch form with the `vllm-openai` template selected. You review the plan and the spend cap, then press Launch yourself; nothing starts on its own.
+
 `rag.py` reads the server's port-8000 address and its generated API key from the Apidly API, finds the most relevant passages
 in `knowledge/` with a small BM25 retriever (no embedding model, so the GPU only serves the chat model), and asks the model to
 answer from those passages only, citing the file names. Replace `knowledge/` with your own `.md` or `.txt` files, or swap

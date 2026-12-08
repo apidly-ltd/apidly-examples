@@ -4,6 +4,10 @@ Start the `comfyui` template with a volume mounted at `/volume`, stop it automat
 models between servers. Matches the guide
 [Run ComfyUI on a GPU server and stop paying when you stop](https://apidly.com/blog/run-comfyui-on-a-gpu-server-and-stop-paying-when-you-stop).
 
+<a href="https://apidly.com/console/deploy?template=comfyui&utm_source=github&utm_medium=readme&utm_campaign=examples-comfyui"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/launch-on-apidly-dark.svg"><img alt="Launch on Apidly" src="../docs/launch-on-apidly-light.svg" height="40"></picture></a>
+
+Opens the launch form with the `comfyui` template selected. You review the plan and the spend cap, then press Launch yourself; nothing starts on its own.
+
 ## What it costs
 
 Two billed things. The volume is charged per hour from the moment it exists, also while no server uses it; `apidly volumes create`
