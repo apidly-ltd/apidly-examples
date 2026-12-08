@@ -12,6 +12,7 @@ for f in $(git ls-files '*.json'); do python3 -c 'import json,sys; json.load(ope
 (cd 18-claude-agent-sdk-budget && node --test test/options.test.ts >/dev/null && echo "ok  18-claude-agent-sdk-budget tests (offline)") || status=1
 (cd 20-nightly-embeddings && python3 -m unittest discover -s tests >/dev/null 2>&1 && echo "ok  20-nightly-embeddings tests (offline)") || { echo "FAIL 20-nightly-embeddings tests"; status=1; }
 (cd 22-webhook-limit-reached && node --test test/receiver.test.mjs >/dev/null && echo "ok  22-webhook-limit-reached tests (offline)") || status=1
+(cd 23-e2b-sandbox-gpu-agent && node --test test/agent.test.mjs >/dev/null && echo "ok  23-e2b-sandbox-gpu-agent tests (offline, mocks)") || status=1
 (cd 15-n8n-workflow && node --test test/workflow.test.mjs >/dev/null && echo "ok  15-n8n-workflow tests (offline)") || status=1
 # Examples 13, 14, 16, 17 and 21: offline unittest suites (fake API transport, local stubs). They need the pinned requirements:
 # pip install -r 13-rag-langchain-vllm/requirements.txt -r 14-python-batch-job/requirements.txt -r 16-langchain-agent-with-spend-cap/requirements.txt -r 17-openai-agents-sdk-budget/requirements.txt -r 21-agent-reads-its-budget/requirements.txt

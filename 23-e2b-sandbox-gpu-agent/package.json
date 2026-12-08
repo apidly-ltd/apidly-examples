@@ -1,0 +1,15 @@
+{
+  "name": "apidly-example-e2b-sandbox-gpu-agent",
+  "private": true,
+  "type": "module",
+  "description": "An agent that runs untrusted code in an E2B sandbox (CPU) and calls Apidly only for GPU work, stopping when its key's spending limit is reached",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node agent.mjs",
+    "test": "node --test test/agent.test.mjs"
+  },
+  "dependencies": {
+    "e2b": "2.67.1"
+  }
+}
