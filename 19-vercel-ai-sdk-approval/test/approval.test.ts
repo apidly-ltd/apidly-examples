@@ -1,5 +1,5 @@
 // Offline tests: a scripted model and a fake fetch stand in for the model and the Apidly API. Nothing is started or billed.
-// Needs the dependencies (npm install, then the provider tarball, see the README). Run: node --test test/
+// Needs the dependencies (npm install, then the provider tarball, see the README). Run: node --test test/approval.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MockLanguageModelV4 } from "ai/test";

@@ -47,7 +47,7 @@ A stopped server stops billing for compute; its disk is kept and still billed un
 ## Offline test
 
 ```bash
-node --test test/
+node --test test/options.test.ts
 ```
 
 `options.ts` holds the limits and does not import the SDK, so the tests need no install and no network. They check that a

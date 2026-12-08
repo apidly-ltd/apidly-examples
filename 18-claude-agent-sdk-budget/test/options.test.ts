@@ -1,4 +1,4 @@
-// Offline tests of the limits: no SDK call, no model, no network. Run: node --test test/
+// Offline tests of the limits: no SDK call, no model, no network. Run: node --test test/options.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { allowedTools, buildOptions, mcpServer, MAX_HOURLY_USD, SYSTEM_PROMPT } from "../options.ts";

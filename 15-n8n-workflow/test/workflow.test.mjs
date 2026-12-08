@@ -1,4 +1,4 @@
-// Offline checks of workflow.json: valid structure, guards on every billed step, delete reachable. Run: node --test test/
+// Offline checks of workflow.json: valid structure, guards on every billed step, delete reachable. Run: node --test test/workflow.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

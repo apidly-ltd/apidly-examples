@@ -35,5 +35,5 @@ A screenshot of this workflow on the n8n canvas will be added after it has been 
 ## Check without n8n
 
 ```bash
-node --test test/       # offline: structure, guards, order and placeholders of workflow.json
+node --test test/workflow.test.mjs # offline: structure, guards, order and placeholders of workflow.json
 ```

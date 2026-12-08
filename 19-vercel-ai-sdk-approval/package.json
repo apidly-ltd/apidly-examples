@@ -7,7 +7,7 @@
   "engines": { "node": ">=22.18" },
   "scripts": {
     "start": "node agent.ts",
-    "test": "node --test test/"
+    "test": "node --test test/approval.test.ts"
   },
   "dependencies": {
     "ai": "7.1.1",

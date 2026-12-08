@@ -52,7 +52,7 @@ This is the approval flow of AI SDK 7 (`ai` 7.1.1 here); with another major vers
 ## Offline test
 
 ```bash
-node --test test/
+node --test test/approval.test.ts
 ```
 
 A scripted model and a fake `fetch` stand in for the model and the Apidly API. The tests check that an approved launch sends one

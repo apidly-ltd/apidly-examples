@@ -9,9 +9,9 @@ for f in $(git ls-files '*.sh'); do bash -n "$f" && echo "ok  $f" || status=1; d
 for f in $(git ls-files '*.json'); do python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$f" && echo "ok  $f" || status=1; done
 (cd 11-deploy-buttons && node --test >/dev/null && echo "ok  11-deploy-buttons tests") || status=1
 (cd 12-agent-spend-governance && node --test test/agent.test.mjs >/dev/null && echo "ok  12-agent-spend-governance tests (offline mock)") || status=1
-(cd 18-claude-agent-sdk-budget && node --test test/ >/dev/null && echo "ok  18-claude-agent-sdk-budget tests (offline)") || status=1
+(cd 18-claude-agent-sdk-budget && node --test test/options.test.ts >/dev/null && echo "ok  18-claude-agent-sdk-budget tests (offline)") || status=1
 (cd 20-nightly-embeddings && python3 -m unittest discover -s tests >/dev/null 2>&1 && echo "ok  20-nightly-embeddings tests (offline)") || { echo "FAIL 20-nightly-embeddings tests"; status=1; }
-(cd 15-n8n-workflow && node --test test/ >/dev/null && echo "ok  15-n8n-workflow tests (offline)") || status=1
+(cd 15-n8n-workflow && node --test test/workflow.test.mjs >/dev/null && echo "ok  15-n8n-workflow tests (offline)") || status=1
 # Examples 13, 14, 16 and 17: offline unittest suites (fake API transport, local stubs). They need the pinned requirements:
 # pip install -r 13-rag-langchain-vllm/requirements.txt -r 14-python-batch-job/requirements.txt -r 16-langchain-agent-with-spend-cap/requirements.txt -r 17-openai-agents-sdk-budget/requirements.txt
 py=${PYTHON:-python3}
@@ -33,7 +33,7 @@ for ex in 13-rag-langchain-vllm 14-python-batch-job 16-langchain-agent-with-spen
 done
 # Example 19: needs ai, zod and the Apidly provider tarball (see its README; CI builds it from a pinned apidly-integrations commit).
 if [ -d 19-vercel-ai-sdk-approval/node_modules/@apidly/ai-sdk-provider ]; then
-  (cd 19-vercel-ai-sdk-approval && node --test test/ >/dev/null && echo "ok  19-vercel-ai-sdk-approval tests (offline)") || { echo "FAIL 19-vercel-ai-sdk-approval tests: cd 19-vercel-ai-sdk-approval && node --test test/"; status=1; }
+  (cd 19-vercel-ai-sdk-approval && node --test test/approval.test.ts >/dev/null && echo "ok  19-vercel-ai-sdk-approval tests (offline)") || { echo "FAIL 19-vercel-ai-sdk-approval tests: cd 19-vercel-ai-sdk-approval && node --test test/approval.test.ts"; status=1; }
 elif [ -n "${CI:-}" ]; then
   echo "FAIL 19-vercel-ai-sdk-approval: dependencies not installed"; status=1
 else
