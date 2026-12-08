@@ -39,13 +39,14 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 21 | [Agent that reads its budget](./21-agent-reads-its-budget): loop that reads the key's remaining limit with `me()`, quotes with a dry run, launches only if hourly price x maximum runtime fits, asks a person if not, stops on a limit refusal without retrying, and sets automation rules; offline tests | `python agent.py`, `python -m unittest` |
 | 22 | [Webhook: key limit reached](./22-webhook-limit-reached): receiver that verifies `Apidly-Signature`, skips repeats, pauses a queue file and posts to Slack on `api_key.limit_reached`; offline tests | `node receiver.mjs`, `node --test test/receiver.test.mjs` |
 | 23 | [E2B sandbox + GPU step](./23-e2b-sandbox-gpu-agent): agent that runs untrusted code in an E2B sandbox on CPU (no Apidly key inside), then reads its key's limit with `getSpendStatus()`, quotes, launches one capped server only if the worst case fits, and stops on a limit refusal without retrying; offline tests with mocks | `node agent.mjs`, `node --test test/agent.test.mjs` |
+| 24 | [Chat command GPU bot](./24-chat-command-gpu): `/gpu start or stop` for Discord or Slack (and a terminal runner) on a key with a monthly spending limit; fixed app list, stop rules and a price lock on every server, limit refusals reported and never retried; offline tests with a mock client | `node chat.mjs status`, `node --test test/gpu.test.mjs` |
 | — | [API collections](./collections): every REST operation for Postman and Bruno, with dry-run launch requests and an `APIDLY_API_KEY` variable | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
 
 ## Checks
 
-`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of examples 11, 12, 15, 18, 22 and 23 (`node --test`; example 12 against its mock MCP server), of example 19 (`node --test`; needs `ai`, `zod` and the provider tarball, see its README) and of examples 13, 14, 16, 17, 20 and 21 (`python -m unittest`, fake API transport, mock MCP server and local stubs; install the pinned `requirements.txt` of 13, 14, 16, 17 and 21 first) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
+`scripts/check.sh` syntax-checks the JavaScript, Python, shell and JSON files, runs the offline tests of examples 11, 12, 15, 18, 22, 23 and 24 (`node --test`; example 12 against its mock MCP server), of example 19 (`node --test`; needs `ai`, `zod` and the provider tarball, see its README) and of examples 13, 14, 16, 17, 20 and 21 (`python -m unittest`, fake API transport, mock MCP server and local stubs; install the pinned `requirements.txt` of 13, 14, 16, 17 and 21 first) and runs `terraform fmt -check` when Terraform is installed. It never calls the API.
 
 ## Community
 

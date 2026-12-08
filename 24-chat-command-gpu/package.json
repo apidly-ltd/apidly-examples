@@ -1,0 +1,12 @@
+{
+  "name": "apidly-example-chat-command-gpu",
+  "private": true,
+  "type": "module",
+  "description": "Start and stop a GPU server from a Discord or Slack command, with a monthly spending limit on the bot's own API key",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node chat.mjs status",
+    "test": "node --test test/gpu.test.mjs"
+  }
+}
