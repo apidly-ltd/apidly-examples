@@ -36,10 +36,7 @@ is still billed: delete it with `apidly destroy ins_ID` when done.
 
 ```bash
 npm install                                   # e2b, pinned to 2.67.1
-curl -fsSLO https://apidly.com/downloads/SHA256SUMS
-curl -fsSLO https://apidly.com/downloads/apidly-sdk-0.1.59.tgz    # getSpendStatus() needs 0.1.59 or newer
-grep -F apidly-sdk-0.1.59.tgz SHA256SUMS | sha256sum -c -         # macOS: shasum -a 256 -c -
-npm install ./apidly-sdk-0.1.59.tgz
+npm install github:apidly-ltd/apidly-js        # getSpendStatus() is not in a packaged SDK release yet
 ```
 
 ## Run
