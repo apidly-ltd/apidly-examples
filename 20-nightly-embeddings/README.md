@@ -22,7 +22,7 @@ of the day only its disk is billed. Prices change: read them from `apidly plans`
 | `--max-runtime-hours 2` | server automation | Stops the server two hours after each start; every night is a new window. About twice a normal run. |
 | `--idle-threshold 5 --idle-minutes 20` | server automation | Stops it when GPU use stays under 5 percent for 20 minutes, for the night the script dies after the last batch. |
 | `--spend-cap LIMIT_USD` | server automation | Stops it when its lifetime charge reaches the amount. A lifetime figure, not a nightly one: review it each month. |
-| Monthly budget | Apidly, **Settings** | `apidly budget set --monthly LIMIT_USD`. Limits are checked about every minute; launches that would exceed a limit are refused. |
+| Monthly budget | Apidly, **Settings** | `apidly budget set --monthly LIMIT_USD`. Limits are checked about every minute; once a limit is reached, new launches are refused. |
 
 The rules live on the server, so they still apply if the scheduler computer is off or loses its network after the start.
 
