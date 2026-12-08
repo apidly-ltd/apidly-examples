@@ -36,7 +36,7 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 | 18 | [Claude Agent SDK agent with a budget](./18-claude-agent-sdk-budget): TypeScript agent on the Apidly MCP server with `allowedTools`, a price ceiling and a run budget; offline tests of the limits | `node agent.ts`, `node --test test/options.test.ts` |
 | 19 | [Vercel AI SDK agent with approval](./19-vercel-ai-sdk-approval): `apidlyTools()` with `needsApproval` round trip, a spend cap and runtime limit on every server; offline tests with a scripted model | `node agent.ts`, `node --test test/approval.test.ts` |
 | 20 | [Nightly batch embeddings](./20-nightly-embeddings): cron script that starts a server, embeds the day's documents, copies the vectors back and stops the server on exit, with automation rules; offline tests | `./nightly-embed.sh`, `python -m unittest` |
-| — | [API collections](./collections): every REST operation for Postman and Bruno, built from the live OpenAPI | import the JSON or open `collections/bruno/apidly` |
+| — | [API collections](./collections): every REST operation for Postman and Bruno, with dry-run launch requests and an `APIDLY_API_KEY` variable | import the JSON or open `collections/bruno/apidly` |
 
 Everything installs from apidly.com (checksums in `SHA256SUMS`); each example's README has the exact lines. The packages keep their names (`@apidly/sdk`, `apidly`, `apidly-mcp`).
 
