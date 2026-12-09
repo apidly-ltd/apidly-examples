@@ -16,7 +16,7 @@ Every example reads your key from `APIDLY_API_KEY` (create one in the console un
 
 | # | Example | Run it with |
 | --- | --- | --- |
-| 01 | [CLI quickstart](./01-cli-quickstart): deploy a template, SSH in, stop | CLI 0.1.59, `./quickstart.sh` |
+| 01 | [CLI quickstart](./01-cli-quickstart): deploy a template, SSH in, stop | CLI 0.1.59, `./quickstart.sh` or `./quickstart.ps1` |
 | 02 | [JS SDK](./02-js-sdk-launch-with-spend-cap): list plans, launch with a spend cap | `@apidly/sdk` 0.1.58, `node launch.mjs` |
 | 03 | [Python SDK](./03-python-sdk-launch-with-spend-cap): the same in Python | `apidly` 0.1.60, `python launch.py` |
 | 04 | [Serverless endpoint](./04-serverless-endpoint): OpenAI-compatible call in JS and Python | `node call.mjs`, `python call.py` |
