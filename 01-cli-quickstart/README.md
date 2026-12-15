@@ -40,16 +40,17 @@ session use `apidly plans`, `apidly templates` and `apidly ssh-keys` to choose t
 Both examples were tested with PowerShell 7.4.13 on Linux. They were not tested on Windows.
 
 From this directory run the following, replacing the sample values and setting your own maximum
-compute rate in USD per hour:
+running rate in USD per hour (disk included):
 
 ```powershell
 ./quickstart.ps1 -Plan 'your-plan-slug' -TemplateId 'pytorch' -SshKeyId 'your-key-id' -MaxHourlyUsd 0.30
 ```
 
 The script shows the dry-run estimate and starts nothing until you type `deploy`. The CLI enforces
-the maximum hourly compute price with `--expected-price`; it is not a total spend cap and does not
-cap persistent storage. Once a server ID is returned, the script waits for it, runs `nvidia-smi`
-and attempts to stop it even if waiting or SSH fails. For an existing server, run
+the maximum running-hour price, disk included, with `--expected-price`. This is not a total spend
+cap and does not cap disk charges after stopping. Once a server ID is returned, the script waits for it, runs `nvidia-smi`
+and attempts to stop it even if waiting or SSH fails. Both scripts accept `-TimeoutSeconds`
+(1–86400, default 900) for the readiness check. For an existing server, run
 `./connect-and-stop.ps1 -ServerId 'ins_ID'` to run the same check and stop it.
 
 If deploy cannot confirm the ID, check `apidly servers` for the printed label before retrying.

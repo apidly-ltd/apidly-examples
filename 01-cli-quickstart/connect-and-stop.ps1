@@ -3,7 +3,8 @@
 param(
     [Parameter(Mandatory)]
     [string]$ServerId,
-    [string]$Timeout = '15m'
+    [ValidateRange(1, 86400)]
+    [int]$TimeoutSeconds = 900
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,7 +14,7 @@ $null = Get-Command apidly -ErrorAction Stop
 
 $workSucceeded = $false
 try {
-    & apidly servers wait $ServerId --for running --timeout $Timeout
+    & apidly servers wait $ServerId --for running --timeout $TimeoutSeconds
     if ($LASTEXITCODE -ne 0) { throw "Server $ServerId did not become ready (exit $LASTEXITCODE)." }
 
     & apidly ssh $ServerId -- nvidia-smi

@@ -10,7 +10,8 @@ param(
     [Parameter(Mandatory)]
     [ValidateScript({ $_ -gt 0 })]
     [decimal]$MaxHourlyUsd,
-    [string]$Timeout = '15m'
+    [ValidateRange(1, 86400)]
+    [int]$TimeoutSeconds = 900
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,7 +28,7 @@ $deployArgs = @('--plan', $Plan, '--template', $TemplateId, '--ssh-key', $SshKey
 & apidly deploy @deployArgs --dry-run
 if ($LASTEXITCODE -ne 0) { throw "Dry run failed (exit $LASTEXITCODE); nothing was requested." }
 
-Write-Host "Maximum compute rate: USD $cap/hour. Storage may be billed separately."
+Write-Host "Maximum running rate (disk included): USD $cap/hour. A stopped disk may still incur charges."
 if ((Read-Host 'Type deploy to provision, SSH, and then stop the server') -cne 'deploy') {
     Write-Host 'Cancelled; no server was requested.'
     return
@@ -42,4 +43,4 @@ try {
     throw "Deploy did not return a confirmed server ID. Check for label '$label' before retrying: $_"
 }
 Write-Host "Server ID: $serverId"
-& $cleanupScript -ServerId $serverId -Timeout $Timeout
+& $cleanupScript -ServerId $serverId -TimeoutSeconds $TimeoutSeconds
