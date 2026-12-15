@@ -37,6 +37,8 @@ above use `curl.exe` and compare `(Get-FileHash ./apidly-cli-0.1.59.tgz -Algorit
 with the entry for that file in `SHA256SUMS` before installing the package. In an authenticated CLI
 session use `apidly plans`, `apidly templates` and `apidly ssh-keys` to choose the inputs.
 
+Both examples were tested with PowerShell 7.4.13 on Linux. They were not tested on Windows.
+
 From this directory run the following, replacing the sample values and setting your own maximum
 compute rate in USD per hour:
 
