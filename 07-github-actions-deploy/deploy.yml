@@ -54,3 +54,11 @@ jobs:
       - name: Destroy the server (always)
         if: always() && steps.deploy.outputs.id != ''
         run: apidly destroy "${{ steps.deploy.outputs.id }}" --yes
+
+      # The Deploy step can fail while it waits (a timeout, a canceled run) after the server was created: find it by its label.
+      - name: Destroy a server whose id was never read
+        if: always() && steps.deploy.outputs.id == ''
+        run: |
+          apidly servers --search "ci-${{ github.run_id }}" --json \
+            | jq -r --arg l "ci-${{ github.run_id }}" '.servers[] | select(.label == $l) | .id' \
+            | xargs -r -n1 apidly destroy --yes
