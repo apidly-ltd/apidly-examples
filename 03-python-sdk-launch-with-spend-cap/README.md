@@ -7,9 +7,9 @@ The same flow as example 02, in Python: list the cheapest available plans, price
 
 ```bash
 curl -fsSLO https://apidly.com/downloads/SHA256SUMS
-curl -fsSLO https://apidly.com/downloads/apidly-0.1.60-py3-none-any.whl
-grep -F apidly-0.1.60-py3-none-any.whl SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
-pip install ./apidly-0.1.60-py3-none-any.whl
+curl -fsSLO https://apidly.com/downloads/apidly-0.1.88-py3-none-any.whl
+grep -F apidly-0.1.88-py3-none-any.whl SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
+pip install ./apidly-0.1.88-py3-none-any.whl
 ```
 
 Python 3.9 or newer, standard library only.
