@@ -100,7 +100,6 @@ export async function runAgent(o) {
         serverId: server.id,
         maxRuntimeHours: policy.maxRuntimeHours,
         spendCapUsd: Math.max(0.1, policy.maxTaskUsd - gov.spentUsd),
-        confirm: true,
       });
     }
     log(`launched ${server.id} at up to $${hourly}/h, auto-stop after ${policy.maxRuntimeHours} h or $${policy.maxTaskUsd}`);
