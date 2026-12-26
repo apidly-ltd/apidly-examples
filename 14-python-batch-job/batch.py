@@ -123,9 +123,11 @@ class Batch:
 
     def quote(self, request: Dict[str, Any]) -> Dict[str, Any]:
         quote = self.client.servers.estimate(**request)["quote"]
-        self.log(f"per running hour, disk included: ${quote['totalHourlyUsd']}; blockers: {', '.join(quote['blockers']) or 'none'}")
-        if quote["blockers"]:
-            raise JobFailed("Not launching: " + ", ".join(quote["blockers"]))
+        # Each blocker is {"code": ..., "message": ...}, for example insufficient_balance.
+        blockers = [f"{b['code']} ({b['message']})" for b in quote["blockers"]]
+        self.log(f"per running hour, disk included: ${quote['totalHourlyUsd']}; blockers: {', '.join(blockers) or 'none'}")
+        if blockers:
+            raise JobFailed("Not launching: " + ", ".join(blockers))
         if float(quote["totalHourlyUsd"]) > self.settings.max_hourly_usd:
             raise JobFailed(f"Not launching: ${quote['totalHourlyUsd']}/h is above MAX_HOURLY_USD (${self.settings.max_hourly_usd}).")
         return quote

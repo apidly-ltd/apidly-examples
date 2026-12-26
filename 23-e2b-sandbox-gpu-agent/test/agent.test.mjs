@@ -26,15 +26,24 @@ function fakeSandbox({ stdout = '{"gpu_hours":0.5,"note":"x"}\n', fail = false }
 const limit = (usedUsd, limitUsd) => ({
   known: true, limitUsd, usedUsd, leftUsd: limitUsd === null ? null : Math.max(limitUsd - usedUsd, 0), reached: limitUsd === null ? null : usedUsd >= limitUsd,
 });
-function fakeApidly({ key = limit(1, 10), member = { known: false }, hourly = "0.80", blockers = [], createError } = {}) {
-  const calls = { status: 0, estimate: 0, create: [] };
+function fakeApidly({ key = limit(1, 10), member = { known: false }, hourly = "0.80", blockers = [], createError, saved = true, rulesError } = {}) {
+  const calls = { status: 0, estimate: 0, create: [], rules: [], stopped: [] };
   return {
     calls,
     getSpendStatus: async () => { calls.status++; return { key: { monthlyLimit: key }, member: { monthlyLimit: member } }; },
     plans: { list: async () => ({ plans: [{ id: "plan_1" }] }) },
+    templates: { list: async () => ({ templates: [{ id: "tpl_1", slug: "pytorch" }] }) },
     servers: {
       estimate: async () => { calls.estimate++; return { quote: { totalHourlyUsd: hourly, totalHourlyMicros: String(Number(hourly) * 1e6), blockers } }; },
-      create: async (b) => { calls.create.push(b); if (createError) throw createError; return { server: { id: "ins_1" } }; },
+      // The real API answers 400 without these four fields.
+      create: async (b) => {
+        calls.create.push(b);
+        for (const f of ["planId", "templateId", "label", "diskGb"]) if (b[f] === undefined) throw Object.assign(new Error(`${f} is required`), { code: "validation_error" });
+        if (createError) throw createError;
+        return { server: { id: "ins_1" }, automation: { saved } };
+      },
+      setAutomation: async (id, rules) => { calls.rules.push([id, rules]); if (rulesError) throw rulesError; return { rules }; },
+      stop: async (id) => { calls.stopped.push(id); return { server: { id } }; },
     },
   };
 }
@@ -77,6 +86,33 @@ test("room left: quotes, launches at the shown price with automation rules", asy
   assert.equal(ap.calls.status, 1);
   assert.equal(ap.calls.create[0].shownHourlyMicros, "800000");
   assert.equal(ap.calls.create[0].automation.maxRuntimeHours, 1);
+});
+
+test("room: a member limit counts when the key has none", () => {
+  assert.equal(roomUsd({ key: { monthlyLimit: limit(1, null) }, member: { monthlyLimit: limit(8, 10) } }), 2);
+});
+
+test("blockers are { code, message } objects and are named by code", async () => {
+  const ap = fakeApidly({ blockers: [{ code: "insufficient_balance", message: "Add credit." }] });
+  const r = await gpuStep(ap, { gpuHours: 0.5 }, { launch: true, isLimitError, shownPrice });
+  assert.match(r.message, /insufficient_balance/);
+  assert.equal(ap.calls.create.length, 0);
+});
+
+test("a tiny GPU request still gets a spend cap the API accepts (10 cents or more)", async () => {
+  const ap = fakeApidly();
+  await gpuStep(ap, { gpuHours: 0.01 }, { launch: true, isLimitError, shownPrice });
+  assert.equal(ap.calls.create[0].automation.spendCapCents, 10);
+});
+
+test("rules that were not saved are set afterwards; when that fails the server is stopped", async () => {
+  const ap = fakeApidly({ saved: false });
+  const r = await gpuStep(ap, { gpuHours: 0.5 }, { launch: true, isLimitError, shownPrice });
+  assert.equal(r.done, true);
+  assert.equal(ap.calls.rules.length, 1);
+  const bad = fakeApidly({ saved: false, rulesError: new Error("403") });
+  const r2 = await gpuStep(bad, { gpuHours: 0.5 }, { launch: true, isLimitError, shownPrice });
+  assert.deepEqual([r2.done, r2.stop, bad.calls.stopped], [false, true, ["ins_1"]]);
 });
 
 test("without --launch nothing is created", async () => {

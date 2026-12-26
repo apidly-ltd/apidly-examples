@@ -41,7 +41,9 @@ const request = {
 
 // 2. Price it without creating anything.
 const { quote } = await apidly.servers.estimate(request);
-console.log(`per running hour, disk included: $${quote.totalHourlyUsd}; blockers: ${quote.blockers.join(", ") || "none"}`);
+// Each blocker is { code, message }, for example insufficient_balance.
+const blockers = quote.blockers.map((b) => `${b.code} (${b.message})`);
+console.log(`per running hour, disk included: $${quote.totalHourlyUsd}; blockers: ${blockers.join(", ") || "none"}`);
 if (quote.blockers.length > 0 || Number(quote.totalHourlyUsd) > MAX_HOURLY_USD) {
   console.error("Not launching: blocked or above MAX_HOURLY_USD.");
   process.exit(1);
@@ -53,10 +55,20 @@ if (!launch) {
 
 // 3. Launch at exactly that price: the API refuses (price_changed) and creates nothing if it rose meanwhile.
 try {
-  const { server, deployment } = await apidly.servers.create({ ...request, ...shownPrice(quote) });
+  const { server, deployment, automation } = await apidly.servers.create({ ...request, ...shownPrice(quote) });
   if (!server) {
     console.log("Waiting for approval, deployment status:", deployment.status);
   } else {
+    // The request exists even when its rules could not be saved: `automation.saved` is then false and nothing would stop it.
+    if (automation?.saved !== true) {
+      try {
+        await apidly.servers.setAutomation(server.id, request.automation);
+      } catch (e) {
+        console.error(`The stop rules were not saved (${e.message}); stopping ${server.id} so it does not run unlimited.`);
+        await apidly.servers.stop(server.id);
+        process.exit(1);
+      }
+    }
     console.log(`Started ${server.id} (${server.status}). It stops by itself after ${MAX_RUNTIME_HOURS} h or $${SPEND_CAP_USD}.`);
     console.log(`Delete it when done: apidly destroy ${server.id}`);
   }

@@ -28,11 +28,18 @@ try {
   for (const p of problems) console.error(`OVER: ${p}`);
 
   if (stop) {
-    const { servers } = await apidly.servers.list({ status: "running", limit: 100 });
-    for (const s of servers) {
+    // Every running server, across pages; one that refuses to stop must not leave the rest running.
+    let failed = 0;
+    for await (const s of apidly.servers.iter({ status: "running" })) {
       console.error(`stopping ${s.id} (${s.label}, $${s.hourlyPriceUsd}/h)`);
-      await apidly.servers.stop(s.id); // the disk is kept, and still charged, while stopped
+      try {
+        await apidly.servers.stop(s.id); // the disk is kept, and still charged, while stopped
+      } catch (e) {
+        failed += 1;
+        console.error(`could not stop ${s.id}: ${e instanceof ApidlyError ? e.message : e}`);
+      }
     }
+    if (failed > 0) console.error(`${failed} server(s) are still running: stop them by hand (apidly stop ID).`);
   } else {
     console.error("Pass --stop to stop the running servers.");
   }

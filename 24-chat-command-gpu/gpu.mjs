@@ -55,7 +55,7 @@ async function start(client, app, cfg, { isLimitError, shownPrice }) {
     automation: {
       maxRuntimeHours: MAX_RUNTIME_HOURS,
       idle: IDLE,
-      spendCapCents: Math.round(cfg.spendCapUsd * 100),
+      spendCapCents: Math.max(10, Math.round(cfg.spendCapUsd * 100)), // the API refuses a cap under 10 cents
     },
   };
   const { quote } = await client.servers.estimate(body);
@@ -63,7 +63,16 @@ async function start(client, app, cfg, { isLimitError, shownPrice }) {
     throw Object.assign(new Error("price"), { notStarted: `blocked or above $${cfg.maxHourlyUsd}/h` });
   }
   // Launch at exactly the quoted price: refused, not started, if it rose meanwhile.
-  const { server } = await client.servers.create({ ...body, ...shownPrice(quote) });
+  const { server, automation } = await client.servers.create({ ...body, ...shownPrice(quote) });
+  // The server exists even when its rules were not stored (`automation.saved` false): set them now, or stop it.
+  if (server && automation?.saved !== true) {
+    try {
+      await client.servers.setAutomation(server.id, body.automation);
+    } catch {
+      await client.servers.stop(server.id);
+      throw Object.assign(new Error("rules"), { notStarted: "the stop rules could not be saved, so the server was stopped" });
+    }
+  }
   return server?.id ?? null;
 }
 

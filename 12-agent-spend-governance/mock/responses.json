@@ -29,7 +29,7 @@
     },
     "get_server": [
       { "server": { "id": "srv_mock_1", "status": "starting", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": null } },
-      { "server": { "id": "srv_mock_1", "status": "running", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": { "ssh": "ssh -p 22022 root@203.0.113.10", "host": "203.0.113.10", "sshPort": 22022 } } }
+      { "server": { "id": "srv_mock_1", "status": "running", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": { "ssh": { "host": "203.0.113.10", "port": 22022, "user": "root", "command": "ssh -p 22022 root@203.0.113.10" } } } }
     ],
     "get_server_cost": [
       { "billing": { "computeMicros": "35000", "storageMicros": "3300", "transferMicros": "0", "totalMicros": "38300", "monthTotalMicros": "38300" } },
@@ -40,6 +40,7 @@
       { "deployment": { "id": "dep_mock_1", "status": "active", "serverId": "srv_mock_1" } }
     ],
     "cancel_server_request": { "deployment": { "id": "dep_mock_1", "status": "cancelled" } },
+    "set_server_auto_stop": { "rules": { "maxRuntimeHours": 1, "spendCapCents": 100 }, "nextStopAt": null },
     "stop_server": { "server": { "id": "srv_mock_1", "status": "stopping" } },
     "destroy_server": { "ok": true }
   },
@@ -68,6 +69,13 @@
     },
     "price-changed": {
       "deploy_server": { "$error": "HTTP 409, price_changed: The price went up and nothing was created or charged. Tell the person the new price, and only repeat the call with that price as the limit after they agree." }
+    },
+    "rules-unsaved": {
+      "deploy_server": {
+        "deployment": { "id": "dep_mock_1", "status": "active", "serverId": "srv_mock_1", "hourlyPriceUsd": "0.420000", "pricing": "on_demand" },
+        "server": { "id": "srv_mock_1", "status": "provisioning", "hourlyPriceUsd": "0.420000", "storageHourlyUsd": "0.040000", "connection": null },
+        "automation": { "saved": false, "rules": { "maxRuntimeHours": 1, "spendCapCents": 100 } }
+      }
     },
     "review": {
       "deploy_server": {

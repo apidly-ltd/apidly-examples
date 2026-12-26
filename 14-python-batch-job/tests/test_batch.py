@@ -160,10 +160,10 @@ class DryRun(unittest.TestCase):
         self.assertTrue(any("above MAX_HOURLY_USD" in line for line in logs))
 
     def test_refuses_with_blockers(self):
-        api = FakeApi(quote=dict(QUOTE, blockers=["insufficient_balance"]))
+        api = FakeApi(quote=dict(QUOTE, blockers=[{"code": "insufficient_balance", "message": "Add credit first."}]))  # the real shape: code + message
         b, logs = make(api)
         self.assertEqual(b.run(launch=True), 1)
-        self.assertIn("Not launching: insufficient_balance", logs)
+        self.assertIn("Not launching: insufficient_balance (Add credit first.)", logs)
 
 
 class Launch(unittest.TestCase):

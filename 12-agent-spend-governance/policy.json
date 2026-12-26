@@ -14,6 +14,7 @@
     "quote_launch",
     "check_launch",
     "deploy_server",
+    "set_server_auto_stop",
     "get_server",
     "get_server_cost",
     "get_server_request",

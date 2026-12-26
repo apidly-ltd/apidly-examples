@@ -26,6 +26,7 @@ class FakeApi:
     def __init__(self, me_answer, quote=None, create=None):
         self.me_answer, self.quote = me_answer, quote or QUOTE
         self.create = create or (200, {"deployment": {"id": "dep_1"}, "server": {"id": "ins_1"}, "automation": {"saved": True}})
+        self.automation = (200, {"rules": {}, "nextStopAt": None})
         self.calls = []
 
     def client(self):
@@ -53,6 +54,10 @@ class FakeApi:
             return 200, {"keys": [{"id": "key_1"}]}
         if (method, path) == ("POST", "/servers"):
             return (200, {"dryRun": True, "quote": self.quote}) if query.get("dryRun") == "1" else self.create
+        if (method, path) == ("PUT", "/servers/ins_1/automation"):
+            return self.automation
+        if (method, path) == ("POST", "/servers/ins_1/stop"):
+            return 200, {"server": {"id": "ins_1", "status": "stopping"}}
         return 404, {"error": {"code": "not_found", "message": f"{method} {path}"}}
 
 
@@ -92,10 +97,27 @@ class Loop(unittest.TestCase):
         self.assertIn("only $0.50 is left", " ".join(said))
 
     def test_blockers_ask_a_person(self):
-        api = FakeApi(me(None), quote={**QUOTE, "blockers": ["insufficient_balance"]})
+        api = FakeApi(me(None), quote={**QUOTE, "blockers": [{"code": "insufficient_balance", "message": "Add credit."}]})  # the real shape
         outcomes, said = run(api, [agent.Task("a", 1)])
         self.assertEqual(outcomes, [("a", "ask")])
         self.assertEqual(api.count("POST", "/servers", dry=False), [])
+        self.assertIn("insufficient_balance", " ".join(said))
+
+    def test_small_job_keeps_the_minimum_cap(self):
+        self.assertEqual(agent.automation_rules(80_000, 0.25)["spendCapCents"], 10)  # the API refuses less than 10 cents
+
+    def test_rules_not_saved_are_set_afterwards(self):
+        api = FakeApi(me(), create=(201, {"deployment": {"id": "dep_1"}, "server": {"id": "ins_1"}, "automation": {"saved": False}}))
+        outcomes, _ = run(api, [agent.Task("a", 2)])
+        self.assertEqual(outcomes, [("a", "launched")])
+        self.assertEqual(len(api.count("PUT", "/servers/ins_1/automation")), 1)
+
+    def test_rules_that_cannot_be_set_stop_the_server(self):
+        api = FakeApi(me(), create=(201, {"deployment": {"id": "dep_1"}, "server": {"id": "ins_1"}, "automation": {"saved": False}}))
+        api.automation = (403, {"error": {"code": "forbidden", "message": "no", "requestId": "req_1"}})
+        outcomes, _ = run(api, [agent.Task("a", 2)])
+        self.assertEqual(outcomes, [("a", "ask")])
+        self.assertEqual(len(api.count("POST", "/servers/ins_1/stop")), 1)
 
     def test_quote_only_by_default(self):
         api = FakeApi(me())

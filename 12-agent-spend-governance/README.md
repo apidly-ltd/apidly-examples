@@ -84,7 +84,7 @@ Pick a template (`apidly templates`) and put its id in [`task.json`](./task.json
 ```bash
 export APIDLY_API_KEY=...            # the key above; never commit it
 node agent.mjs --task task.json --policy policy.json
-node agent.mjs --work-command './train.sh'    # optional: your own work, with APIDLY_SERVER_ID, APIDLY_SERVER_SSH, APIDLY_SERVER_HOST set
+node agent.mjs --work-command './train.sh'    # optional: your own work, with APIDLY_SERVER_ID, APIDLY_SERVER_SSH (the ssh command), APIDLY_SERVER_HOST, APIDLY_SERVER_PORT and APIDLY_SERVER_USER set
 ```
 
 `APIDLY_MCP_BIN` points at another `apidly-mcp` binary. Without `--work-command` the agent waits `workSeconds` while watching the spend.
@@ -110,7 +110,7 @@ node agent.mjs --work-command './train.sh'    # optional: your own work, with AP
 | `pollSeconds` | 30 | Watchdog interval |
 | `startWaitSeconds`, `reviewWaitSeconds` | 900, 600 | How long to wait for the server to run, or for a reviewed request (then it is cancelled) |
 | `cleanup` | `destroy` | `destroy` or `stop` (a stopped server's disk is still billed) |
-| `allowedTools` | 11 tools | The only tools the agent may call |
+| `allowedTools` | 12 tools | The only tools the agent may call |
 
 ## Sample run (offline mock)
 

@@ -53,7 +53,8 @@ def automation_rules(cost_micros: int, max_runtime_hours: float) -> Dict[str, An
     return {
         "maxRuntimeHours": max_runtime_hours,
         "idle": {"thresholdPct": IDLE_THRESHOLD_PCT, "minutes": IDLE_MINUTES},
-        "spendCapCents": max(1, math.ceil(cost_micros / 10_000)),  # a micro is 1/1,000,000 of a dollar, a cent 10,000
+        # A micro is 1/1,000,000 of a dollar, a cent 10,000. The API refuses a cap under 10 cents and then saves no rules at all.
+        "spendCapCents": max(10, math.ceil(cost_micros / 10_000)),
     }
 
 
@@ -86,7 +87,8 @@ class BudgetAgent:
         room_text = "no key limit" if room is None else f"{usd(room)} left on the key"
         self.say(f"{task.name}: {usd(int(quote['totalHourlyMicros']))}/h x {task.max_runtime_hours} h = {usd(cost)}; {room_text}.")
         if quote["blockers"]:
-            self.say(f"{task.name}: a launch would be refused today ({', '.join(quote['blockers'])}). Asking a person.")
+            codes = ", ".join(b["code"] for b in quote["blockers"])  # each blocker is {"code": ..., "message": ...}
+            self.say(f"{task.name}: a launch would be refused today ({codes}). Asking a person.")
             return "ask"
         if room is not None and cost > room:  # 3. does not fit: ask, do not shrink the job on our own
             self.say(f"{task.name}: needs {usd(cost)} but only {usd(room)} is left. Please raise the key's monthly limit "
@@ -103,6 +105,15 @@ class BudgetAgent:
                 return "stop"
             raise
         server = result.get("server") or {}
+        rules = automation_rules(cost, task.max_runtime_hours)
+        if server and not (result.get("automation") or {}).get("saved"):
+            # The server exists even when its rules were not stored; without them nothing stops it. Set them now, or stop it.
+            try:
+                self.client.servers.set_automation(server["id"], rules)
+            except ApiError as err:
+                self.client.servers.stop(server["id"])
+                self.say(f"{task.name}: the stop rules were not saved ({err.code}); stopped {server['id']}. Ask a person.")
+                return "ask"
         self.say(f"{task.name}: launched {server.get('id', '(under review)')}; rules: max {task.max_runtime_hours} h, "
                  f"idle {IDLE_MINUTES} min under {IDLE_THRESHOLD_PCT}%, cap {usd(cost)}. Stop it with: apidly stop SERVER_ID")
         return "launched"

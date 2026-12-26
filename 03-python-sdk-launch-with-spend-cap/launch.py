@@ -39,7 +39,9 @@ request = dict(
 
 # 2. Price it without creating anything.
 quote = client.servers.estimate(**request)["quote"]
-print(f"per running hour, disk included: ${quote['totalHourlyUsd']}; blockers: {', '.join(quote['blockers']) or 'none'}")
+# Each blocker is {"code": ..., "message": ...}, for example insufficient_balance.
+blockers = ", ".join(f"{b['code']} ({b['message']})" for b in quote["blockers"]) or "none"
+print(f"per running hour, disk included: ${quote['totalHourlyUsd']}; blockers: {blockers}")
 if quote["blockers"] or float(quote["totalHourlyUsd"]) > MAX_HOURLY_USD:
     sys.exit("Not launching: blocked or above MAX_HOURLY_USD.")
 if not launch:
@@ -54,5 +56,12 @@ server = result["server"]
 if server is None:
     print("Waiting for approval, deployment status:", result["deployment"]["status"])
 else:
+    # The request exists even when its rules could not be saved: "saved" is then false and nothing would stop the server.
+    if not (result.get("automation") or {}).get("saved"):
+        try:
+            client.servers.set_automation(server["id"], request["automation"])
+        except ApiError as e:
+            client.servers.stop(server["id"])
+            sys.exit(f"The stop rules were not saved ({e.code}); stopped {server['id']} so it does not run unlimited.")
     print(f"Started {server['id']} ({server['status']}). It stops by itself after {MAX_RUNTIME_HOURS} h or ${SPEND_CAP_USD}.")
     print(f"Delete it when done: apidly destroy {server['id']}")

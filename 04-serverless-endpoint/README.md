@@ -21,7 +21,7 @@ apidly endpoints create --model Qwen/Qwen2.5-7B-Instruct --min-workers 0 --max-w
 apidly endpoints create --model Qwen/Qwen2.5-7B-Instruct --min-workers 0 --max-workers 2
 ```
 
-Or with the SDK: `apidly.endpoints.create({ model, minWorkers: 0, maxWorkers: 2, maxHourlySpendUsd: "3" })`. With
+Or with the SDK: `apidly.endpoints.create({ model, minWorkers: 0, maxWorkers: 2, maxHourlySpendUsd: 3 })`. With
 `minWorkers: 0` the endpoint scales to zero when idle, and `apidly.endpoints.pause(id)` releases the workers.
 
 ## Run

@@ -92,6 +92,17 @@ export async function runAgent(o) {
         return exit;
       }
     }
+    // The request exists even when its rules could not be stored (`automation.saved` false): then nothing would stop the
+    // server if this process died. Set them now; when that fails too, the error ends the run and the cleanup below deletes it.
+    if (deployed.automation?.saved !== true) {
+      log("warning  Apidly did not store the stop rules with the request; setting them on the server");
+      await must("set_server_auto_stop", {
+        serverId: server.id,
+        maxRuntimeHours: policy.maxRuntimeHours,
+        spendCapUsd: Math.max(0.1, policy.maxTaskUsd - gov.spentUsd),
+        confirm: true,
+      });
+    }
     log(`launched ${server.id} at up to $${hourly}/h, auto-stop after ${policy.maxRuntimeHours} h or $${policy.maxTaskUsd}`);
 
     // 5. Wait until it runs, then do the work while a watchdog reads the spend.
@@ -196,8 +207,11 @@ function startWork(task, server, o) {
       env: {
         ...process.env,
         APIDLY_SERVER_ID: server.id,
-        APIDLY_SERVER_SSH: server.connection?.ssh ?? "",
-        APIDLY_SERVER_HOST: server.connection?.host ?? "",
+        // connection.ssh is an object { host, port, user, command }, not a string.
+        APIDLY_SERVER_SSH: server.connection?.ssh?.command ?? "",
+        APIDLY_SERVER_HOST: server.connection?.ssh?.host ?? "",
+        APIDLY_SERVER_PORT: String(server.connection?.ssh?.port ?? ""),
+        APIDLY_SERVER_USER: server.connection?.ssh?.user ?? "",
       },
     });
     child.on("exit", (code) => Object.assign(state, { done: true, code: code ?? 1 }));

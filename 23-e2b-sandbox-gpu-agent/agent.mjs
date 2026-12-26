@@ -46,15 +46,16 @@ export async function runInSandbox(Sandbox, code, { apiKey } = {}) {
   }
 }
 
-/** Room left this month on the key, from getSpendStatus(). `null` = no limit on the key; `undefined` = could not be read. */
+/**
+ * Room left this month, the smaller of the key's and the member's limit. `null` = neither has a limit; `undefined` = the
+ * key's limit could not be read. A member limit counts even when the key itself has none.
+ */
 export function roomUsd(status) {
   const lim = status?.key?.monthlyLimit;
   if (!lim?.known) return undefined;
-  if (lim.limitUsd === null) return null;
   const member = status?.member?.monthlyLimit;
-  const rooms = [lim.leftUsd];
-  if (member?.known && member.leftUsd !== null) rooms.push(member.leftUsd);
-  return Math.min(...rooms);
+  const rooms = [lim.leftUsd, member?.known ? member.leftUsd : null].filter((r) => r !== null && r !== undefined);
+  return rooms.length > 0 ? Math.min(...rooms) : null;
 }
 
 /** Step 2, GPU: check the limit, quote, launch. Returns a result object; never retries a refusal. */
@@ -67,19 +68,34 @@ export async function gpuStep(apidly, request, { launch, isLimitError, shownPric
   }
   const { plans } = await apidly.plans.list({ availability: "available", minVramGb: 24, maxPriceUsd: MAX_HOURLY_USD, sort: "price", limit: 1 });
   if (plans.length === 0) return { done: false, stop: false, message: "No available plan within the price limit." };
-  const automation = { maxRuntimeHours: MAX_RUNTIME_HOURS, spendCapCents: Math.ceil(MAX_HOURLY_USD * request.gpuHours * 100) };
-  const body = { planId: plans[0].id, label: "e2b-agent-gpu-step", diskGb: 40, automation };
+  // The API refuses a spend cap under 10 cents, and then saves no rules at all.
+  const automation = { maxRuntimeHours: MAX_RUNTIME_HOURS, spendCapCents: Math.max(10, Math.ceil(MAX_HOURLY_USD * request.gpuHours * 100)) };
+  // POST /servers needs planId, templateId, label and diskGb.
+  const { templates } = await apidly.templates.list();
+  const template = templates.find((t) => t.slug === "pytorch");
+  if (!template) return { done: false, stop: false, message: "No template with slug pytorch." };
+  const body = { planId: plans[0].id, templateId: template.id, label: "e2b-agent-gpu-step", diskGb: 40, automation };
   const { quote } = await apidly.servers.estimate(body);
   const worst = Number(quote.totalHourlyUsd) * MAX_RUNTIME_HOURS;
   if (quote.blockers.length > 0 || Number(quote.totalHourlyUsd) > MAX_HOURLY_USD) {
-    return { done: false, stop: false, message: `Not launching: blocked (${quote.blockers.join(", ") || "price"}).` };
+    // Each blocker is { code, message }, for example insufficient_balance.
+    return { done: false, stop: false, message: `Not launching: blocked (${quote.blockers.map((b) => b.code).join(", ") || "price"}).` };
   }
   if (room !== null && worst > room) {
     return { done: false, stop: true, message: `Not launching: worst case $${worst.toFixed(2)} is more than the $${room.toFixed(2)} left on this key. Ask a person.` };
   }
   if (!launch) return { done: false, stop: false, message: `Dry run: would launch at $${quote.totalHourlyUsd}/h, worst case $${worst.toFixed(2)}. Pass --launch.` };
   try {
-    const { server } = await apidly.servers.create({ ...body, ...shownPrice(quote) });
+    const { server, automation: saved } = await apidly.servers.create({ ...body, ...shownPrice(quote) });
+    // The server exists even when its rules were not stored (`automation.saved` false): set them now, or stop the server.
+    if (server && saved?.saved !== true) {
+      try {
+        await apidly.servers.setAutomation(server.id, automation);
+      } catch {
+        await apidly.servers.stop(server.id);
+        return { done: false, stop: true, message: `The stop rules were not saved, so ${server.id} was stopped. Ask a person.` };
+      }
+    }
     return { done: true, stop: false, message: `Started ${server?.id ?? "(awaiting review)"}; it stops by itself after ${MAX_RUNTIME_HOURS} h or its spend cap.` };
   } catch (e) {
     if (isLimitError(e)) return { done: false, stop: true, message: `Refused (${e.code}). A person raises limits, not the agent: ${DOCS}` };

@@ -40,13 +40,19 @@ jobs:
       - name: Stop here if the balance is low
         run: apidly balance --below 10   # exit code 3 when below 10 USD
 
+      # The inputs go through the environment, never into the script text, so a value cannot run as a command.
       - name: Deploy
         id: deploy
+        env:
+          PLAN: ${{ inputs.plan }}
+          SSH_KEY: ${{ inputs.ssh_key }}
+          MAX_HOURLY_USD: ${{ inputs.max_hourly_usd }}
         run: |
-          apidly deploy --plan "${{ inputs.plan }}" --template pytorch --ssh-key "${{ inputs.ssh_key }}" \
-            --label "ci-${{ github.run_id }}" --expected-price "${{ inputs.max_hourly_usd }}" \
+          apidly deploy --plan "$PLAN" --template pytorch --ssh-key "$SSH_KEY" \
+            --label "ci-${{ github.run_id }}" --expected-price "$MAX_HOURLY_USD" \
             --yes --wait --json > deploy.json
-          echo "id=$(jq -r '.server.id' deploy.json)" >> "$GITHUB_OUTPUT"
+          # A launch that waits for review has no server yet: `// empty` leaves the id empty instead of the text "null".
+          echo "id=$(jq -r '.server.id // empty' deploy.json)" >> "$GITHUB_OUTPUT"
 
       - name: Run the job
         run: apidly ssh "${{ steps.deploy.outputs.id }}" -- python -c "import torch; print(torch.cuda.is_available())"

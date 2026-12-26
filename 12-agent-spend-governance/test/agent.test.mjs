@@ -97,6 +97,23 @@ test("failed work command: exit 1 and the server is still destroyed", () => {
   assert.equal(called(res, "destroy_server")[0].ok, true);
 });
 
+test("rules that Apidly did not store are set on the server afterwards", () => {
+  const res = run("rules-unsaved", "--approve", "yes");
+  assert.equal(res.code, 0, res.out);
+  const set = called(res, "set_server_auto_stop")[0];
+  assert.deepEqual([set.args.maxRuntimeHours, set.args.spendCapUsd], [1, 1]);
+  assert.equal(called(res, "destroy_server")[0].ok, true);
+});
+
+test("rules that were stored are not set again", () => {
+  assert.equal(called(run("happy", "--approve", "yes"), "set_server_auto_stop").length, 0);
+});
+
+test("the work command gets the server's address from connection.ssh (an object), not [object Object]", () => {
+  const res = run("happy", "--approve", "yes", "--work-command", 'test "$APIDLY_SERVER_HOST" = 203.0.113.10 && test "$APIDLY_SERVER_PORT" = 22022 && test "$APIDLY_SERVER_USER" = root && test "$APIDLY_SERVER_SSH" = "ssh -p 22022 root@203.0.113.10"');
+  assert.equal(res.code, 0, res.out);
+});
+
 test("Ctrl-C while the server starts: stops waiting and destroys the server", async () => {
   const audit = join(dir, "audit-sigint.jsonl");
   const child = spawn(process.execPath, [join(root, "agent.mjs"), "--mock", "happy", "--approve", "yes", "--poll-seconds", "5", "--work-seconds", "3600", "--audit", audit]);

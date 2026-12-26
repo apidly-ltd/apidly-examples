@@ -21,7 +21,10 @@ still billed: delete it with `apidly destroy ins_ID` when the team is done.
 ## Install
 
 ```bash
-npm install github:apidly-ltd/apidly-js        # the SDK; not in a packaged release yet
+curl -fsSLO https://apidly.com/downloads/SHA256SUMS
+curl -fsSLO https://apidly.com/downloads/apidly-sdk-0.1.86.tgz
+grep -F apidly-sdk-0.1.86.tgz SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
+npm install ./apidly-sdk-0.1.86.tgz              # the SDK (isLimitError needs 0.1.59 or newer)
 npm install discord.js                          # only for discord.mjs
 npm install @slack/bolt                         # only for slack.mjs
 cp .env.example .env                            # fill in; keep it out of version control
