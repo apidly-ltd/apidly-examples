@@ -33,9 +33,9 @@ jobs:
       - name: Install the apidly command
         run: |
           curl -fsSLO https://apidly.com/downloads/SHA256SUMS
-          curl -fsSLO https://apidly.com/downloads/apidly-cli-0.1.59.tgz
-          grep -F apidly-cli-0.1.59.tgz SHA256SUMS | sha256sum -c -
-          npm install -g ./apidly-cli-0.1.59.tgz
+          curl -fsSLO https://apidly.com/downloads/apidly-cli-0.1.89.tgz
+          grep -F apidly-cli-0.1.89.tgz SHA256SUMS | sha256sum -c -
+          npm install -g ./apidly-cli-0.1.89.tgz
 
       - name: Stop here if the balance is low
         run: apidly balance --below 10   # exit code 3 when below 10 USD
@@ -65,6 +65,10 @@ jobs:
       - name: Destroy a server whose id was never read
         if: always() && steps.deploy.outputs.id == ''
         run: |
+          # A launch that still waits for review would start a server after this job has ended: cancel the request first.
+          apidly deployments --search "ci-${{ github.run_id }}" --status pending_approval --json \
+            | jq -r --arg l "ci-${{ github.run_id }}" '.deployments[] | select(.label == $l) | .id' \
+            | xargs -r -n1 apidly deployments cancel --yes || true
           apidly servers --search "ci-${{ github.run_id }}" --json \
             | jq -r --arg l "ci-${{ github.run_id }}" '.servers[] | select(.label == $l) | .id' \
             | xargs -r -n1 apidly destroy --yes
